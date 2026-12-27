@@ -1,0 +1,3 @@
+ /etc/apparmor.d/usr.libexec.geoclue 6759d6a7c977c5337cfe2fb1d3934919
+ /etc/geoclue/geoclue.conf c8fb4f6064471008d0196a548bfab975
+ /etc/xdg/autostart/geoclue-demo-agent.desktop 0103d06ba39d32da3e537748b40a97a8

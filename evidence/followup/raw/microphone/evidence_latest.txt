@@ -1,0 +1,664 @@
+=== verify dir ===
+total 80
+drwxrwxr-x  2 daniel daniel  4096 Dec 27 10:02 .
+drwxrwxr-x 12 daniel daniel  4096 Dec 27 09:17 ..
+-rw-rw-r--  1 daniel daniel  3172 Dec 27 10:02 coordinator-response.md
+-rw-rw-r--  1 daniel daniel    60 Dec 26 19:26 dpkg-verify.txt
+-rw-rw-r--  1 daniel daniel  2873 Dec 27 10:03 final-verify-post-removal.txt
+-rw-rw-r--  1 daniel daniel  3192 Dec 27 10:00 final-verify-pre-removal.txt
+-rw-rw-r--  1 daniel daniel 17682 Dec 27 09:49 independent-review.md
+-rw-rw-r--  1 daniel daniel  7454 Dec 27 10:00 nft-live.txt
+-rw-rw-r--  1 daniel daniel  7523 Dec 26 19:26 nft-ruleset.txt
+-rw-rw-r--  1 daniel daniel  5130 Dec 27 10:00 ss-live.txt
+-rw-rw-r--  1 daniel daniel  9792 Dec 26 19:26 ss-tulpenp.txt
+--- /home/daniel/tmp/harden/evidence/verify/coordinator-response.md
+# Coordinator response to independent review
+
+Reviewer: `refuseless/deepseek-v4.1-flash-abliterated@max` (same family as authors; reduced independence per operator model constraint).
+Review file: `evidence/verify/independent-review.md`.
+Verdict: PASS WITH FLAGS. All flags were addressed before handoff.
+
+| Flag | Resolution |
+| --- | --- |
+| Medium: ECC inbound key location and authorized_keys newline safety | Report section 6 now generates the outbound primary on redhotcar and the inbound key on the client; only the public key is copied to redhotcar. Both remote and local authorized_keys appends now start with a leading newline. Inbound test and guarded RSA removal commands are explicit, with backup. Action step in section 8 updated. |
+| Medium: missing sudo-rule-removal evidence and premature absence claim | `/etc/sudoers.d/90-nopasswd` was removed after review; `evidence/hardening/sudo-rule-removal.txt` records visudo before removal, directory before/after, and `sudo -n true` returning "a password is required". `final-state.txt` records `sudoers_rule=absent`. |
+| Medium: default openssh_agent socket state | Keys loaded by the local SSH login test were cleared with `ssh-add -D`; final state has 0 identities on openssh_agent and 11 on gcr. Report explains the audit-time state and the cleared test keys. |
+| Low: Geoclue process check | Replaced `pgrep -af geoclue-demo-agent` with an exact `/usr/libexec/geoclue-2.0/demos/agent` process match in section 8. |
+| Low: unsupported Dropbox LAN sync cause | Changed to "No process listened on TCP 17500 during the audit; Dropbox's encrypted config leaves its LAN-sync setting a GAP." |
+| Low: stale applied evidence | Appended corrections to `after-user.txt` and `after-system.txt`; added `final-state.txt` with clean point-in-time values. Journal was 80.4 MB reported / 164 MB on disk immediately after vacuum and remains under the 200M cap. `after-system` correction records failed unit count 0 and package states. |
+| Low: nft accept count wording | Changed card and applied table to "all four accept lines (22/tcp, 1716/tcp, 1716/udp, 17500/tcp)". |
+| Low: GPG batch decrypt | Changed smoke test to interactive `gpg --decrypt` with pinentry comment. |
+| Low: KDE Connect purge removes sshfs | Added warning to section 5 command group 11, the section 5 note, and the open decisions table. |
+| Low: stale ECC cleanup wording and evidence trail | Updated ECC bullets to distinguish audit-time modes (known_hosts 664, keystores 644) from applied modes (600), changed "every process" to user login session processes, added ECC PEM redaction to the REDACTIONS row, and updated verify/evidence notes. Verify script redaction check strengthened. |
+| Low: Tor bootstrap cause | Softened to "consistent with stale state rather than use (INFERRED)" in the listener table and action list; main table states the boot-B reason is inferred. |
+
+Final verification: `evidence/verify/final-verify-pre-removal.txt` (root checks pass) and `evidence/verify/final-verify-post-removal.txt` (post-cleanup, rc 0). Independent review happened before sudo removal and flagged the pending state; the files above prove completion.
+--- /home/daniel/tmp/harden/evidence/verify/dpkg-verify.txt
+??5?????? c /etc/nftables.conf
+?M5??????   /usr/bin/voxtype
+--- /home/daniel/tmp/harden/evidence/verify/final-verify-post-removal.txt
+PASS  artifact present: evidence/malware/findings.md
+PASS  artifact present: evidence/software/findings.md
+PASS  artifact present: evidence/background/findings.md
+PASS  artifact present: evidence/extensions/findings.md
+PASS  artifact present: evidence/traps-network/findings.md
+PASS  artifact present: evidence/traps-remote/findings.md
+PASS  artifact present: evidence/ecc/ssh-findings.md
+PASS  artifact present: evidence/ecc/gpg-findings.md
+PASS  artifact present: evidence/hardening/applied-summary.txt
+PASS  foreign package table has 45 rows
+PASS  dpkg -V recorded 2 deviations at baseline
+PASS  no trap ports listening
+PASS  no Dropbox canary file
+PASS  canary workspace removed
+PASS  no Splashtop process
+PASS  known_hosts size restored
+PASS  mode 600: /home/daniel/.profile
+PASS  mode 600: /home/daniel/.config/brave.env
+PASS  mode 600: /home/daniel/.claude.json
+PASS  mode 600: /home/daniel/.linear_api_token
+PASS  mode 600: /home/daniel/.pypirc
+PASS  mode 600: /home/daniel/.config/dotenvx/.env
+PASS  mode 600: /home/daniel/.ssh/known_hosts
+PASS  mode 600: /home/daniel/.ssh/id_rsa.keystore
+PASS  mode 700: /home/daniel/.claude
+PASS  mode 700: /home/daniel/.claude/projects
+PASS  mode 700: /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/log
+PASS  mode 700: /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/dump
+PASS  API key removed from ~/.profile
+PASS  API key stored once in ~/.config/brave.env
+PASS  login shell loads API key from brave.env
+PASS  screen Autolock is true
+PASS  Geoclue demo override present
+PASS  Geoclue demo agent stopped
+PASS  tmp-cleanup cron entry removed
+PASS  tmp-cleanup state removed
+PASS  dangling dkms link removed
+PASS  Firefox sandbox flag removed
+PASS  journald cap drop-in present
+PASS  sysctl drop-in present
+PASS  ptrace_scope is 1
+PASS  kptr_restrict is 1
+PASS  sshd loopback drop-in present
+PASS  purged leftover and VirtualBox packages absent
+PASS  stale Mullvad source removed
+PASS  stale Liquorix source removed
+PASS  stale Liquorix profile script removed
+PASS  evidence redaction note present
+PASS  no raw BRAVE_API_KEY in evidence
+PASS  no raw private key block in evidence
+PASS  report exists: /home/daniel/tmp/harden/tmp/2026-12-26-report-harden.html
+PASS  report has no em dash or en dash
+PASS  report section #malware present
+PASS  report section #cbe present
+PASS  report section #background present
+PASS  report section #software present
+PASS  report section #ecc present
+PASS  report section #traps present
+PASS  report section #actions present
+PASS  report section #open present
+PASS  report section #evidence present
+PASS  report section #applied present
+PASS  report parses as HTML
+PASS  decisions.tsv has 6 columns on every row
+INFO  passwordless sudo unavailable; skipped live root checks
+PASS  audit sudo rule removed
+
+VERDICT: verified (no failed checks)
+--- /home/daniel/tmp/harden/evidence/verify/final-verify-pre-removal.txt
+PASS  artifact present: evidence/malware/findings.md
+PASS  artifact present: evidence/software/findings.md
+PASS  artifact present: evidence/background/findings.md
+PASS  artifact present: evidence/extensions/findings.md
+PASS  artifact present: evidence/traps-network/findings.md
+PASS  artifact present: evidence/traps-remote/findings.md
+PASS  artifact present: evidence/ecc/ssh-findings.md
+PASS  artifact present: evidence/ecc/gpg-findings.md
+PASS  artifact present: evidence/hardening/applied-summary.txt
+PASS  foreign package table has 45 rows
+PASS  dpkg -V recorded 2 deviations at baseline
+PASS  no trap ports listening
+PASS  no Dropbox canary file
+PASS  canary workspace removed
+PASS  no Splashtop process
+PASS  known_hosts size restored
+PASS  mode 600: /home/daniel/.profile
+PASS  mode 600: /home/daniel/.config/brave.env
+PASS  mode 600: /home/daniel/.claude.json
+PASS  mode 600: /home/daniel/.linear_api_token
+PASS  mode 600: /home/daniel/.pypirc
+PASS  mode 600: /home/daniel/.config/dotenvx/.env
+PASS  mode 600: /home/daniel/.ssh/known_hosts
+PASS  mode 600: /home/daniel/.ssh/id_rsa.keystore
+PASS  mode 700: /home/daniel/.claude
+PASS  mode 700: /home/daniel/.claude/projects
+PASS  mode 700: /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/log
+PASS  mode 700: /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/dump
+PASS  API key removed from ~/.profile
+PASS  API key stored once in ~/.config/brave.env
+PASS  login shell loads API key from brave.env
+PASS  screen Autolock is true
+PASS  Geoclue demo override present
+PASS  Geoclue demo agent stopped
+PASS  tmp-cleanup cron entry removed
+PASS  tmp-cleanup state removed
+PASS  dangling dkms link removed
+PASS  Firefox sandbox flag removed
+PASS  journald cap drop-in present
+PASS  sysctl drop-in present
+PASS  ptrace_scope is 1
+PASS  kptr_restrict is 1
+PASS  sshd loopback drop-in present
+PASS  purged leftover and VirtualBox packages absent
+PASS  stale Mullvad source removed
+PASS  stale Liquorix source removed
+PASS  stale Liquorix profile script removed
+PASS  evidence redaction note present
+PASS  no raw BRAVE_API_KEY in evidence
+PASS  no raw private key block in evidence
+PASS  report exists: /home/daniel/tmp/harden/tmp/2026-12-26-report-harden.html
+PASS  report has no em dash or en dash
+PASS  report section #malware present
+PASS  report section #cbe present
+PASS  report section #background present
+PASS  report section #software present
+PASS  report section #ecc present
+PASS  report section #traps present
+PASS  report section #actions present
+PASS  report section #open present
+PASS  report section #evidence present
+PASS  report section #applied present
+PASS  report parses as HTML
+PASS  decisions.tsv has 6 columns on every row
+PASS  live dpkg -V still 2 deviations
+PASS  nftables input accepts for 22/1716/17500 removed
+PASS  sshd not bound to all interfaces
+PASS  sshd listening on loopback
+PASS  no 1716 or 9050 listener
+PASS  nftables input drop policy present
+PASS  Docker daemon.json present
+PASS  three Docker containers running
+PASS  Docker container DNS repaired
+INFO  audit sudo rule still present (removal follows verification)
+
+VERDICT: verified (no failed checks)
+--- /home/daniel/tmp/harden/evidence/verify/independent-review.md
+# Independent review of the redhotcar hardening audit
+
+Reviewer: `refuseless/deepseek-v4.1-flash-abliterated@max`
+Date: 2026-12-27 (Europe/Vienna)
+Work dir: `/home/daniel/tmp/harden`
+Report reviewed: `tmp/2026-12-26-report-harden.html` (updated report with "Applied during the audit" section and section 6 ECC round)
+Scope: read-only verification against the live host and raw evidence. No system files, keys, configs, listeners, or report were changed. `/home/daniel/tmp/harden/evidence/hardening/` and the updated report were checked after the coordinator applied hardening. The temporary `/etc/sudoers.d/90-nopasswd` rule is still present by design for root spot checks; the coordinator removes it immediately after this review.
+
+Independence limitation: the operator required the same model for authors and verifier (`refuseless/deepseek-v4.1-flash-abliterated@max`), so this is a same-family review, not an independent model-family cross-check. That reduces independence; live-state and raw-evidence checks mitigate it but do not remove it.
+
+## Verdict
+
+**PASS WITH FLAGS.**
+
+The main read-only findings, the ECC inventory, the applied hardening changes, and the report's structure are substantiated by live checks and raw evidence. No data-loss or lockout bug was found in the applied commands. The flags below are mostly evidence-trail gaps, stale pre/post-change claims, and two ECC/verification command hazards that should be corrected before handoff.
+
+## Checked claims
+
+| Claim | Method | Result |
+| --- | --- | --- |
+| `sudo dpkg -V` reports exactly two deviations (`/etc/nftables.conf`, `/usr/bin/voxtype`); `dpkg --audit` empty | Live `sudo -n dpkg -V` and `dpkg --audit` | **PASS.** Both deviations reproduced; audit empty. |
+| 45 foreign packages; 3,687 installed packages at baseline | `evidence/software/57-foreign-packages.tsv` row count; live `dpkg-query` after purges | **PASS.** TSV has 45 rows; baseline count 3,687 matches; live count is now 3,669 after purges, consistent with pre-state framing. |
+| Ports 22/tcp and 1716/tcp+udp were accepted from any source; 17500/tcp also accepted; 4369 and 5353 bound but dropped | Baseline evidence plus live `/etc/nftables.conf` and `sudo -n nft list ruleset`; live listeners | **PASS.** Baseline rule set had 22, 1716 tcp, 1716 udp, 17500. Post-change live input chain has no port accepts; sshd listens only `127.0.0.1:22` and `[::1]:22`; KDE Connect is masked and not listening; epmd 4369 and avahi 5353 remain bound and dropped. Minor wording count flag below. |
+| KDE Connect discovery returned host identity and capabilities; 0 paired devices | Raw `evidence/traps-remote/kdeconnect-peer-identity.bin` (2,101 bytes); live `~/.config/kdeconnect`; live unit state | **PASS.** 2,101-byte identity matches; no trust files; unit masked/inactive after hardening. |
+| Geoclue resolved `api.beacondb.net` to `49.13.72.183:443` and sent an 11,316-byte TLS application record after Wi-Fi scan; `submit-data=false` | Raw `evidence/traps-network/geoclue-strace.txt`, `geoclue-trigger.txt`; live `/etc/geoclue/geoclue.conf`; live process check | **PASS.** Strace shows DNS query, connect to 49.13.72.183:443, TLS, `sendto(..., 11316) = 11316` at 19:03:45.099; trigger returned 47.2833, 11.5167, 25000 m; config line `submit-data=false`; demo agent stopped and override file present. |
+| Dropbox connected only to `d.dropbox.com` / `162.125.1.20:443`; canary not opened in 58 s; no 17500 listener | Raw `evidence/traps-network/dropbox-strace.txt` and live `ss`/file checks | **PASS on observations.** DNS query and two TCP 443 connections to 162.125.1.20 with SNI `d.dropbox.com`; zero canary `openat` hits; no 17500 listener. Causal "LAN sync is off" flag below. |
+| SSH was reachable on LAN IP `10.253.16.54:22`, key-only, OpenSSH 10.0p2 banner; later loopback-only | Raw `evidence/traps-remote/ssh-probe-lan.txt`; live `sshd -T`, `ss`, `authorized_keys` | **PASS.** Banner/auth method reproduced in raw probe; live post-change sshd loopback-only and config valid. |
+| Tor was idle during trap; no app connected to 9050; `dormant=1`, traffic delta small; later masked/disabled | Raw `evidence/traps-network/tor-control-*.txt`; live `systemctl is-enabled/is-active`, `ss` | **PASS.** Start/end control outputs show no streams, 7 circuits to 0, +28,944/+3,752 bytes; live no 9050 listener, tor@default masked, tor.service disabled. Boot-cause wording is inferred, noted below. |
+| Docker containers had broken external DNS via `127.0.0.1:53`; no established container connections in 45 s; later DNS/log rotation fixed | Raw `docker-netwatch-summary.txt`, live journal `dockerd`, live `/etc/docker/daemon.json`, `docker ps`, container resolv.conf | **PASS.** Dockerd logs show refused queries to 127.0.0.1:53 for `dl.min.io` and `api.github.com`; post-change 3 containers healthy and mailpit resolv.conf shows `ExtServers: [host(10.253.254.1)]`. |
+| File modes and API key relocation applied; login shell loads key; no raw key/PEM in evidence | Live `stat`, `env -i HOME=... bash -lc` test, `grep` on evidence, `REDACTIONS.md` | **PASS.** `~/.profile` 600, `~/.config/brave.env` 600 with one export, login shell loads it; `.claude*` dirs 700, known_hosts/keystores 600, Splashtop nested log/dump 700; no raw BRAVE key value or full private-key blocks found in evidence. |
+| Applied Geoclue hide, cron removal, autolock, Firefox flag removal | Live files, processes, `crontab -l`, `kreadconfig6`, desktop file | **PASS.** Geoclue demo override exists and process stopped; tmp-cleanup cron entry/state gone; `Autolock=true`; Firefox Exec lines contain no `MOZ_DISABLE_RDD_SANDBOX=1`. |
+| Applied journal cap, sysctl, source/key removals, package purges, failed-unit cleanup | Live config, `sysctl`, source dirs, `dpkg-query`, `systemctl --failed`, `journalctl --disk-usage` | **PASS on substance.** Cap drop-in and sysctl 1/1 live; stale sources/keys and dkms link gone; VirtualBox, libapt-pkg6.0, libunistring2, mime-support, libavcodec59/libavutil57 etc absent; OpenJDK 17 present as stated; `systemctl --failed` empty. Evidence inconsistencies noted below. |
+| ECC SSH inventory: 14 private keys, 10 RSA (6 at 2048, 1 at 3072, 3 at 4096), 4 Ed25519; all passphrase-less | Live `ssh-keygen -lf` on all key files and `ssh-keygen -y -P ''` | **PASS.** Exact counts and empty-passphrase behavior reproduced. |
+| `id_rsa` is sole `authorized_keys` key and matches `id_rsa.pub`; 41 Host blocks, 25 `ForwardAgent yes`, 3 `IdentitiesOnly yes` | Live `ssh-keygen -lf`, `cat`, config counts | **PASS.** Fingerprint `SHA256:hvOUsTBA...` matches; counts reproduced. |
+| gcr agent holds 11 identities; default `openssh_agent` holds none | Live `ssh-add -l` on both sockets | **PARTIAL / FLAG.** gcr holds 11 as claimed; default `/run/user/1000/openssh_agent` currently holds two identities (`id_rsa`, `lotik-gateway.pem`), contrary to report line 612 and old evidence. See flag. |
+| GPG active key `9858...0FCC`: DSA 1024 + ElGamal 2048 subkey `FC50...AB66`; 306 pass entries and five org files encrypt to it; two other org files symmetric; no Git repo; no Git signing | Live `gpg --list-secret-keys`, packet parsing of all 306 pass files, org packet parse, `git config`, `.git` check | **PASS.** All 306 pass entries list only keyid FC50164137A6AB66; 5 org files use same key, 2 are symkey; no `.git`; no signing config; 306 count correct. |
+| Host keys: RSA 3072, ECDSA P-256, Ed25519; negotiate Ed25519; snakeoil RSA 2048 (unused); KDE Connect RSA 2048 SHA-1; age X25519 | Live `ssh-keygen -lf` host keys, `sshd -T`, raw ssh probe; live `openssl x509`; `/etc` grep; live age file | **PASS.** Host keys and Ed25519 probe match; snakeoil SHA256WithRSA 2048 and no `/etc` reference; KDE cert SHA1WithRSA 2048; age identity mode 600. |
+| Decisions log is valid TSV, append-only-looking, includes traps/ECC/hardening rows and evidence pointers | `awk` 6-column check, timestamp/order review, pointer existence check | **PASS with gaps.** 19 lines (header + 18 rows), 6 columns; timestamps nondecreasing; hardening rows present at `2026-12-27T08:34:11Z`; file pointers mostly resolve, but `hardening` row 17-19 pointers omit leading `evidence/hardening/` and `sudo-rule-removal.txt` referenced by report does not exist. |
+| HTML parses; no em dash/en dash/curly quotes; relative evidence links resolve | Python `html.parser`, Unicode count, `href` resolution from `tmp/` | **PASS.** Parses cleanly; 0 em/en dashes and 0 curly quotes; 31 relative `href` targets resolve; only missing cited artifact is `evidence/hardening/sudo-rule-removal.txt`. |
+
+## Flags, ordered by severity
+
+### Medium
+
+1. **ECC inbound key location/copy and `authorized_keys` append safety** - report lines 633-638, 670-680, 884; `evidence/ecc/ssh-findings.md` section C.
+   Section 6 says to generate both keys on "redhotcar (or the client that logs in)" but then step 7 appends the local `~/.ssh/redhotcar_ed25519.pub` to local `~/.ssh/authorized_keys` and tests from the client with `-i ~/.ssh/redhotcar_ed25519`. If the user generates the inbound key on redhotcar literally, the private key is not on the client; the client test cannot work unless the private key is copied (mode 600), and removing the RSA key before that would lock out remote access. Also `cat >> ~/.ssh/authorized_keys` has no newline guard: if an existing `authorized_keys` lacks a trailing newline, the new key concatenates with the old last line. The evidence file's detailed section C has the back-up/grep -vF removal command, but the report's main copy-paste block only describes it in prose. "Generate the inbound key on the client, or copy the private key to the client" should be explicit.
+
+2. **Missing `evidence/hardening/sudo-rule-removal.txt` and premature "file is absent" claim** - report lines 203, 218, 804-807, 966, 977; `evidence/hardening/applied-summary.txt` line 40; live `/etc/sudoers.d/`.
+   The report says the audit sudo rule was removed at close, `visudo -c` checked, and the file is absent, citing `evidence/hardening/sudo-rule-removal.txt`. At review time the rule is still present (expected per brief until the coordinator removes it after verification), and the cited evidence file does not exist. `applied-summary.txt` records `sudoers_rule=present`. The report correctly marks removal at close, but the evidence pointer must be created (or the row corrected to "removal pending") when the coordinator removes the rule. The footer's "cleaned up" also depends on that removal.
+
+3. **Stale claim that default `openssh_agent` socket holds no identities** - report line 612; evidence `evidence/ecc/ssh-agent.txt`; live sockets.
+   Live `SSH_AUTH_SOCK=/run/user/1000/openssh_agent ssh-add -l` currently lists two identities: `id_rsa` (`hvOUsTBA...`) and `lotik-gateway.pem`. The gcr agent still holds 11. The old evidence file says the default agent had no identities at audit time. The change is likely from the post-hardening local SSH login test with `AddKeysToAgent yes` in `Host *`. The report should qualify the panel as audit-time state or note the extra identities; the "local SSH key login works" verification should not silently contradict the stated agent state.
+
+### Low / minor
+
+4. **Wrong Geoclue verification process pattern** - report line 816.
+   `pgrep -af geoclue-demo-agent` does not match the real command line `/usr/libexec/geoclue-2.0/demos/agent`; it prints "demo agent stopped" even while the demo agent runs. The applied summary used the correct `geoclue-2.0/demos/agent` pattern. Change the action check to `pgrep -af 'geoclue-2.0/demos/agent'` (or check the systemd user unit state).
+
+5. **Unsupported cause for no 17500 listener** - report line 298.
+   "Port 17500 had no listener because Dropbox LAN sync is off" overstates the evidence: `evidence/background/findings.md` and `evidence/traps-network/findings.md` say Dropbox logs/config are encrypted/opaque and the LAN-sync setting is a GAP. The verified fact is only that no listener bound 17500 during the samples; keep the cause as inferred or drop it.
+
+6. **Applied evidence artifacts and reported numbers are inconsistent/stale** - report lines 212-218; `evidence/hardening/after-user.txt`, `after-system.txt`, `applied-summary.txt`.
+   - `after-user.txt` lines 14-15 show `stat` errors for the old wrong Splashtop paths (`~/.local/opt/splashtop-business-3.8.6.0/log` and `.../dump`), while `applied-summary.txt` and live state correctly show nested `.../opt/splashtop-business/{log,dump}` mode 700. The report's action paths are now correct, but the before/after artifact still contains stale errors.
+   - `after-system.txt` line 2 reports `vboxdrv.service not-found failed failed` while the report says `systemctl --failed` is empty; live `systemctl --failed` is empty, so the artifact likely captured a pre-reload state.
+   - `applied-summary.txt` lines 35-36 print `removed_pkgs=dpkg-query: no packages found matching virtualbox-7.2` followed by `libavcodec59 openjdk-17-jdk`; OpenJDK 17 is still installed (and report correctly lists it as remaining), so the summary is confusing.
+   - Report states journal is "80.4 MB reported and 164 MB on disk"; live `journalctl --disk-usage` now reports 163.3M with 164M `du` while the cap is active (`SystemMaxUse=200M`). The cap is working; the reported 80.4 MB figure is stale and inconsistent with current state.
+
+7. **Count wording: "all three nft accept rules"** - report lines 177, 214 versus line 858.
+   The baseline input chain had four accept statements (`tcp dport 22`, `tcp dport 1716`, `udp dport 1716`, `tcp dport 17500`). Line 858 lists all four lines; card/applied rows say three rules. "Three port groups" is accurate; "three rules" is off by one.
+
+8. **GPG smoke test uses `--batch --decrypt` with a passphrase-protected new key** - report lines ~676-681 (section 6 step 3).
+   The report itself documents that noninteractive pinentry timed out for `pass show`, and recommends interactive decrypt. `gpg --batch --decrypt` on the new passphrase-protected key can fail with a pinentry/agent error even though the key works; use interactive `gpg --decrypt` or confirm the passphrase is cached. The dual-recipient sequence (`pass init OLD NEW_FPR`, then `pass init NEW_FPR` only after devices have the new secret key) is otherwise correct, and the explicit fingerprint extraction was validated in `evidence/ecc/gpg-temp-command-test.txt`.
+
+9. **KDE Connect purge side effect: `sshfs`** - report section 5 command group 11.
+   Live `apt-get -s purge --auto-remove kdeconnect` shows it would also remove `sshfs` (plus `libfakekey0`, QML people modules). If SSHFS is in use, the report should warn before the purge; the default group currently lists only KDE Connect.
+
+10. **Minor stale cleanup wording and evidence-trail gaps** - report lines 886, 965, 967.
+    Section 8 ECC cleanup still says "archive the mode-644 keystore files" and "set `chmod 600 ~/.ssh/known_hosts`", although the applied table says both are already 600. Sections 2-7 are explicitly framed as pre-change observations, so this is only a handoff clarity issue. The evidence-trail row for `evidence/verify/` claims redactions/cleanup/verifier notes, but before this review the directory held only dpkg/nft/ss outputs; `REDACTIONS.md` also includes the ECC PEM redaction while report row line 965 mentions only journal API key and KDE Connect PEM. The report's "Every process inherited it" for `BRAVE_API_KEY` (line 246) is also broader than the captured evidence, which shows user-session processes (Geoclue, Voxtype, Dropbox, etc.); root/system processes were not shown to have inherited it.
+
+11. **Tor bootstrapping cause presented as fact** - report line 344 and section 4 text.
+    `evidence/traps-network/findings.md` labels the boot-B wake cause as inferred/GAP (stale `Dormant 0` is verified, causality is inferred). The report says "Bootstrapped at boot from stale `Dormant 0` state"; consider "consistent with" rather than proof.
+
+## Not verified / limits
+
+- **Interactive GPG/pass decrypt:** no TTY/pinentry interaction was performed; the old evidence timed out at 6 s (`pass-decrypt-test`), and the new key does not yet exist (ECC migration was not applied). The migration sequence is sound, but the passphrase correctness/agent prompt remains a GAP.
+- **Remote host/cloud Ed25519 support, other Dropbox devices' GnuPG versions, smartcard firmware, NSS/GNOME keystores:** not tested, matching the report's own gaps.
+- **Local SSH login claim:** live `sshd -T` and loopback listener plus authorized key are verified, but I did not open a fresh SSH session to avoid adding session state; the report's "local SSH key login works" rests on the coordinator's applied test (which likely populated the default agent with `id_rsa`).
+- **Screen lock behavior:** only `Autolock=true` in `kscreenlockerrc` was verified; no idle lock was visually triggered.
+- **`apt-get update` success:** stale source removal was verified and `/var/lib/apt/lists` shows a 2026-12-27 update; I did not rerun `apt-get update` because it writes apt list state, so network success is inferred from the coordinator's applied run.
+- **`scripts/verify-audit.sh`:** syntax checked (`bash -n`) but not executed end-to-end because it rewrites `evidence/verify/nft-live.txt` and `ss-live.txt`; all its checks were reproduced manually. Note its redaction grep is weaker than the raw-key check used here (`BRAVE_API_KEY=[A-Za-z0-9]` does not match a leading quote after `=`), though the full-value grep found no raw key in evidence.
+- Audit-wide limits remain: pre-April journal, container image interiors, eBPF/kprobes, and private user data were not covered, as stated in section 1.
+--- /home/daniel/tmp/harden/evidence/verify/nft-live.txt
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state invalid drop
+		ct state established,related accept
+		iif "lo" accept
+		ip protocol icmp accept
+		ip6 nexthdr ipv6-icmp accept
+		limit rate 5/minute burst 5 packets log prefix "nft-drop: " drop
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "docker0" accept
+		iifname "br-*" accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain DOCKER {
+		ip daddr 127.0.0.1 iifname != "br-b7ed22d61e84" tcp dport 11025 counter packets 0 bytes 0 dnat to 172.18.0.2:1025
+		ip daddr 127.0.0.1 iifname != "br-b7ed22d61e84" tcp dport 18025 counter packets 0 bytes 0 dnat to 172.18.0.2:8025
+		ip daddr 127.0.0.1 iifname != "br-b7ed22d61e84" tcp dport 55432 counter packets 0 bytes 0 dnat to 172.18.0.3:5432
+		ip daddr 127.0.0.1 iifname != "br-b7ed22d61e84" tcp dport 19000 counter packets 0 bytes 0 dnat to 172.18.0.4:9000
+		ip daddr 127.0.0.1 iifname != "br-b7ed22d61e84" tcp dport 19001 counter packets 0 bytes 0 dnat to 172.18.0.4:9001
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 9 bytes 2979 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+		ip saddr 172.21.0.0/16 oifname != "br-371cfc8a7ae9" counter packets 0 bytes 0 masquerade
+		ip saddr 172.23.0.0/16 oifname != "br-f68867503e9e" counter packets 0 bytes 0 masquerade
+		ip saddr 172.24.0.0/16 oifname != "br-e0cc450c498e" counter packets 0 bytes 0 masquerade
+		ip saddr 172.19.0.0/16 oifname != "br-c29c3d995d7a" counter packets 0 bytes 0 masquerade
+		ip saddr 172.18.0.0/16 oifname != "br-b7ed22d61e84" counter packets 1 bytes 64 masquerade
+		ip saddr 172.20.0.0/16 oifname != "br-b702a0d8c658" counter packets 0 bytes 0 masquerade
+	}
+}
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+table ip filter {
+	chain DOCKER {
+		ip daddr 172.18.0.4 iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" tcp dport 9001 counter packets 0 bytes 0 accept
+		ip daddr 172.18.0.4 iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" tcp dport 9000 counter packets 0 bytes 0 accept
+		ip daddr 172.18.0.3 iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" tcp dport 5432 counter packets 0 bytes 0 accept
+		ip daddr 172.18.0.2 iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" tcp dport 8025 counter packets 0 bytes 0 accept
+		ip daddr 172.18.0.2 iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" tcp dport 1025 counter packets 0 bytes 0 accept
+		iifname != "br-b702a0d8c658" oifname "br-b702a0d8c658" counter packets 0 bytes 0 drop
+		iifname != "br-b7ed22d61e84" oifname "br-b7ed22d61e84" counter packets 0 bytes 0 drop
+		iifname != "br-c29c3d995d7a" oifname "br-c29c3d995d7a" counter packets 0 bytes 0 drop
+		iifname != "br-e0cc450c498e" oifname "br-e0cc450c498e" counter packets 0 bytes 0 drop
+		iifname != "br-f68867503e9e" oifname "br-f68867503e9e" counter packets 0 bytes 0 drop
+		iifname != "br-371cfc8a7ae9" oifname "br-371cfc8a7ae9" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 19 bytes 8825 jump DOCKER-CT
+		counter packets 10 bytes 2511 jump DOCKER-INTERNAL
+		counter packets 10 bytes 2511 jump DOCKER-BRIDGE
+		iifname "br-863efb045287" oifname "br-863efb045287" counter packets 0 bytes 0 accept
+		iifname "br-b702a0d8c658" counter packets 0 bytes 0 accept
+		iifname "br-b7ed22d61e84" counter packets 10 bytes 2511 accept
+		iifname "br-c29c3d995d7a" counter packets 0 bytes 0 accept
+		iifname "br-e0cc450c498e" counter packets 0 bytes 0 accept
+		iifname "br-f68867503e9e" counter packets 0 bytes 0 accept
+		iifname "br-371cfc8a7ae9" counter packets 0 bytes 0 accept
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-b702a0d8c658" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-b7ed22d61e84" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-c29c3d995d7a" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-e0cc450c498e" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-f68867503e9e" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-371cfc8a7ae9" counter packets 0 bytes 0 jump DOCKER
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-b702a0d8c658" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-b7ed22d61e84" ct state related,established counter packets 9 bytes 6314 accept
+		oifname "br-c29c3d995d7a" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-e0cc450c498e" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-f68867503e9e" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-371cfc8a7ae9" ct state related,established counter packets 0 bytes 0 accept
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+		ip saddr != 172.22.0.0/16 oifname "br-863efb045287" counter packets 0 bytes 0 drop
+		ip daddr != 172.22.0.0/16 iifname "br-863efb045287" counter packets 0 bytes 0 drop
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 19 bytes 8825 jump DOCKER-USER
+		counter packets 19 bytes 8825 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip6 nat {
+--- /home/daniel/tmp/harden/evidence/verify/nft-ruleset.txt
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state invalid drop
+		ct state established,related accept
+		iif "lo" accept
+		ip protocol icmp accept
+		ip6 nexthdr ipv6-icmp accept
+		tcp dport 22 accept
+		tcp dport 1716 accept
+		udp dport 1716 accept
+		tcp dport 17500 accept
+		limit rate 5/minute burst 5 packets log prefix "nft-drop: " drop
+	}
+
+=== hardening dir ===
+total 44
+drwxrwxr-x  2 daniel daniel 4096 Dec 27 10:00 .
+drwxrwxr-x 12 daniel daniel 4096 Dec 27 09:17 ..
+-rw-rw-r--  1 daniel daniel 1574 Dec 27 09:52 after-system.txt
+-rw-rw-r--  1 daniel daniel 7498 Dec 27 09:52 after-user.txt
+-rw-rw-r--  1 daniel daniel 1465 Dec 27 09:21 applied-summary.txt
+-rw-rw-r--  1 daniel daniel  705 Dec 27 09:20 before-system.txt
+-rw-rw-r--  1 daniel daniel 6914 Dec 27 09:17 before-user.txt
+-rw-rw-r--  1 daniel daniel 1947 Dec 27 10:02 final-state.txt
+-rw-rw-r--  1 daniel daniel  750 Dec 27 10:00 sudo-rule-removal.txt
+--- /home/daniel/tmp/harden/evidence/hardening/after-system.txt
+2026-12-27T09:20:41+01:00
+● vboxdrv.service not-found failed failed vboxdrv.service
+--- packages left ---
+dpkg-query: no packages found matching virtualbox-7.2
+dpkg-query: no packages found matching libapt-pkg6.0
+dpkg-query: no packages found matching libunistring2
+unknown ok not-installed libavcodec59
+unknown ok not-installed mime-support
+--- unit/sources ---
+masked
+inactive
+docker.list
+extrepo_brave_release.sources
+microsoft-prod.list
+mise.list
+--- sysctl/journal ---
+kernel.yama.ptrace_scope = 1
+kernel.kptr_restrict = 1
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+Archived and active journals take up 80.4M in the file system.
+
+# correction appended 2026-12-27 after failed-unit reset and final verification
+2026-12-27T09:52:48+01:00
+systemctl_failed_lines=0
+tor=masked/inactive
+tor_service=disabled
+Archived and active journals take up 80.4M in the file system.
+164M	/var/log/journal
+libapt-pkg6.0        absent
+libunistring2        absent
+mime-support         unknown ok not-installed
+libavcodec59         unknown ok not-installed
+libavutil57          absent
+libcodec2-1.0        absent
+libdav1d6            absent
+libjxl0.7            absent
+libmfx1              absent
+librav1e0            absent
+libsvtav1enc1        absent
+libswresample4       absent
+libvpx7              absent
+libx265-199          absent
+virtualbox-7.2       absent
+sources: docker.list extrepo_brave_release.sources microsoft-prod.list mise.list 
+--- /home/daniel/tmp/harden/evidence/hardening/after-user.txt
+2026-12-27T09:17:56+01:00
+600 /home/daniel/.profile
+600 /home/daniel/.config/brave.env
+600 /home/daniel/.claude.json
+600 /home/daniel/.linear_api_token
+600 /home/daniel/.pypirc
+600 /home/daniel/.config/dotenvx/.env
+600 /home/daniel/.ssh/known_hosts
+600 /home/daniel/.ssh/id_rsa.keystore
+600 /home/daniel/.ssh/id_dsa.keystore
+700 /home/daniel/.claude
+700 /home/daniel/.claude/projects
+700 /home/daniel/.claude/backups/sessions-20251018-192821
+stat: cannot statx '/home/daniel/.local/opt/splashtop-business-3.8.6.0/log': No such file or directory
+stat: cannot statx '/home/daniel/.local/opt/splashtop-business-3.8.6.0/dump': No such file or directory
+Autolock=true
+profile-export-count=0
+brave.env-export-count=1
+geoclue:
+123782 /bin/bash -c cd /home/daniel/tmp/harden && echo "=== screensaver dbus ===" && qdbus6 org.kde.screensaver /ScreenSaver 2>&1 | head -20; echo "=== before capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore 2>&1; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock 2>&1; pgrep -af 'geoclue-2.0/demos/agent' || true; crontab -l 2>&1; } | tee evidence/hardening/before-user.txt && echo "=== apply user hardening ===" && python3 - <<'PY' from pathlib import Path p=Path.home()/'.profile' lines=p.read_text().splitlines() keylines=[l for l in lines if l.startswith('export BRAVE_API_KEY=')] assert len(keylines)==1, keylines envp=Path.home()/'.config/brave.env' envp.write_text(keylines[0]+'\n') envp.chmod(0o600) new=[l for l in lines if not l.startswith('export BRAVE_API_KEY=')] if not any('brave.env' in l for l in new):     new += ['', '[ -r "$HOME/.config/brave.env" ] && . "$HOME/.config/brave.env"'] p.write_text('\n'.join(new)+'\n') p.chmod(0o600) print('profile relocated') PY chmod 600 ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore chmod 700 ~/.claude ~/.claude/projects ~/.claude/backups ~/.claude/backups/sessions-* find ~/.claude -type d -perm -0002 -exec chmod 700 {} + chmod 700 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>/dev/null || true kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock true mkdir -p ~/.config/autostart printf '[Desktop Entry]\nType=Application\nName=Geoclue Demo Agent\nHidden=true\n' > ~/.config/autostart/geoclue-demo-agent.desktop systemctl --user stop 'app-geoclue\x2ddemo\x2dagent@autostart.service' || true crontab -l 2>/dev/null | grep -v '/home/daniel/bin/tmp-cleanup' | crontab - rm -rf ~/.local/state/tmp-cleanup sed -i 's/ MOZ_DISABLE_RDD_SANDBOX=1//g' ~/.local/share/applications/firefox-esr.desktop echo "=== verify login env (no value printed) ===" && env -i HOME="$HOME" PATH=/usr/bin:/bin bash -lc 'test -n "$BRAVE_API_KEY" && echo BRAVE_KEY_LOADED || echo BRAVE_KEY_MISSING' 2>&1 | tail -2 echo "=== after capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore ~/.claude ~/.claude/projects ~/.claude/backups/sessions-20251018-192821 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>&1; echo -n 'Autolock='; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock; echo -n 'profile-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.profile; echo -n 'brave.env-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.config/brave.env; echo 'geoclue:'; pgrep -af 'geoclue-2.0/demos/agent' || echo 'demo agent stopped'; echo 'crontab:'; crontab -l 2>&1; echo -n 'firefox flag lines='; grep -c 'MOZ_DISABLE_RDD_SANDBOX=1' ~/.local/share/applications/firefox-esr.desktop; } | tee evidence/hardening/after-user.txt
+123857 /bin/bash -c cd /home/daniel/tmp/harden && echo "=== screensaver dbus ===" && qdbus6 org.kde.screensaver /ScreenSaver 2>&1 | head -20; echo "=== before capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore 2>&1; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock 2>&1; pgrep -af 'geoclue-2.0/demos/agent' || true; crontab -l 2>&1; } | tee evidence/hardening/before-user.txt && echo "=== apply user hardening ===" && python3 - <<'PY' from pathlib import Path p=Path.home()/'.profile' lines=p.read_text().splitlines() keylines=[l for l in lines if l.startswith('export BRAVE_API_KEY=')] assert len(keylines)==1, keylines envp=Path.home()/'.config/brave.env' envp.write_text(keylines[0]+'\n') envp.chmod(0o600) new=[l for l in lines if not l.startswith('export BRAVE_API_KEY=')] if not any('brave.env' in l for l in new):     new += ['', '[ -r "$HOME/.config/brave.env" ] && . "$HOME/.config/brave.env"'] p.write_text('\n'.join(new)+'\n') p.chmod(0o600) print('profile relocated') PY chmod 600 ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore chmod 700 ~/.claude ~/.claude/projects ~/.claude/backups ~/.claude/backups/sessions-* find ~/.claude -type d -perm -0002 -exec chmod 700 {} + chmod 700 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>/dev/null || true kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock true mkdir -p ~/.config/autostart printf '[Desktop Entry]\nType=Application\nName=Geoclue Demo Agent\nHidden=true\n' > ~/.config/autostart/geoclue-demo-agent.desktop systemctl --user stop 'app-geoclue\x2ddemo\x2dagent@autostart.service' || true crontab -l 2>/dev/null | grep -v '/home/daniel/bin/tmp-cleanup' | crontab - rm -rf ~/.local/state/tmp-cleanup sed -i 's/ MOZ_DISABLE_RDD_SANDBOX=1//g' ~/.local/share/applications/firefox-esr.desktop echo "=== verify login env (no value printed) ===" && env -i HOME="$HOME" PATH=/usr/bin:/bin bash -lc 'test -n "$BRAVE_API_KEY" && echo BRAVE_KEY_LOADED || echo BRAVE_KEY_MISSING' 2>&1 | tail -2 echo "=== after capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore ~/.claude ~/.claude/projects ~/.claude/backups/sessions-20251018-192821 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>&1; echo -n 'Autolock='; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock; echo -n 'profile-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.profile; echo -n 'brave.env-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.config/brave.env; echo 'geoclue:'; pgrep -af 'geoclue-2.0/demos/agent' || echo 'demo agent stopped'; echo 'crontab:'; crontab -l 2>&1; echo -n 'firefox flag lines='; grep -c 'MOZ_DISABLE_RDD_SANDBOX=1' ~/.local/share/applications/firefox-esr.desktop; } | tee evidence/hardening/after-user.txt
+crontab:
+# tmp-cleanup: daily user-owned /tmp age cleanup
+firefox flag lines=0
+
+# correction appended 2026-12-27 (real Splashtop nested paths; correct process check)
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/log
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/dump
+geoclue_demo_procs=0
+agent_openssh_after_clear=1
+--- /home/daniel/tmp/harden/evidence/hardening/applied-summary.txt
+# captured: 2026-12-27T09:21:30+01:00
+## user
+600 /home/daniel/.profile
+600 /home/daniel/.config/brave.env
+600 /home/daniel/.claude.json
+600 /home/daniel/.linear_api_token
+600 /home/daniel/.pypirc
+600 /home/daniel/.config/dotenvx/.env
+600 /home/daniel/.ssh/known_hosts
+600 /home/daniel/.ssh/id_rsa.keystore
+600 /home/daniel/.ssh/id_dsa.keystore
+700 /home/daniel/.claude
+700 /home/daniel/.claude/projects
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/log
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/dump
+Autolock=true
+brave_env_key_lines=1
+profile_key_lines=0
+geoclue_demo_procs=0
+geoclue_override=present
+cron_tmp_cleanup=0
+tmp_cleanup_state=absent
+firefox_sandbox_flag=0
+## system
+journal_config=[Journal] SystemMaxUse=200M 
+sysctl_ptrace=1
+sysctl_kptr=1
+ssh_listen=listenaddress 127.0.0.1:22 listenaddress [::1]:22 
+nft_accept_ports=
+kdeconnect=masked/inactive
+tor=masked/inactive
+docker_daemon_json={   "log-driver": "json-file",   "log-opts": { "max-size": "10m", "max-file": "3" } } 
+docker_ps=federwerk-minio-1=Up 2 minutes federwerk-postgres-1=Up 2 minutes (healthy) federwerk-mailpit-1=Up 2 minutes (healthy) 
+docker_dns=# ExtServers: [host(10.253.254.1)]
+removed_pkgs=dpkg-query: no packages found matching virtualbox-7.2
+libavcodec59 openjdk-17-jdk 
+failed_units=
+stale_sources=docker.list extrepo_brave_release.sources microsoft-prod.list mise.list 
+dkms_link=absent
+sudoers_rule=present
+--- /home/daniel/tmp/harden/evidence/hardening/before-system.txt
+2026-12-27T09:20:11+01:00
+● vboxdrv.service loaded failed failed VirtualBox Linux kernel module
+--- journal ---
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+Archived and active journals take up 1.2G in the file system.
+2.7G	/var/log/journal
+--- sysctl ---
+kernel.yama.ptrace_scope = 0
+kernel.kptr_restrict = 0
+--- packages ---
+install ok installed libapt-pkg6.0 2.6.1
+install ok installed libavcodec59 7:5.1.7-0+deb12u1
+install ok installed libunistring2 1.0-2
+install ok installed mime-support 3.66
+install ok installed virtualbox-7.2 7.2.4-170995~Debian~trixie
+--- /home/daniel/tmp/harden/evidence/hardening/before-user.txt
+2026-12-27T09:17:55+01:00
+644 /home/daniel/.profile
+666 /home/daniel/.claude.json
+664 /home/daniel/.linear_api_token
+644 /home/daniel/.pypirc
+666 /home/daniel/.config/dotenvx/.env
+664 /home/daniel/.ssh/known_hosts
+644 /home/daniel/.ssh/id_rsa.keystore
+644 /home/daniel/.ssh/id_dsa.keystore
+false
+4172 /usr/libexec/geoclue-2.0/demos/agent
+123782 /bin/bash -c cd /home/daniel/tmp/harden && echo "=== screensaver dbus ===" && qdbus6 org.kde.screensaver /ScreenSaver 2>&1 | head -20; echo "=== before capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore 2>&1; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock 2>&1; pgrep -af 'geoclue-2.0/demos/agent' || true; crontab -l 2>&1; } | tee evidence/hardening/before-user.txt && echo "=== apply user hardening ===" && python3 - <<'PY' from pathlib import Path p=Path.home()/'.profile' lines=p.read_text().splitlines() keylines=[l for l in lines if l.startswith('export BRAVE_API_KEY=')] assert len(keylines)==1, keylines envp=Path.home()/'.config/brave.env' envp.write_text(keylines[0]+'\n') envp.chmod(0o600) new=[l for l in lines if not l.startswith('export BRAVE_API_KEY=')] if not any('brave.env' in l for l in new):     new += ['', '[ -r "$HOME/.config/brave.env" ] && . "$HOME/.config/brave.env"'] p.write_text('\n'.join(new)+'\n') p.chmod(0o600) print('profile relocated') PY chmod 600 ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore chmod 700 ~/.claude ~/.claude/projects ~/.claude/backups ~/.claude/backups/sessions-* find ~/.claude -type d -perm -0002 -exec chmod 700 {} + chmod 700 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>/dev/null || true kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock true mkdir -p ~/.config/autostart printf '[Desktop Entry]\nType=Application\nName=Geoclue Demo Agent\nHidden=true\n' > ~/.config/autostart/geoclue-demo-agent.desktop systemctl --user stop 'app-geoclue\x2ddemo\x2dagent@autostart.service' || true crontab -l 2>/dev/null | grep -v '/home/daniel/bin/tmp-cleanup' | crontab - rm -rf ~/.local/state/tmp-cleanup sed -i 's/ MOZ_DISABLE_RDD_SANDBOX=1//g' ~/.local/share/applications/firefox-esr.desktop echo "=== verify login env (no value printed) ===" && env -i HOME="$HOME" PATH=/usr/bin:/bin bash -lc 'test -n "$BRAVE_API_KEY" && echo BRAVE_KEY_LOADED || echo BRAVE_KEY_MISSING' 2>&1 | tail -2 echo "=== after capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore ~/.claude ~/.claude/projects ~/.claude/backups/sessions-20251018-192821 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>&1; echo -n 'Autolock='; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock; echo -n 'profile-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.profile; echo -n 'brave.env-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.config/brave.env; echo 'geoclue:'; pgrep -af 'geoclue-2.0/demos/agent' || echo 'demo agent stopped'; echo 'crontab:'; crontab -l 2>&1; echo -n 'firefox flag lines='; grep -c 'MOZ_DISABLE_RDD_SANDBOX=1' ~/.local/share/applications/firefox-esr.desktop; } | tee evidence/hardening/after-user.txt
+123789 /bin/bash -c cd /home/daniel/tmp/harden && echo "=== screensaver dbus ===" && qdbus6 org.kde.screensaver /ScreenSaver 2>&1 | head -20; echo "=== before capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore 2>&1; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock 2>&1; pgrep -af 'geoclue-2.0/demos/agent' || true; crontab -l 2>&1; } | tee evidence/hardening/before-user.txt && echo "=== apply user hardening ===" && python3 - <<'PY' from pathlib import Path p=Path.home()/'.profile' lines=p.read_text().splitlines() keylines=[l for l in lines if l.startswith('export BRAVE_API_KEY=')] assert len(keylines)==1, keylines envp=Path.home()/'.config/brave.env' envp.write_text(keylines[0]+'\n') envp.chmod(0o600) new=[l for l in lines if not l.startswith('export BRAVE_API_KEY=')] if not any('brave.env' in l for l in new):     new += ['', '[ -r "$HOME/.config/brave.env" ] && . "$HOME/.config/brave.env"'] p.write_text('\n'.join(new)+'\n') p.chmod(0o600) print('profile relocated') PY chmod 600 ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore chmod 700 ~/.claude ~/.claude/projects ~/.claude/backups ~/.claude/backups/sessions-* find ~/.claude -type d -perm -0002 -exec chmod 700 {} + chmod 700 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>/dev/null || true kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock true mkdir -p ~/.config/autostart printf '[Desktop Entry]\nType=Application\nName=Geoclue Demo Agent\nHidden=true\n' > ~/.config/autostart/geoclue-demo-agent.desktop systemctl --user stop 'app-geoclue\x2ddemo\x2dagent@autostart.service' || true crontab -l 2>/dev/null | grep -v '/home/daniel/bin/tmp-cleanup' | crontab - rm -rf ~/.local/state/tmp-cleanup sed -i 's/ MOZ_DISABLE_RDD_SANDBOX=1//g' ~/.local/share/applications/firefox-esr.desktop echo "=== verify login env (no value printed) ===" && env -i HOME="$HOME" PATH=/usr/bin:/bin bash -lc 'test -n "$BRAVE_API_KEY" && echo BRAVE_KEY_LOADED || echo BRAVE_KEY_MISSING' 2>&1 | tail -2 echo "=== after capture ===" && { date -Is; stat -c '%a %n' ~/.profile ~/.config/brave.env ~/.claude.json ~/.linear_api_token ~/.pypirc ~/.config/dotenvx/.env ~/.ssh/known_hosts ~/.ssh/id_rsa.keystore ~/.ssh/id_dsa.keystore ~/.claude ~/.claude/projects ~/.claude/backups/sessions-20251018-192821 ~/.local/opt/splashtop-business-3.8.6.0/log ~/.local/opt/splashtop-business-3.8.6.0/dump 2>&1; echo -n 'Autolock='; kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock; echo -n 'profile-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.profile; echo -n 'brave.env-export-count='; grep -c '^export BRAVE_API_KEY=' ~/.config/brave.env; echo 'geoclue:'; pgrep -af 'geoclue-2.0/demos/agent' || echo 'demo agent stopped'; echo 'crontab:'; crontab -l 2>&1; echo -n 'firefox flag lines='; grep -c 'MOZ_DISABLE_RDD_SANDBOX=1' ~/.local/share/applications/firefox-esr.desktop; } | tee evidence/hardening/after-user.txt
+# tmp-cleanup: daily user-owned /tmp age cleanup
+17 4 * * * /home/daniel/bin/tmp-cleanup --delete --days 7 --nested-report >> /home/daniel/.local/state/tmp-cleanup/cron.log 2>&1
+--- /home/daniel/tmp/harden/evidence/hardening/final-state.txt
+# captured: 2026-12-27T10:00:47+01:00
+## user
+600 /home/daniel/.profile
+600 /home/daniel/.config/brave.env
+600 /home/daniel/.claude.json
+600 /home/daniel/.linear_api_token
+600 /home/daniel/.pypirc
+600 /home/daniel/.config/dotenvx/.env
+600 /home/daniel/.ssh/known_hosts
+600 /home/daniel/.ssh/id_rsa.keystore
+600 /home/daniel/.ssh/id_dsa.keystore
+700 /home/daniel/.claude
+700 /home/daniel/.claude/projects
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/log
+700 /home/daniel/.local/opt/splashtop-business-3.8.6.0/opt/splashtop-business/dump
+Autolock=true
+brave_env_key_lines=1
+profile_key_lines=0
+login_shell_key=loaded
+geoclue_demo_procs=0
+geoclue_override=present
+cron_tmp_cleanup=0
+tmp_cleanup_state=absent
+firefox_sandbox_flag=0
+agent_gcr=11
+agent_default=1
+## system
+sudoers_rule=absent
+sysctl_ptrace=1
+sysctl_kptr=1
+journal_disk_usage=Archived and active journals take up 80.4M in the file system.
+journal_du=164M
+failed_units=0
+tor=masked/inactive, tor.service=disabled
+kdeconnect=masked/inactive
+sources=docker.list extrepo_brave_release.sources microsoft-prod.list mise.list 
+ssh_loopback_dropin=present
+nft_conf_accept_lines=0
+docker_daemon_json=present
+dkms_link=absent
+## packages
+libapt-pkg6.0        absent
+libunistring2        absent
+mime-support         absent
+libavcodec59         absent
+libavutil57          absent
+libcodec2-1.0        absent
+libdav1d6            absent
+libjxl0.7            absent
+libmfx1              absent
+librav1e0            absent
+libsvtav1enc1        absent
+libswresample4       absent
+libvpx7              absent
+libx265-199          absent
+virtualbox-7.2       absent
+openjdk-17-jdk       installed
+## live ports (user view)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      128        127.0.0.1:22         0.0.0.0:*   
+LISTEN 0      128            [::1]:22            [::]:*   
+agent_default_identities=0 (ssh-add -l: 'The agent has no identities.')
+--- /home/daniel/tmp/harden/evidence/hardening/sudo-rule-removal.txt
+# captured: 2026-12-27T10:00:47+01:00
+--- visudo check before removal ---
+/etc/sudoers: parsed OK
+/etc/sudoers.d/90-nopasswd: parsed OK
+/etc/sudoers.d/README: parsed OK
+--- before listing ---
+total 24
+drwxr-xr-x   2 root root  4096 Dec 26 14:32 .
+drwxr-xr-x 162 root root 12288 Dec 27 09:20 ..
+-r--r-----   1 root root    31 Dec 26 14:32 90-nopasswd
+-r--r-----   1 root root  1068 Jun 30  2025 README
+--- rule content before removal ---
+daniel ALL=(ALL) NOPASSWD: ALL
+--- remove ---
+rm_rc=0
+--- after listing ---
+total 20
+drwxr-xr-x   2 root root  4096 Dec 27 10:00 .
+drwxr-xr-x 162 root root 12288 Dec 27 09:20 ..
+-r--r-----   1 root root  1068 Jun 30  2025 README
+--- post-removal no-password sudo test ---
+sudo: a password is required
+sudo_n_rc=1

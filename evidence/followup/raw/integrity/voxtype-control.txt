@@ -1,0 +1,17 @@
+Package: voxtype
+Status: install ok installed
+Priority: optional
+Section: default
+Installed-Size: 656356
+Maintainer: Peter Jackson <pete@peteonrails.com>
+Architecture: amd64
+Version: 1.0.1-1
+Depends: libasound2 | libasound2t64, libc6, curl
+Recommends: pipewire-alsa, wtype, wl-clipboard
+Suggests: ydotool, libnotify-bin, libvulkan1
+Conffiles:
+ /etc/voxtype/config.toml 254aacfa0123c2e26ce7ce3b276086be
+Description: Push-to-talk voice-to-text for Linux. Optimized for Wayland, works on X11 too.
+License: MIT
+Vendor: none
+Homepage: https://voxtype.io

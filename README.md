@@ -31,6 +31,10 @@ cd geoclue-ikb.at
 - The demo agent is not the location requester. It is an authorization agent. KDE's `kded6` Night Light component activated GeoClue at 22 recorded logins between 11 June and 26 December 2026; the real requester of a lookup is whichever client calls `Start()`.
 - After the audit, the demo agent was hidden and stopped. GeoClue itself remained active, with its default settings unchanged. Hiding the demo agent does not stop GeoClue, and it is not a privacy switch.
 - No packet capture or request log exists for any earlier day. Only this controlled request proves the endpoint, timing, and byte flow. Historical frequency is a **GAP**.
+- The GeoClue package is pristine: the installed binary and all package files match the signed Debian trixie `.deb` byte for byte. No Trojan, hidden executable, injected library, or `LD_PRELOAD` was found.
+- The "in-process thing" is stock code, not a separate visible process: KDE Night Light's `colorcorrectlocationupdater.so` and Qt's `libqtposition_geoclue2.so` load inside `/usr/bin/kded6`, which talks over D-Bus to `/usr/libexec/geoclue`.
+- The microphone is not held by a rogue process. The default internal microphone was muted at volume 0.69; unmuted, its raw DMIC stream is stuck at a constant negative DC value with no audio variation. The immediate mute is clear, the deeper DMIC/kernel/hardware fault is a **GAP**.
+- GeoClue has **no listed CVE**. The real GeoClue privacy bug is a non-CVE upstream issue (#218, below-threshold location property broadcast), fixed in 2.8.1 and absent from trixie 2.7.2-2. The stack has latent CVEs; none explains the BeaconDB request, the microphone, or the process list.
 
 ---
 
@@ -192,6 +196,112 @@ The demo agent was hidden. The service stayed awake. That is the kind of privacy
 
 ---
 
+## Follow-up: is GeoClue pristine, what happened to the microphone, and where is the in-process thing?
+
+A second pass checked the package, the audio stack, the full process table, three short honey-trap rounds, the relevant CVEs, and the installation provenance. The complete working notes and raw artifacts are in [evidence/followup/](evidence/followup/). The short answer: the package is pristine, the microphone is muted above a stuck DMIC data path, there is no conventional Trojan process, and the hidden actor in the process list is stock KDE code loaded inside `kded6`.
+
+### Package integrity: pristine Debian trixie package
+
+The installed `geoclue-2.0` 2.7.2-2 is the official Debian trixie package, not a locally rebuilt or patched one.
+
+- The downloaded `.deb` matches the signed trixie archive metadata and has SHA256 `5985a3d5e4b31aae1c5c038f7a8004a3de6c66cf6416f527cb0f0c82d4330207`. The archive `InRelease` verified with `gpgv` against the Debian keyring.
+- `/usr/libexec/geoclue` has SHA256 `b5144ce1008187a1e18268c59b686ef065cf42eb05b54a64d29d2b90f3c8d4d8`; `/usr/libexec/geoclue-2.0/demos/agent` has SHA256 `902d0fbf614a7c985a9a98918c41bcbe52a30088ff743996a68f5dfced999908`.
+- `dpkg -V geoclue-2.0` is clean. All 20 md5sum entries and all 3 conffiles match. All 23 regular files and 33 directories match the extracted `.deb` payload: **56/56 MATCH, 0 DIFF**.
+- The source package matches the Debian archive, and applying Debian patches `0001` (SSID), `0002`, and `0003` (User-Agent) to upstream 2.7.2 reproduces the patched tree. The binary contains only the expected URL `https://api.beacondb.net/v1/geolocate`, the SSID field, and `geoclue/2.7.2`; no extra endpoint or unexpected library is present.
+- The running service uses the packaged unit, no systemd drop-ins, no `LD_PRELOAD` or `LD_LIBRARY_PATH`, no local AppArmor additions, empty `/etc/geoclue/conf.d` and `/var/lib/geoclue`, and `/usr/libexec/geoclue (enforce)` AppArmor. All resolved libraries are package-owned Debian packages with clean `dpkg -V`.
+- The only change outside the package is the benign user autostart override `~/.config/autostart/geoclue-demo-agent.desktop` with `Hidden=true`, created after the service started. It is not a package modification.
+- The local `voxtype` 1.0.1-1 `.deb` is not from the Debian archive and has one `dpkg -V` mismatch: `/usr/bin/voxtype` is a symlink to package-owned `voxtype-vulkan` after `voxtype setup gpu --enable`; the target's hash matches. That is a packaging inconsistency in a local tool, not GeoClue.
+
+Limits: no sudo, so `/proc/4036/maps`, `/proc/4036/environ`, `/proc/4036/exe`, and local polkit rules under `/etc/polkit-1/rules.d` were not readable. A source rebuild was not done; package files, signed `.deb`, patch stack, and binary strings/disassembly agree. Memory-only tampering in PID 4036 cannot be ruled out from outside. The full report is [evidence/followup/integrity.md](evidence/followup/integrity.md), with raw checks under [evidence/followup/raw/integrity/](evidence/followup/raw/integrity/).
+
+### Where the in-process thing lives, how it was installed, and when
+
+The location request has no standalone client process to see. The client code is loaded **inside `/usr/bin/kded6`**:
+
+| Component | Path | Package / version | Loaded where |
+| --- | --- | --- | --- |
+| Night Light location plugin | `/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so` | `plasma-workspace` 4:6.3.6-2 | In-process in `kded6` PID 3787 |
+| Qt GeoClue2 positioning plugin | `/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so` | `libqt6positioning6-plugins` 6.8.2-3 | In-process in `kded6` |
+| Qt6 Positioning library | `/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2` | `libqt6positioning6` 6.8.2-3 | In-process in `kded6` |
+| GeoClue daemon | `/usr/libexec/geoclue` | `geoclue-2.0` 2.7.2-2 | Separate process, PID 4036, activated over system D-Bus |
+| Demo authorization agent | `/usr/libexec/geoclue-2.0/demos/agent` | `geoclue-2.0` 2.7.2-2 | Separate process, currently hidden and stopped |
+
+`/proc/3787/maps` confirms the plugins and `libQt6Positioning` are mapped inside `kded6`. `kded6` opens a client on the system bus to `org.freedesktop.GeoClue2`; systemd activates `/usr/libexec/geoclue`; GeoClue talks to out-of-process `wpa_supplicant`, `NetworkManager`, and `ModemManager`, and posts to BeaconDB. The demo agent is a separate authorization helper, not the caller.
+
+**How it arrived:** all of it came in the ordinary Debian desktop package batch on **11 September 2025**. In that batch, PipeWire and WirePlumber were written at 12:03, Qt6 positioning and its GeoClue plugin at 12:04, `kded6` at 12:08:17, `geoclue-2.0` at 12:11:21, and `plasma-workspace` at 12:43:15 (+0200). `geoclue-2.0` was auto-installed as the `Recommends` of `libqt5positioning5`; the runtime caller is the Qt6/KDE stack. The Debian installer ran on 9 July 2025. The exact `apt` command that pulled the batch is lost because apt and dpkg logs start on 3 December 2025, a **GAP**. No bespoke installer, no locally built geo package, no local Qt plugin, no `/etc/ld.so.preload`, no `LD_PRELOAD` or `LD_LIBRARY_PATH`, and no local PipeWire or WirePlumber module was found. The "Trojan" is stock KDE Night Light calling stock GeoClue.
+
+Two side effects worth knowing:
+- GeoClue currently keeps a lingering `/org/freedesktop/GeoClue2/Client/1` object with `InUse=false`; `kded6` is the inferred owner. It is a live D-Bus object, not a visible client process.
+- `kdeconnectd` restarted at 12:01:59 on 27 December via D-Bus activation from `plasma-browser-integration-host`, even though its user autostart unit was masked during hardening. Masking an autostart unit does not disable D-Bus activation. Its port 1716 was already dropped by nftables.
+
+Raw provenance and maps are under [evidence/followup/raw/provenance/](evidence/followup/raw/provenance/); the full note is [evidence/followup/provenance.md](evidence/followup/provenance.md).
+
+### Microphone: muted source above a stuck DMIC stream
+
+The microphone is not held by a suspicious process. At capture there were **zero source outputs**, no `/dev/snd/pcm*` open at idle, and only PipeWire and WirePlumber held the ALSA control devices. Voxtype was idle with no open PCM, keyd and ydotoold do not touch audio, and Brave and Chromium had registered audio services but no active capture streams.
+
+Two layers are present:
+
+1. **VERIFIED immediate cause: the default source is muted.** Source 59, `alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source` (internal Digital Microphone), was `MUTED` at volume **0.69** (0.90 on 26 December 19:12). The ThinkPad `platform::micmute` LED was on and the UCM switch `Mic ACP LED Capture Switch` was off. Recording from the default source produced pure digital zeros. Unmuting via `wpctl set-mute 59 0` turned the UCM switch on and the LED off; state was restored afterward. Restore the mute with:
+
+```sh
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
+```
+
+2. **VERIFIED symptom, cause GAP: even unmuted, the ACP63 DMIC path emits a stuck DC value, not sound.** Raw ALSA capture from `hw:2,0` (`acp63`, `snd_soc_ps_mach` / `snd_ps_pdm_dma` / `snd_soc_dmic`) stayed near `-2147483648` (negative full scale) with zero variation after the first ~0.2 s, muted or unmuted, and did not respond to a 1 kHz speaker tone. Through PipeWire after unmuting, capture became a constant `-0.32852` full-scale value (`std = 0.0`) after a short start transient. Mic2 is unmuted but is the unavailable 3.5 mm jack source. PipeWire 1.4.2-1 and WirePlumber 0.5.8-2 files verify clean; no custom PipeWire or WirePlumber rules are active. One old custom `99-acp63-microphone.conf` override was created on 8 October 2025 and renamed `.disabled` on 2 November 2026; it would duplicate the stock UCM Mic1 source if re-enabled and does not explain the raw `hw:2,0` DC fault.
+
+The `Device or resource busy` and `Start error: Operation not supported` lines in earlier audit notes are from **2 April 2026 on an old boot**, not this boot. The current boot emitted no PipeWire or ALSA errors during tests. The raw `hw:acp63` device has one substream and returns busy only if another stream is still closing.
+
+The timeline narrows the mute but not the actor:
+
+- 4 August 2025: local `/etc/modprobe.d/blacklist.conf` blacklists `snd_pci_acp6x`.
+- 15 September 2025: unowned `/etc/modprobe.d/audio-fix.conf` sets `snd_hda_intel dmic_detect=0`; these two files are local audio configuration, not package defaults.
+- 8 October 2025: custom ACP63 PipeWire override created; 2 November 2026: disabled.
+- 21 October 2026: voxtype 1.0.1-1 installed from a local `.deb`.
+- 25 December 2026 10:52: **kernel 7.3.8** installed; current boot uses it. A kernel/driver regression is plausible but unproven.
+- 26 December 19:12: Mic1 is 0.90 and not muted. 27 December 13:32: WirePlumber `default-routes` records `mute=true`, volume 0.69. The actor that changed mute/volume is **not logged (GAP)**.
+- 27 December tests: muted default produces zeros; unmuted default and raw `hw:2,0` produce stuck DC; source-outputs stay empty. State restored to muted.
+
+Most likely root cause: a real soft mute (possibly the ThinkPad microphone-mute key or a volume UI, unknown) on top of a DMIC data path that is already stuck at constant DC. The underlying DC fault is below PipeWire: hardware failure, kernel/driver regression after 7.3.8, or a firmware mute latch. Recommended next step: unmute, test `parecord`; if still constant DC, test an older kernel (7.3.4 or earlier) before suspecting hardware or a Trojan. Full detail: [evidence/followup/microphone.md](evidence/followup/microphone.md), raw tests: [evidence/followup/raw/microphone/](evidence/followup/raw/microphone/), trap data: [evidence/followup/traps2.md](evidence/followup/traps2.md).
+
+### Trojan-horse hunt and three short trap rounds
+
+A full process snapshot, thread list, `/proc` check, systemd unit and timer scan, D-Bus name scan, socket scan, autostart/cron/udev scan, and loaded-library check found **no conventional Trojan process, no hidden executable, no executable memfd, no deleted binary running, and no injected library**.
+
+- Every visible executable is package-owned or a known local tool: `geoclue` PID 4036, `voxtype` PID 4162 plus OSD 4349, `keyd` PID 1304, `ydotoold` PID 2220, `pipewire`/`wireplumber`/`pipewire-pulse`, `kded6` PID 3787, `kdeconnectd` PID 246552, Dropbox, Brave/Chromium, Docker containers, and audit tooling.
+- `voxtype` runs the local `.deb` with `/usr/bin/voxtype` repointed to `voxtype-vulkan` after the GPU setup command; it has no open microphone, no network socket, and no hotkey enabled. It is a capability holder, not a microphone thief.
+- `keyd` swaps left alt and left control in `/etc/keyd/default.conf`; `ydotoold` is idle; neither opens audio.
+- Three reversible rounds ran on 27 December around 13:36-13:47 CET with cleanup verified:
+  - **Round A, microphone, 55 s plus validation:** no unknown process opened `/dev/snd` or a PipeWire source; default Mic1 muted at 69 % produced digital zero; unmuted produced stuck DC; CVE/process noise absent. Mic2 low noise floor did not hear the test tone.
+  - **Round B, file/process canary, 65 s:** three canary files received zero inotify, fd, or atime hits. All 50 new PIDs were accounted for by other audit shells, Docker PostgreSQL `pg_isready` health checks every ~8-17 s, Brave/Chromium churn, and kernel workers.
+  - **Round C, loopback listeners, 65 s:** listeners on `127.0.0.1:53099`, `9229`, `1747`, and `17500` received **zero connections**. New TCP rows belonged to other audit commands; no geoclue, voxtype, Dropbox, or unknown process touched them.
+- Trap cleanup: ports free, canary files removed, no trap processes, PipeWire state and default source unchanged. Raw logs: [evidence/followup/raw/traps/](evidence/followup/raw/traps/); findings: [evidence/followup/traps2.md](evidence/followup/traps2.md); process report: [evidence/followup/processes.md](evidence/followup/processes.md).
+
+### CVEs and where the real vulnerability is
+
+**GeoClue has no CVE.** Debian's Security Tracker has no open or resolved CVE for source package `geoclue-2.0`; the full tracker JSON has no `geoclue-2.0` key or GeoClue description; NVD keyword search returns zero. Debian's 2.7.2-2 changelog has no CVE references; patches `0001`-`0003` are SSID and User-Agent features. The installed version is the current trixie candidate; trixie has no GeoClue security update. Forky and sid have 2.8.2-2.
+
+Two distinct things are worth separating:
+
+1. **Design and privacy exposure, no CVE:** Wi-Fi source enabled plus a client `Start()` at accuracy 6 passively scans nearby access points and POSTs BSSID, SSID, signal, and age to BeaconDB. `submit-data=false` only disables separate GPS/NMEA geosubmit; it does not disable the lookup. Debian patch `0001` adds SSID to the locate payload. `DesktopId` is self-asserted; a client with no XDG desktop ID is treated as a `system_app` and skips `AuthorizeApp`; `CreateClient` waits indefinitely for a registered agent. These are code/design behaviours, not CVEs.
+2. **A real unpatched GeoClue privacy bug, still no CVE:** upstream issue #218, "Leaks Location data on below threshold updates". In 2.7.2 a below-threshold update still mutates the client's `Location` property and emits a broadcast `PropertiesChanged` signal on the system bus, readable by other bus peers. Fixed by commit `e2d5ae9a` in upstream 2.8.1 (9 April 2026); not backported to trixie 2.7.2-2. It requires non-zero `TimeThreshold` or `DistanceThreshold`; the controlled probe used zeros and did not trigger it. Whether KDE's client uses non-zero thresholds was not measured.
+
+The installed stack carries latent CVEs; none was observed or explains the events:
+
+| Package, installed version | Key open CVEs (Debian tracker, 2026-12-27) | Relevance |
+| --- | --- | --- |
+| `libsoup-3.0-0` 3.6.5-3 | **CVE-2026-85197** (HTTP/2 client UAF, 7.6), **CVE-2026-1761** (multipart stack overflow, 8.6), **CVE-2025-12105** (HTTP/2 queue UAF, 7.5), CVE-2026-15712/15713; 46 open trixie entries | GeoClue uses HTTP/2 to BeaconDB; plausible library attack surface, no malformed frames or crash seen |
+| `glib-networking` 2.80.1-1 / GnuTLS 3.8.9 | CVE-2026-113623, CVE-2026-10028, CVE-2026-103963; minor GnuTLS DoS entries | TLS handshake/memory DoS under malicious or slow peer; no redirect/query cause |
+| `libglib2.0-0t64` 2.84.4-3~deb13u5 | CVE-2026-140124/140063/139844, CVE-2026-113626/86469 | GDBus DoS and local temp-file races; installed version has the earlier GDBus fixes |
+| `pipewire` 1.4.2-1 | **CVE-2026-5674** (PulseAudio layer library load, sandbox escape/RCE, 8.8), **CVE-2026-133004** (client overwrites access label, bypassing audio restrictions), CVE-2026-14330/14324 | Audio access bypass/DoS; no evidence of exploitation and no ordinary desktop cause of the muted/stuck DMIC |
+| `wireplumber` 0.5.8-2 | None listed | Current trixie candidate |
+| `wpasupplicant` 2:2.10-24+deb13u2 | Applicable 2026 client CVEs fixed in trixie-security | No applicable open client CVE found |
+| `systemd` 257.13-1~deb13u1 | CVE-2026-15059 (oomd process termination, 5.5), CVE-2026-16742 (homed LPE, 6.7) | No evidence oomd killed anything; unrelated to hidden process |
+| `polkitd` 126-2 | CVE-2026-4897 (helper OOM DoS), CVE-2025-7519 | Not used by GeoClue's own agent |
+| `alsa-lib` 1.2.14-1+deb13u1 | CVE-2026-90781/96674/96675/56109 | Crafted ALSA config/topology parsing; no evidence tied to this failure |
+
+Bottom line: the real vulnerability is **stock KDE Night Light plus stock GeoClue defaults** sending the surrounding Wi-Fi environment to BeaconDB, plus one unpatched non-CVE privacy bug (#218) that can broadcast location to system-bus peers when a client uses thresholds. No GeoClue CVE exists; no stack CVE explains the observed request, microphone fault, process list, or stalled `CreateClient`. Table and sources: [evidence/followup/cves.tsv](evidence/followup/cves.tsv), full research: [evidence/followup/cves.md](evidence/followup/cves.md). Machine-readable summary: [evidence/followup/summary.json](evidence/followup/summary.json).
+
 ## Check whether your computer is affected
 
 The scripts run without root for the basics and do not modify configuration. They are written for Debian and Ubuntu-like systemd systems.
@@ -345,6 +455,10 @@ The raw trace is larger than the public excerpt and contains all SSIDs, BSSIDs, 
 - **Demo agent role:** it is an authorization agent, not the requester. Hiding it stopped the helper, not GeoClue. With no agent registered, `CreateClient` stalled in the 27 December test until a demo agent was started. Next-login authorization was not tested.
 - **Logger visibility:** default GeoClue logging records no per-query line. Debug logging would record SSIDs/BSSIDs and was not enabled for the trap.
 - **Hospital network:** its DNS, DHCP, NAT, controller, and request logs are outside this evidence. No claim is made about what the hospital retained.
+- **Package integrity:** verified byte-for-byte against the signed Debian `.deb`; source rebuild not performed; `/proc/4036/maps`, `/proc/4036/environ`, `/proc/4036/exe`, and local polkit rules unreadable without root. Memory-only tampering is not ruled out.
+- **Microphone:** default source muted at capture; who muted it and changed volume from 0.90 to 0.69 is unlogged. Underlying DMIC stuck-DC fault has no confirmed hardware, kernel, or firmware cause; no boot comparison was run. State at close remains muted at 0.69.
+- **Trojan hunt:** no sudo, so root process maps, environ, and fds were mostly unreadable; trap windows were ~1 minute each with 0.4-1 s sampling. No tcpdump or eBPF capture; no packet capture was made in the follow-up traps.
+- **CVEs:** checked against Debian tracker, NVD, CVE.org, and changelogs on 2026-12-27; no CVE reproduced. Issue #218 threshold values of KDE's real client were not measured.
 - **Host privacy:** the public report names the hospital, city, connected SSID, and observed coordinates as requested. It omits the machine user name, host name, private addresses, other SSIDs, BSSIDs, paths, and personal accounts. The GitHub account `dnouri` and contact `geoclue@ikb.at` are the public identity and contact.
 
 ---
@@ -362,6 +476,7 @@ The raw trace is larger than the public excerpt and contains all SSIDs, BSSIDs, 
 - Ichnaea/MLS-compatible geolocate API reference: <https://ichnaea.readthedocs.io/en/latest/api/geolocate.html>
 - Local installed documentation: `man 5 geoclue`, `/usr/share/doc/geoclue-2.0/README.Debian`, `/etc/geoclue/geoclue.conf`
 - Sanitized evidence and byte accounting: [evidence/transmission.json](evidence/transmission.json), [evidence/byte-accounting.tsv](evidence/byte-accounting.tsv), [evidence/sanitized-network-excerpt.txt](evidence/sanitized-network-excerpt.txt)
+- Follow-up reports and raw artifacts: [evidence/followup/](evidence/followup/), [evidence/followup/summary.json](evidence/followup/summary.json), [evidence/followup/cves.tsv](evidence/followup/cves.tsv)
 
 ## Technical assistance
 

@@ -1,0 +1,3 @@
+default-muted.wav: frames=294912 (6.14s) ch=1 rate=48000 rms=0.0 peak=0 frac_abs_gt_32=0.000
+mic2-idle.wav: frames=294912 (6.14s) ch=1 rate=48000 rms=22.3 peak=178 frac_abs_gt_32=0.068
+mic2-tone.wav: frames=262144 (5.46s) ch=1 rate=48000 rms=14.9 peak=68 frac_abs_gt_32=0.029

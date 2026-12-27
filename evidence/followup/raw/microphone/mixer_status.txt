@@ -1,0 +1,187 @@
+=== amixer c1 contents ===
+numid=12,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=11,iface=CARD,name='Mic Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=13,iface=CARD,name='Speaker Phantom Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+numid=10,iface=MIXER,name='Master Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=9,iface=MIXER,name='Master Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=87,step=0
+  : values=87
+  | dBscale-min=-65.25dB,step=0.75dB,mute=0
+numid=2,iface=MIXER,name='Headphone Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=off,off
+numid=1,iface=MIXER,name='Headphone Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=87,step=0
+  : values=0,0
+  | dBscale-min=-65.25dB,step=0.75dB,mute=0
+numid=16,iface=MIXER,name='PCM Playback Volume'
+  ; type=INTEGER,access=rw---RW-,values=2,min=0,max=255,step=0
+  : values=255,255
+  | dBscale-min=-51.00dB,step=0.20dB,mute=0
+numid=20,iface=MIXER,name='Mic ACP LED Capture Switch'
+  ; type=BOOLEAN,access=rw----W-,values=1
+  : values=off
+numid=8,iface=MIXER,name='Mic Boost Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=3,step=0
+  : values=3,3
+  | dBscale-min=0.00dB,step=10.00dB,mute=0
+numid=7,iface=MIXER,name='Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=6,iface=MIXER,name='Capture Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=63,step=0
+  : values=63,63
+  | dBscale-min=-17.25dB,step=0.75dB,mute=0
+numid=5,iface=MIXER,name='Auto-Mute Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disabled'
+  ; Item #1 'Enabled'
+  : values=0
+numid=17,iface=MIXER,name='Digital Capture Volume'
+  ; type=INTEGER,access=rw---RW-,values=2,min=0,max=120,step=0
+  : values=60,60
+  | dBscale-min=-30.00dB,step=0.50dB,mute=0
+numid=4,iface=MIXER,name='Speaker Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=3,iface=MIXER,name='Speaker Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=87,step=0
+  : values=81,81
+  | dBscale-min=-65.25dB,step=0.75dB,mute=0
+numid=15,iface=PCM,name='Capture Channel Map'
+  ; type=INTEGER,access=r--v-R--,values=2,min=0,max=36,step=0
+  : values=0,0
+  | container
+    | chmap-fixed=FL,FR
+numid=14,iface=PCM,name='Playback Channel Map'
+  ; type=INTEGER,access=r--v-R--,values=2,min=0,max=36,step=0
+  : values=0,0
+  | container
+    | chmap-fixed=FL,FR
+=== amixer c2 contents ===
+=== /proc/asound/card1 pcm0c ===
+closed
+--- hw_params
+closed
+=== card2 pcm0c ===
+closed
+=== card1 pcm0p ===
+closed
+=== card2 dir ===
+total 0
+dr-xr-xr-x 3 root root 0 Dec 26 18:14 .
+dr-xr-xr-x 7 root root 0 Dec 26 18:14 ..
+-r--r--r-- 1 root root 0 Dec 27 13:37 id
+dr-xr-xr-x 3 root root 0 Dec 26 18:14 pcm0c
+total 0
+dr-xr-xr-x 2 root root 0 Dec 26 18:14 .
+dr-xr-xr-x 3 root root 0 Dec 26 18:14 ..
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+=== snd open files ===
+/proc/asound/card0/pcm3p/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+
+/proc/asound/card0/pcm7p/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+
+/proc/asound/card0/pcm8p/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+
+/proc/asound/card1/pcm0c/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+
+/proc/asound/card1/pcm0p/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+
+/proc/asound/card2/pcm0c/sub0/:
+total 0
+-r--r--r-- 1 root root 0 Dec 27 13:37 hw_params
+-r--r--r-- 1 root root 0 Dec 27 13:37 info
+-rw-r--r-- 1 root root 0 Dec 27 13:37 prealloc
+-r--r--r-- 1 root root 0 Dec 27 13:37 prealloc_max
+-r--r--r-- 1 root root 0 Dec 26 18:14 status
+-r--r--r-- 1 root root 0 Dec 27 13:37 sw_params
+=== lsof /dev/snd ===
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/38f174599f21e22126109d6eafeafdc45a8278fed349057dbd7736371aac7af2/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/52b10077582bff4aa37e6e42b94be9851c77d716b67ab6e846bb2335e80ba53d/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/overlay2/70f7d3d13052d3b215e3aba75f256054ecab222ed26ff1d91b72c418b72c5e2d/merged
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/c64f6bf1ebfb
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/370d954a1a2e
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/526b5f3e8c59
+      Output information may be incomplete.
+COMMAND    PID   USER FD   TYPE DEVICE SIZE/OFF NODE NAME
+pipewire  2210 daniel 46u   CHR 116,10      0t0  732 /dev/snd/controlC1
+pipewire  2210 daniel 47u   CHR  116,6      0t0  699 /dev/snd/controlC0
+pipewire  2210 daniel 48u   CHR 116,12      0t0  736 /dev/snd/controlC2
+pipewire  2210 daniel 57u   CHR  116,1      0t0  413 /dev/snd/seq
+pipewire  2210 daniel 58u   CHR  116,1      0t0  413 /dev/snd/seq
+wireplumb 2212 daniel 24u   CHR  116,6      0t0  699 /dev/snd/controlC0
+wireplumb 2212 daniel 25u   CHR 116,10      0t0  732 /dev/snd/controlC1
+wireplumb 2212 daniel 26u   CHR 116,12      0t0  736 /dev/snd/controlC2
+wireplumb 2212 daniel 27u   CHR  116,6      0t0  699 /dev/snd/controlC0
+wireplumb 2212 daniel 28u   CHR  116,6      0t0  699 /dev/snd/controlC0
+wireplumb 2212 daniel 29u   CHR 116,10      0t0  732 /dev/snd/controlC1
+wireplumb 2212 daniel 30u   CHR  116,6      0t0  699 /dev/snd/controlC0
+wireplumb 2212 daniel 31u   CHR 116,12      0t0  736 /dev/snd/controlC2
+wireplumb 2212 daniel 32u   CHR 116,10      0t0  732 /dev/snd/controlC1
+wireplumb 2212 daniel 33u   CHR 116,10      0t0  732 /dev/snd/controlC1
+wireplumb 2212 daniel 34u   CHR 116,12      0t0  736 /dev/snd/controlC2
+=== fuser /dev/snd ===
+                     USER        PID ACCESS COMMAND
+/dev/snd/controlC0:  daniel     2210 F.... pipewire
+                     daniel     2212 F.... wireplumber
+/dev/snd/controlC1:  daniel     2210 F.... pipewire
+                     daniel     2212 F.... wireplumber
+/dev/snd/controlC2:  daniel     2210 F.... pipewire
+                     daniel     2212 F.... wireplumber
+/dev/snd/seq:        daniel     2210 F.... pipewire
+=== /proc/asound/card2/id ===
+acp63

@@ -1,0 +1,199 @@
+=== mtimes relevant configs ===
+2025-10-08 18:36:11.423227732 +0200 /home/daniel/.config/pipewire/pipewire.conf.d/99-acp63-microphone.conf.disabled
+2026-12-26 18:14:38.971523662 +0100 /home/daniel/.local/state/wireplumber/default-nodes
+2026-12-17 01:23:39.658681498 +0100 /home/daniel/.local/state/wireplumber/default-profile
+2026-12-27 13:32:24.578947729 +0100 /home/daniel/.local/state/wireplumber/default-routes
+2026-12-27 13:38:06.195740470 +0100 /home/daniel/.local/state/wireplumber/stream-properties
+2026-11-03 21:27:17.397698778 +0100 /home/daniel/.config/voxtype/config.toml
+2025-07-09 23:08:10.538968885 +0200 /home/daniel/.config/pulse/cookie
+=== dpkg log relevant ===
+/var/log/dpkg.log.1:2026-11-01 17:38:06 purge libasound2-plugins:i386 1.2.12-2+b1 <none>
+/var/log/dpkg.log.1:2026-11-01 17:38:06 status config-files libasound2-plugins:i386 1.2.12-2+b1
+/var/log/dpkg.log.1:2026-11-01 17:38:06 status not-installed libasound2-plugins:i386 <none>
+/var/log/dpkg.log.1:2026-11-01 17:38:07 purge libpulse0:i386 17.0+dfsg1-2+b1 <none>
+/var/log/dpkg.log.1:2026-11-01 17:38:07 status config-files libpulse0:i386 17.0+dfsg1-2+b1
+/var/log/dpkg.log.1:2026-11-01 17:38:07 status not-installed libpulse0:i386 <none>
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:26 install obs-pipewire-audio-capture:amd64 <none> 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:26 status half-installed obs-pipewire-audio-capture:amd64 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:26 status unpacked obs-pipewire-audio-capture:amd64 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:27 configure obs-pipewire-audio-capture:amd64 1.2.0-1 <none>
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:27 status unpacked obs-pipewire-audio-capture:amd64 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:27 status half-configured obs-pipewire-audio-capture:amd64 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 12:48:27 status installed obs-pipewire-audio-capture:amd64 1.2.0-1
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 install keyd:amd64 <none> 2.5.0-4
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 status half-installed keyd:amd64 2.5.0-4
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 status unpacked keyd:amd64 2.5.0-4
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 configure keyd:amd64 2.5.0-4 <none>
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 status unpacked keyd:amd64 2.5.0-4
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 status half-configured keyd:amd64 2.5.0-4
+/var/log/dpkg.log.11.gz:2026-01-09 13:57:36 status installed keyd:amd64 2.5.0-4
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:02 install voxtype:amd64 <none> 1.0.1-1
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:02 status half-installed voxtype:amd64 1.0.1-1
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:04 status unpacked voxtype:amd64 1.0.1-1
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:04 configure voxtype:amd64 1.0.1-1 <none>
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:04 status unpacked voxtype:amd64 1.0.1-1
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:04 status half-configured voxtype:amd64 1.0.1-1
+/var/log/dpkg.log.2.gz:2026-10-21 17:24:05 status installed voxtype:amd64 1.0.1-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 upgrade libasound2t64:amd64 1.2.14-1 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 status half-configured libasound2t64:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 status unpacked libasound2t64:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 status half-configured libasound2t64:i386 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 status half-installed libasound2t64:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:54 status unpacked libasound2t64:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 upgrade libasound2t64:i386 1.2.14-1 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2t64:i386 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-installed libasound2t64:i386 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 upgrade libasound2-data:all 1.2.14-1 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2-data:all 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-data:all 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-installed libasound2-data:all 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-data:all 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 upgrade libasound2-dev:amd64 1.2.14-1 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2-dev:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-dev:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-installed libasound2-dev:amd64 1.2.14-1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-dev:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 configure libasound2-data:all 1.2.14-1+deb13u1 <none>
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-data:all 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2-data:all 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status installed libasound2-data:all 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 configure libasound2t64:amd64 1.2.14-1+deb13u1 <none>
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2t64:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2t64:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status installed libasound2t64:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 configure libasound2t64:i386 1.2.14-1+deb13u1 <none>
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status installed libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 configure libasound2-dev:amd64 1.2.14-1+deb13u1 <none>
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status unpacked libasound2-dev:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status half-configured libasound2-dev:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-13 07:02:55 status installed libasound2-dev:amd64 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:58 status installed libasound2-plugins:i386 1.2.12-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:58 remove libasound2-plugins:i386 1.2.12-2+b1 <none>
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:58 status half-configured libasound2-plugins:i386 1.2.12-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:58 status half-installed libasound2-plugins:i386 1.2.12-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:58 status config-files libasound2-plugins:i386 1.2.12-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status installed libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 remove libasound2t64:i386 1.2.14-1+deb13u1 <none>
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status half-configured libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status half-installed libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status config-files libasound2t64:i386 1.2.14-1+deb13u1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status not-installed libasound2t64:i386 <none>
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status installed libpulse0:i386 17.0+dfsg1-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 remove libpulse0:i386 17.0+dfsg1-2+b1 <none>
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status half-configured libpulse0:i386 17.0+dfsg1-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status half-installed libpulse0:i386 17.0+dfsg1-2+b1
+/var/log/dpkg.log.3.gz:2026-09-25 01:39:59 status config-files libpulse0:i386 17.0+dfsg1-2+b1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:27 install ydotool:amd64 <none> 1.0.4-2~bpo13+1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:27 status half-installed ydotool:amd64 1.0.4-2~bpo13+1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:28 status unpacked ydotool:amd64 1.0.4-2~bpo13+1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:28 configure ydotool:amd64 1.0.4-2~bpo13+1 <none>
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:28 status unpacked ydotool:amd64 1.0.4-2~bpo13+1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:28 status half-configured ydotool:amd64 1.0.4-2~bpo13+1
+/var/log/dpkg.log.9.gz:2026-03-03 17:25:28 status installed ydotool:amd64 1.0.4-2~bpo13+1
+/var/log/apt/history.log.11.gz:Commandline: apt install obs-studio obs-plugins obs-pipewire-audio-capture
+/var/log/apt/history.log.11.gz:Install: libobs0t64:amd64 (30.2.3+dfsg-3, automatic), libluajit-5.1-2:amd64 (2.1.0+openresty20250117-2, automatic), obs-plugins:amd64 (30.2.3+dfsg-3), obs-pipewire-audio-capture:amd64 (1.2.0-1), obs-studio:amd64 (30.2.3+dfsg-3), libsrt1.5-openssl:amd64 (1.5.4-1, automatic), libluajit-5.1-common:amd64 (2.1.0+openresty20250117-2, automatic)
+/var/log/apt/history.log.11.gz:Commandline: apt install keyd
+/var/log/apt/history.log.11.gz:Install: keyd:amd64 (2.5.0-4)
+/var/log/apt/history.log.1.gz:Purge: libpulse0:i386 (), fonts-tlwg-mono:amd64 (), asymptote:amd64 (), fonts-tlwg-kinnari:amd64 (), texlive-lang-portuguese:amd64 (), latex-cjk-korean:amd64 (), latex-cjk-japanese-wadalab:amd64 (), fonts-tlwg-typist:amd64 (), texlive-lang-spanish:amd64 (), latex-cjk-chinese-arphic-gkai00mp:amd64 (), fonts-tlwg-garuda:amd64 (), biber:amd64 (), linux-image-6.17.10-1-liquorix-amd64:amd64 (), texlive-lang-european:amd64 (), texlive-lang-cyrillic:amd64 (), latex-cjk-chinese:amd64 (), latex-cjk-japanese:amd64 (), linux-image-7.0.10+deb13-amd64:amd64 (), texinfo:amd64 (), texlive-humanities:amd64 (), linux-image-7.0.4+deb13-amd64:amd64 (), latex-cjk-chinese-arphic-gbsn00lp:amd64 (), texlive-lang-korean:amd64 (), libasound2-plugins:i386 (), irqbalance:amd64 (), libgdk-pixbuf-2.0-0:i386 (), fonts-tlwg-typo:amd64 (), texlive-music:amd64 (), linux-image-6.19.6+deb13-amd64:amd64 (), libvdpau1:i386 (), latex-cjk-chinese-arphic-bsmi00lp:amd64 (), libgl1-mesa-dri:i386 (), texlive-games:amd64 (), texlive-lang-polish:amd64 (), texlive-lang-italian:amd64 (), linux-image-6.18.5+deb13-amd64:amd64 (), texlive-bibtex-extra:amd64 (), latex-cjk-chinese-arphic-bkai00mp:amd64 (), texlive-lang-czechslovak:amd64 (), texlive-lang-cjk:amd64 (), fonts-tlwg-laksaman:amd64 (), libvdpau-va-gl1:i386 (), asymptote-doc:amd64 (), texlive-publishers:amd64 (), texlive-lang-chinese:amd64 (), latex-cjk-thai:amd64 (), texlive-formats-extra:amd64 (), texlive-lang-english:amd64 (), fonts-unfonts-core:amd64 (), libxml-sax-perl:amd64 (), texlive-humanities-doc:amd64 (), fonts-baekmuk:amd64 (), texlive-lang-arabic:amd64 (), texlive-lang-other:amd64 (), fonts-tlwg-loma:amd64 (), fonts-tlwg-norasi:amd64 (), latex-cjk-common:amd64 (), openjade:amd64 (), fonts-tlwg-umpush:amd64 (), fonts-unfonts-extra:amd64 (), texlive-lang-french:amd64 (), texlive-lang-german:amd64 (), fonts-tlwg-waree:amd64 (), texlive-publishers-doc:amd64 (), texlive-lang-japanese:amd64 ()
+/var/log/apt/history.log.2.gz:Commandline: apt install ./voxtype_1.0.1-1_amd64.deb
+/var/log/apt/history.log.2.gz:Install: voxtype:amd64 (1.0.1-1)
+/var/log/apt/history.log.3.gz:Upgrade: libatopology2t64:amd64 (1.2.14-1, 1.2.14-1+deb13u1), libasound2t64:amd64 (1.2.14-1, 1.2.14-1+deb13u1), libasound2t64:i386 (1.2.14-1, 1.2.14-1+deb13u1), libasound2-data:amd64 (1.2.14-1, 1.2.14-1+deb13u1), libasound2-dev:amd64 (1.2.14-1, 1.2.14-1+deb13u1)
+/var/log/apt/history.log.3.gz:Remove: libvulkan1:i386 (1.4.309.0-1), libtext-unidecode-perl:amd64 (1.30-3), libhwy1t64:i386 (1.2.0-2+b2), libxcb-present0:i386 (1.17.0-2+b1), fonts-tlwg-waree-otf:amd64 (1:0.7.3-1), libxml-namespacesupport-perl:amd64 (1.12-2), libgomp1:i386 (14.2.0-19), texinfo-lib:amd64 (7.1.1-1+b1), libpulse0:i386 (17.0+dfsg1-2+b1), libwebpmux3:i386 (1.5.0-0.1), fonts-tlwg-mono:amd64 (1:0.7.3-1), elpa-helm-core:amd64 (4.0.3-1), libvpx9:i386 (1.15.0-2.1+deb13u1), libxxf86vm1:i386 (1:1.1.4-1+b4), libcodec2-1.2:i386 (1.2.0-3), fonts-tlwg-sawasdee-otf:amd64 (1:0.7.3-1), elpa-htmlize:amd64 (1.58-1), libsharpyuv0:i386 (1.5.0-0.1), asymptote:amd64 (3.02+ds-1), fonts-tlwg-kinnari:amd64 (1:0.7.3-1), libglx-mesa0:i386 (25.0.7-2+deb13u1), libtwolame0:i386 (0.4.0-2+b2), fonts-tlwg-sawasdee:amd64 (1:0.7.3-1), linux-kbuild-7.0.4+deb13:amd64 (7.0.4-1~bpo13+1), libtheoraenc1:i386 (1.2.0~alpha1+dfsg-6), va-driver-all:i386 (2.22.0-3), libjack-jackd2-0:i386 (1.9.22~dfsg-4), libdatrie1:i386 (0.2.13-3+b1), libthai0:i386 (0.1.29-2+b1), libdatetime-format-builder-perl:amd64 (0.8300-1), texlive-lang-portuguese:amd64 (2024.20250309-1), libxrender1:i386 (1:0.9.12-1), liblist-someutils-perl:amd64 (0.59-1), libparams-validate-perl:amd64 (1.31-2+b3), libglvnd0:i386 (1.7.0-1+b2), latex-cjk-japanese-wadalab:amd64 (0.20050817-20), libkdsoap-qt6-2:amd64 (2.2.0+dfsg-3), fonts-tlwg-typist:amd64 (1:0.7.3-1), linux-base-6.18.5+deb13-amd64:amd64 (6.18.5-1~bpo13+1), libtinfo6:i386 (6.5+20250216-2), libx11-xcb1:i386 (2:1.8.12-1), libxshmfence1:i386 (1.3.3-1), libdecor-0-0:i386 (0.2.2-2), libpango-1.0-0:i386 (1.56.3-1), linux-headers-6.18.5+deb13-amd64:amd64 (6.18.5-1~bpo13+1), texlive-lang-spanish:amd64 (2024.20250309-1), latex-cjk-chinese-arphic-gkai00mp:amd64 (2.2), libflac14:i386 (1.5.0+ds-2), libtasn1-6:i386 (4.20.0-2+deb13u1), libbusiness-issn-perl:amd64 (1.008-1), libexporter-tiny-perl:amd64 (1.006002-1), elpa-folding:amd64 (0.0~git20240308.b27c4a1-2), markdown:amd64 (1.0.1-14), libxml-writer-perl:amd64 (0.900-2), libclass-inspector-perl:amd64 (1.36-3), libwayland-cursor0:i386 (1.23.1-3), fonts-tlwg-garuda:amd64 (1:0.7.3-1), biber:amd64 (2.20-2), fonts-tlwg-purisa:amd64 (1:0.7.3-1), libx264-164:i386 (2:0.164.3108+git31e19f9-2+b1), libshine3:i386 (3.1.1-2+b2), texlive-lang-european:amd64 (2024.20250309-1), libostyle1t64:amd64 (1.4devel1-23.3), liblzma5:i386 (5.8.1-1+deb13u1), libaom3:i386 (3.12.1-1+deb13u1), libhogweed6t64:i386 (3.10.1-1), texlive-lang-cyrillic:amd64 (2024.20250309-1), fonts-tlwg-norasi-otf:amd64 (1:0.7.3-1), libxcb-dri2-0:i386 (1.17.0-2+b1), fonts-tlwg-typo-otf:amd64 (1:0.7.3-1), libxcb-dri3-0:i386 (1.17.0-2+b1), libx265-215:i386 (4.1-2), libcairo2:i386 (1.18.4-1+b1), libgbm1:i386 (25.0.7-2+deb13u1), libpciaccess0:i386 (0.17-3+b3), libsort-key-perl:amd64 (1.33-3+b5), libxcursor1:i386 (1:1.2.3-1), libexpat1:i386 (2.8.3-1~deb13u1), texinfo:amd64 (7.1.1-1), libp11-kit0:i386 (0.25.5-3), elpa-helm:amd64 (4.0.3-1), libbusiness-ismn-perl:amd64 (1.205-1), texlive-humanities:amd64 (2024.20250309-2), linux-image-7.0.4+deb13-amd64:amd64 (7.0.4-1~bpo13+1), libdeflate0:i386 (1.23-2), elpa-browse-kill-ring:amd64 (2.0.0-5), libwayland-server0:i386 (1.23.1-3), libglx0:i386 (1.7.0-1+b2), libdav1d7:i386 (1.5.1-1), libkdsoapwsdiscoveryclient0:amd64 (0.4.0-2), liblist-moreutils-perl:amd64 (0.430-2), libfribidi0:i386 (1.0.16-1), mesa-libgallium:i386 (25.0.7-2+deb13u1), elpa-apache-mode:amd64 (2.2.0-7), latex-cjk-chinese-arphic-gbsn00lp:amd64 (2.2), linux-kbuild-6.18.5+deb13:amd64 (6.18.5-1~bpo13+1), libtiff6:i386 (4.7.0-3+deb13u3), linux-binary-7.0.4+deb13-amd64:amd64 (7.0.4-1~bpo13+1), libpixman-1-0:i386 (0.44.0-3), libsystemd0:i386 (257.13-1~deb13u1), libnumber-compare-perl:amd64 (0.03-3), libfreetype6:i386 (2.13.3+dfsg-1+deb13u1), libva-x11-2:i386 (2.22.0-3), linux-headers-7.0.4+deb13-common:amd64 (7.0.4-1~bpo13+1), libgsm1:i386 (1.0.22-1+b2), libtext-csv-perl:amd64 (2.06-1), fonts-arphic-gkai00mp:amd64 (2.11-16), libxau6:i386 (1:1.0.11-1), elpa-async:amd64 (1.9.9-2), libxcb1:i386 (1.17.0-2+b1), libllvm19:i386 (1:19.1.7-3+b1), librsvg2-common:i386 (2.60.0+dfsg-1), texlive-lang-korean:amd64 (2024.20250309-1), libdatetime-calendar-julian-perl:amd64 (0.107-1), libnuma1:i386 (2.0.19-1), libsvtav1enc2:i386 (2.3.0+dfsg-1), libdb5.3t64:i386 (5.3.28+dfsg2-9), libasound2-plugins:i386 (1.2.12-2+b1), libdata-compare-perl:amd64 (1.29-1), libdatetime-perl:amd64 (2:1.65-1+b2), libdbus-1-3:i386 (1.16.2-2), libxdamage1:i386 (1:1.1.6-1+b2), irqbalance:amd64 (1.9.4-1+deb13u1), fonts-tlwg-typist-otf:amd64 (1:0.7.3-1), libgdk-pixbuf-2.0-0:i386 (2.42.12+dfsg-4+deb13u1), linux-headers-6.18.5+deb13-common:amd64 (6.18.5-1~bpo13+1), fonts-hosny-amiri:amd64 (1.001-1), fonts-tlwg-typo:amd64 (1:0.7.3-1), fonts-tlwg-garuda-otf:amd64 (1:0.7.3-1), texlive-music:amd64 (2024.20250309-2), libva-glx2:amd64 (2.22.0-3), libva-glx2:i386 (2.22.0-3), elpa-diminish:amd64 (0.45-6), libcairo-gobject2:i386 (1.18.4-1+b1), liblerc4:i386 (4.0.0+ds-5), libxml2:i386 (2.12.7+dfsg+really2.9.14-2.1+deb13u3), liblingua-translit-perl:amd64 (0.29-2), libtext-glob-perl:amd64 (0.11-3), libzstd1:i386 (1.5.7+dfsg-1), libgraphite2-3:i386 (1.3.14-2+deb13u1), libbsd0:i386 (0.12.2-2), libfontconfig1:i386 (2.15.0-2.3), libvdpau1:i386 (1.5-3+b1), libbtparse2:amd64 (0.91-1), libudev1:i386 (257.13-1~deb13u1), linux-base-7.0.4+deb13-amd64:amd64 (7.0.4-1~bpo13+1), libgpg-error0:i386 (1.51-4), elpa-color-theme-modern:amd64 (0.0.3-5), libz3-4:i386 (4.13.3-1), elpa-pod-mode:amd64 (1.03-6), libxss1:i386 (1:1.2.3-1+b3), mesa-va-drivers:i386 (25.0.7-2+deb13u1), latex-cjk-chinese-arphic-bsmi00lp:amd64 (2.2), libnettle8t64:i386 (3.10.1-1), libdecor-0-plugin-1-cairo:i386 (0.2.2-2), libgl1-mesa-dri:i386 (25.0.7-2+deb13u1), libencode-jis2k-perl:amd64 (0.05-1+b3), libencode-eucjpms-perl:amd64 (0.07-5), libasound2t64:i386 (1.2.14-1+deb13u1), libxrandr2:i386 (2:1.5.4-1+b3), libjxl0.11:i386 (0.11.2-0.1~deb13u2), libdatetime-timezone-perl:amd64 (1:2.65-1+2026c), libmp3lame0:i386 (3.100-6+b3), libsoxr0:i386 (0.1.3-4+b2), libclass-singleton-perl:amd64 (1.6-2), libcap2:i386 (1:2.75-10+deb13u1+b3), liblatex-tounicode-perl:amd64 (0.55-1), fonts-sil-padauk:amd64 (5.001-1), texlive-games:amd64 (2024.20250309-2), texlive-lang-polish:amd64 (2024.20250309-1), libsnappy1v5:i386 (1.2.2-1), libopus0:i386 (1.5.2-2), libregexp-common-perl:amd64 (2024080801-1), libpangocairo-1.0-0:i386 (1.56.3-1), libxkbcommon0:i386 (1.7.0-2), vdpau-driver-all:i386 (1.5-3+b1), texlive-lang-italian:amd64 (2024.20250309-1), libavcodec61:i386 (7:7.1.5-0+deb13u1), libxcb-render0:i386 (1.17.0-2+b1), libusb-1.0-0:i386 (2:1.0.28-1), libjpeg62-turbo:i386 (1:2.1.5-4), texlive-bibtex-extra:amd64 (2024.20250309-2), libzvbi0t64:i386 (0.2.44-1), i965-va-driver:i386 (2.4.1+dfsg1-2), libgcrypt20:i386 (1.11.0-7+deb13u1), latex-cjk-chinese-arphic-bkai00mp:amd64 (2.2), texlive-lang-czechslovak:amd64 (2024.20250309-1), elpa-muttrc-mode:amd64 (1.2.1-5), libfile-find-rule-perl:amd64 (0.34-4), texlive-lang-cjk:amd64 (2024.20250309-1), linux-headers-7.0.4+deb13-amd64:amd64 (7.0.4-1~bpo13+1), fonts-tlwg-umpush-otf:amd64 (1:0.7.3-1), fonts-tlwg-laksaman:amd64 (1:0.7.3-1), mesa-vulkan-drivers:i386 (25.0.7-2+deb13u1), fonts-arphic-bsmi00lp:amd64 (2.10-18), libvorbisenc2:i386 (1.3.7-3), libasyncns0:i386 (0.8-6+b5), libvdpau-va-gl1:i386 (0.4.2-2), libpangoft2-1.0-0:i386 (1.56.3-1), libxvidcore4:i386 (2:1.3.7-1+b2), elpa-tabbar:amd64 (2.2-6), libclass-accessor-perl:amd64 (0.51-2), asymptote-doc:amd64 (3.02+ds-1), zenity-common:amd64 (4.1.90-1), texlive-publishers:amd64 (2024.20250309-2), libsndfile1:i386 (1.2.2-2+deb13u1), libperlio-utf8-strict-perl:amd64 (0.010-1+b3), libavutil59:i386 (7:7.1.5-0+deb13u1), zenity:amd64 (4.1.90-1), texlive-lang-chinese:amd64 (2024.20250309-1), linux-modules-7.0.4+deb13-amd64:amd64 (7.0.4-1~bpo13+1), texlive-formats-extra:amd64 (2024.20250309-2), libwebp7:i386 (1.5.0-0.1), libdatetime-locale-perl:amd64 (1:1.41-1), fonts-tlwg-mono-otf:amd64 (1:0.7.3-1), libxml-sax-base-perl:amd64 (1.09-3), libspeex1:i386 (1.2.1-3), libbibtex-parser-perl:amd64 (1.05+dfsg-1), libgmp10:i386 (2:6.3.0+dfsg-3), libxxhash0:i386 (0.8.3-2), texlive-lang-english:amd64 (2024.20250309-1), fonts-unfonts-core:amd64 (1:1.0.2-080608-19), libcrypt1:i386 (1:4.4.38-1), librsvg2-2:i386 (2.60.0+dfsg-1), libsamplerate0:i386 (0.2.2-4+b2), ocl-icd-libopencl1:i386 (2.3.3-1), fonts-arphic-gbsn00lp:amd64 (2.11-16), libxcb-glx0:i386 (1.17.0-2+b1), libdatetime-format-strptime-perl:amd64 (1.7900-1), liblist-utilsby-perl:amd64 (0.12-2), liblist-allutils-perl:amd64 (0.19-1), libogg0:i386 (1.3.5-3+b2), libxinerama1:i386 (2:1.1.4-3+b4), fonts-tlwg-typewriter:amd64 (1:0.7.3-1), libtie-cycle-perl:amd64 (1.231-1), libxml-sax-perl:amd64 (1.02+dfsg-4), slop:amd64 (7.6-5), libjbig0:i386 (2.1-6.1+b2), libopenjp2-7:i386 (2.5.3-2.1~deb13u2), libwayland-egl1:i386 (1.23.1-3), libvorbis0a:i386 (1.3.7-3), libsdl2-2.0-0:i386 (2.32.4+dfsg-1), texlive-humanities-doc:amd64 (2024.20250309-2), fonts-baekmuk:amd64 (2.2-13), libgsl28:amd64 (2.8+dfsg-5), elpa-boxquote:amd64 (2.3-3), libbrotli1:i386 (1.1.0-2+b7), libdrm-amdgpu1:i386 (2.4.124-2), libdrm2:i386 (2.4.124-2), libxml-libxslt-perl:amd64 (2.003000-2+b1), libsensors5:i386 (1:3.6.2-2), elpa-bar-cursor:amd64 (2.0-2), libxcb-randr0:i386 (1.17.0-2+b1), elpa-initsplit:amd64 (1.8+3+gc941d43-4), linux-kbuild-6.19.6+deb13:amd64 (6.19.6-2~bpo13+1), libosp5:amd64 (1.5.2-15.2), libswresample5:i386 (7:7.1.5-0+deb13u1), libautovivification-perl:amd64 (0.18-2+b4), fonts-tlwg-kinnari-otf:amd64 (1:0.7.3-1), kio-extras-data:amd64 (4:25.04.3-1), elpa-graphviz-dot-mode:amd64 (0.4.2+git20230325.8ff793b-2), libxcb-xkb1:i386 (1.17.0-2+b1), libxext6:i386 (2:1.3.4-1+b3), liblist-moreutils-xs-perl:amd64 (0.430-4+b2), libgnutls30t64:i386 (3.8.9-3+deb13u4), libxml-libxml-simple-perl:amd64 (1.01-3), libdate-simple-perl:amd64 (3.0300-3+b7), libharfbuzz0b:i386 (10.2.0-1+deb13u1), libtext-bibtex-perl:amd64 (0.91-1), libtext-csv-xs-perl:amd64 (1.60-1+deb13u1), libfile-slurper-perl:amd64 (0.014-1), texlive-lang-arabic:amd64 (2024.20250309-1), texlive-lang-other:amd64 (2024.20250309-1), fonts-tlwg-loma-otf:amd64 (1:0.7.3-1), elpa-session:amd64 (2.4b-4), libmpg123-0t64:i386 (1.32.10-1+deb13u1), fonts-tlwg-loma:amd64 (1:0.7.3-1), fonts-tlwg-norasi:amd64 (1:0.7.3-1), libtheoradec1:i386 (1.2.0~alpha1+dfsg-6), libegl-mesa0:i386 (25.0.7-2+deb13u1), libfile-sharedir-perl:amd64 (1.118-3), libtext-roman-perl:amd64 (3.5-4), libva-drm2:i386 (2.22.0-3), fonts-tlwg-laksaman-otf:amd64 (1:0.7.3-1), elpa-eproject:amd64 (1.5+git20180312.068218d-5), libxcb-shm0:i386 (1.17.0-2+b1), openjade:amd64 (1.4devel1-23.3), fonts-tlwg-umpush:amd64 (1:0.7.3-1), fonts-unfonts-extra:amd64 (1:1.0.2-080608+dfsg-11), liblz4-1:i386 (1.10.0-4), texlive-lang-french:amd64 (2024.20250309-1), texlive-lang-german:amd64 (2024.20250309-1), libglut3.12:amd64 (3.4.0-4), libdata-uniqid-perl:amd64 (0.12-3), libgl1:i386 (1.7.0-1+b2), libbz2-1.0:i386 (1.0.8-6), libegl1:i386 (1.7.0-1+b2), elpa-csv-mode:amd64 (1.27-1), libx11-6:i386 (2:1.8.12-1), libgslcblas0:amd64 (2.8+dfsg-5), libwayland-client0:i386 (1.23.1-3), info:amd64 (7.1.1-1+b1), libigdgmm12:i386 (22.7.2+ds1-1), libxkbcommon-x11-0:i386 (1.7.0-2), liblcms2-2:i386 (2.16-2+deb13u2), mesa-vdpau-drivers:i386 (25.0.7-2+deb13u1), libpng16-16t64:i386 (1.6.48-1+deb13u5), libmd0:i386 (1.1.0-2+b1), libnm0:i386 (1.52.1-1), elpa-bm:amd64 (202506-1), fonts-tlwg-waree:amd64 (1:0.7.3-1), libelf1t64:i386 (0.192-4), libslopy7.6:amd64 (7.6-5), libkf6dnssd-data:amd64 (6.13.0-1), libxcb-sync1:i386 (1.17.0-2+b1), libedit2:i386 (3.1-20250104-1), liblist-someutils-xs-perl:amd64 (0.58-3+b3), libspeexdsp1:i386 (1.2.1-3), libxml-libxml-perl:amd64 (2.0207+dfsg+really+2.0134-5+deb13u1), fonts-arphic-bkai00mp:amd64 (2.10-21), texlive-publishers-doc:amd64 (2024.20250309-2), libipc-run3-perl:amd64 (0.049-1), libio-string-perl:amd64 (1.08-4), fonts-tlwg-typewriter-otf:amd64 (1:0.7.3-1), libva2:i386 (2.22.0-3), libdrm-intel1:i386 (2.4.124-2), libxfixes3:i386 (1:6.0.0-2+b4), libstdc++6:i386 (14.2.0-19), libxdmcp6:i386 (1:1.1.5-1), intel-media-va-driver:i386 (25.2.3+dfsg1-1), libxi6:i386 (2:1.8.2-1), texlive-lang-japanese:amd64 (2024.20250309-1), libkf6dnssd6:amd64 (6.13.0-1), fonts-tlwg-purisa-otf:amd64 (1:0.7.3-1), libxml-sax-expat-perl:amd64 (0.51-2), librav1e0.7:i386 (0.7.1-9+b2), linux-headers-6.19.6+deb13-common:amd64 (6.19.6-2~bpo13+1), elpa-mutt-alias:amd64 (1.5-7), libxcb-xfixes0:i386 (1.17.0-2+b1)
+/var/log/apt/history.log.9.gz:Commandline: apt install ydotool
+/var/log/apt/history.log.9.gz:Install: ydotool:amd64 (1.0.4-2~bpo13+1)
+=== apt history ===
+-rw-r--r-- 1 root root 203634 Dec 27 09:20 /var/log/dpkg.log
+-rw-r--r-- 1 root root 234448 Nov 26 06:14 /var/log/dpkg.log.1
+-rw-r--r-- 1 root root  14067 Feb 28  2026 /var/log/dpkg.log.10.gz
+-rw-r--r-- 1 root root  14014 Jan 28  2026 /var/log/dpkg.log.11.gz
+-rw-r--r-- 1 root root   8834 Dec 26  2025 /var/log/dpkg.log.12.gz
+-rw-r--r-- 1 root root  11245 Oct 31 06:59 /var/log/dpkg.log.2.gz
+-rw-r--r-- 1 root root  29455 Sep 30 06:34 /var/log/dpkg.log.3.gz
+-rw-r--r-- 1 root root  11869 Aug 28 06:42 /var/log/dpkg.log.4.gz
+-rw-r--r-- 1 root root  15494 Jul 30 12:15 /var/log/dpkg.log.5.gz
+-rw-r--r-- 1 root root   9154 Jun 30 06:31 /var/log/dpkg.log.6.gz
+-rw-r--r-- 1 root root  21121 May 30  2026 /var/log/dpkg.log.7.gz
+-rw-r--r-- 1 root root   5839 Apr 29  2026 /var/log/dpkg.log.8.gz
+-rw-r--r-- 1 root root  13008 Mar 27  2026 /var/log/dpkg.log.9.gz
+
+/var/log/apt/:
+total 452
+drwxr-xr-x  2 root root   4096 Dec 27 09:20 .
+drwxr-xr-x 16 root root   4096 Dec 26 18:14 ..
+-rw-r--r--  1 root root 133716 Dec 27 09:20 eipp.log.xz
+-rw-r--r--  1 root root  20173 Dec 27 09:20 history.log
+-rw-r--r--  1 root root   3310 Feb 28  2026 history.log.10.gz
+-rw-r--r--  1 root root   3970 Jan 28  2026 history.log.11.gz
+-rw-r--r--  1 root root   2406 Dec 26  2025 history.log.12.gz
+-rw-r--r--  1 root root   4114 Nov 26 06:14 history.log.1.gz
+-rw-r--r--  1 root root   2498 Oct 31 06:59 history.log.2.gz
+-rw-r--r--  1 root root   7506 Sep 30 06:34 history.log.3.gz
+-rw-r--r--  1 root root   2625 Aug 28 06:42 history.log.4.gz
+-rw-r--r--  1 root root   3450 Jul 30 12:15 history.log.5.gz
+-rw-r--r--  1 root root   2169 Jun 30 06:31 history.log.6.gz
+-rw-r--r--  1 root root   4710 May 30  2026 history.log.7.gz
+-rw-r--r--  1 root root   1614 Apr 29  2026 history.log.8.gz
+-rw-r--r--  1 root root   3125 Mar 27  2026 history.log.9.gz
+-rw-r-----  1 root adm   90385 Dec 27 09:20 term.log
+-rw-r-----  1 root adm    8625 Feb 28  2026 term.log.10.gz
+-rw-r-----  1 root adm    9858 Jan 28  2026 term.log.11.gz
+-rw-r-----  1 root adm    7858 Dec 26  2025 term.log.12.gz
+-rw-r-----  1 root adm   10702 Nov 26 06:14 term.log.1.gz
+-rw-r-----  1 root adm    6512 Oct 31 06:59 term.log.2.gz
+-rw-r-----  1 root adm   13908 Sep 30 06:34 term.log.3.gz
+-rw-r-----  1 root adm    7604 Aug 28 06:42 term.log.4.gz
+-rw-r-----  1 root adm   11668 Jul 30 12:15 term.log.5.gz
+-rw-r-----  1 root adm    5551 Jun 30 06:31 term.log.6.gz
+-rw-r-----  1 root adm   14748 May 30  2026 term.log.7.gz
+-rw-r-----  1 root adm    4189 Apr 29  2026 term.log.8.gz
+-rw-r-----  1 root adm    8556 Mar 27  2026 term.log.9.gz
+=== keyd config/status ===
+total 24
+drwxr-xr-x   2 root root  4096 Mar 10  2026 .
+drwxr-xr-x 162 root root 12288 Dec 27 10:15 ..
+-rw-r--r--   1 root root    88 Mar 10  2026 default.conf
+-rw-r--r--   1 root root    53 Jan  9  2026 default.conf~
+[ids]
+0001:0001
+29ea:1001
+feed:1225
+
+[main]
+leftalt = leftcontrol
+leftcontrol = leftalt
+[ids]
+*
+
+[main]
+leftalt = leftctrl
+leftctrl = leftalt● keyd.service - key remapping daemon
+     Loaded: loaded (/usr/lib/systemd/system/keyd.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 18:14:37 CET; 19h ago
+ Invocation: 6296e0a358184a6ebe13759e63e1269c
+       Docs: man:keyd.rvaiya(1)
+   Main PID: 1304 (keyd.rvaiya)
+      Tasks: 1 (limit: 36813)
+     Memory: 1.2M (peak: 2.9M)
+        CPU: 10.998s
+     CGroup: /system.slice/keyd.service
+             └─1304 /usr/bin/keyd.rvaiya
+
+Warning: some journal files were not opened due to insufficient permissions.
+root        1304       1  0 Dec26 ?        00:00:10 /usr/bin/keyd.rvaiya
+daniel      2220    1760  0 Dec26 ?        00:00:00 /usr/bin/ydotoold
+=== ydotool service ===
+● ydotool.service - Starts ydotoold service
+     Loaded: loaded (/usr/lib/systemd/user/ydotool.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 18:14:37 CET; 19h ago
+ Invocation: b92686e7406e4b009a724b2d02968913
+   Main PID: 2220 (ydotoold)
+      Tasks: 1 (limit: 36813)
+     Memory: 204K (peak: 1.7M)
+        CPU: 8ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/ydotool.service
+             └─2220 /usr/bin/ydotoold
+
+Dec 26 18:14:37 redhotcar systemd[1760]: Started ydotool.service - Starts ydotoold service.

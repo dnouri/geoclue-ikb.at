@@ -1,0 +1,436 @@
+    PID    PPID USER                      STARTED ELAPSED STAT COMMAND         COMMAND
+      1       0 root     Sat Dec 26 15:10:07 2026   80841 Ss   systemd         /sbin/init
+      2       0 root     Sat Dec 26 15:10:07 2026   80841 S    kthreadd        [kthreadd]
+      3       2 root     Sat Dec 26 15:10:07 2026   80841 S    pool_workqueue_ [pool_workqueue_release]
+      4       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-sync_ [kworker/R-sync_wq]
+      6       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-netns [kworker/R-netns]
+      9       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-quota [kworker/R-quota_events_unbound]
+     11       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/0:0H-kb [kworker/0:0H-kblockd]
+     14       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     15       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/0     [ksoftirqd/0]
+     16       2 root     Sat Dec 26 15:10:07 2026   80841 I    rcu_preempt     [rcu_preempt]
+     17       2 root     Sat Dec 26 15:10:07 2026   80841 S    rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     18       2 root     Sat Dec 26 15:10:07 2026   80841 S    rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     19       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/0     [migration/0]
+     20       2 root     Sat Dec 26 15:10:07 2026   80841 S    kprobe-optimize [kprobe-optimizer]
+     21       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/0   [idle_inject/0]
+     22       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/0         [cpuhp/0]
+     23       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/2         [cpuhp/2]
+     24       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/2   [idle_inject/2]
+     25       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/2     [migration/2]
+     26       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/2     [ksoftirqd/2]
+     28       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/2:0H-kb [kworker/2:0H-kblockd]
+     29       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/4         [cpuhp/4]
+     30       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/4   [idle_inject/4]
+     31       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/4     [migration/4]
+     32       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/4     [ksoftirqd/4]
+     34       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/4:0H-kb [kworker/4:0H-kblockd]
+     35       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/6         [cpuhp/6]
+     36       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/6   [idle_inject/6]
+     37       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/6     [migration/6]
+     38       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/6     [ksoftirqd/6]
+     40       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/6:0H-kb [kworker/6:0H-kblockd]
+     41       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/8         [cpuhp/8]
+     42       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/8   [idle_inject/8]
+     43       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/8     [migration/8]
+     44       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/8     [ksoftirqd/8]
+     46       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/8:0H-kb [kworker/8:0H-kblockd]
+     47       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/10        [cpuhp/10]
+     48       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/10  [idle_inject/10]
+     49       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/10    [migration/10]
+     50       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/10    [ksoftirqd/10]
+     52       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/10:0H-k [kworker/10:0H-kblockd]
+     53       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/12        [cpuhp/12]
+     54       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/12  [idle_inject/12]
+     55       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/12    [migration/12]
+     56       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/12    [ksoftirqd/12]
+     58       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/12:0H-k [kworker/12:0H-kblockd]
+     59       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/14        [cpuhp/14]
+     60       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/14  [idle_inject/14]
+     61       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/14    [migration/14]
+     62       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/14    [ksoftirqd/14]
+     64       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/14:0H-k [kworker/14:0H-kblockd]
+     65       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/1         [cpuhp/1]
+     66       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/1   [idle_inject/1]
+     67       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/1     [migration/1]
+     68       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/1     [ksoftirqd/1]
+     70       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/1:0H-kb [kworker/1:0H-kblockd]
+     71       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/3         [cpuhp/3]
+     72       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/3   [idle_inject/3]
+     73       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/3     [migration/3]
+     74       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/3     [ksoftirqd/3]
+     76       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/3:0H-kb [kworker/3:0H-kblockd]
+     77       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/5         [cpuhp/5]
+     78       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/5   [idle_inject/5]
+     79       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/5     [migration/5]
+     80       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/5     [ksoftirqd/5]
+     82       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/5:0H-kb [kworker/5:0H-kblockd]
+     83       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/7         [cpuhp/7]
+     84       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/7   [idle_inject/7]
+     85       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/7     [migration/7]
+     86       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/7     [ksoftirqd/7]
+     88       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/7:0H-kb [kworker/7:0H-kblockd]
+     89       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/9         [cpuhp/9]
+     90       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/9   [idle_inject/9]
+     91       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/9     [migration/9]
+     92       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/9     [ksoftirqd/9]
+     94       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/9:0H-kb [kworker/9:0H-kblockd]
+     95       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/11        [cpuhp/11]
+     96       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/11  [idle_inject/11]
+     97       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/11    [migration/11]
+     98       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/11    [ksoftirqd/11]
+    100       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/11:0H-k [kworker/11:0H-kblockd]
+    101       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/13        [cpuhp/13]
+    102       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/13  [idle_inject/13]
+    103       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/13    [migration/13]
+    104       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/13    [ksoftirqd/13]
+    106       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/13:0H-k [kworker/13:0H-kblockd]
+    107       2 root     Sat Dec 26 15:10:07 2026   80841 S    cpuhp/15        [cpuhp/15]
+    108       2 root     Sat Dec 26 15:10:07 2026   80841 S    idle_inject/15  [idle_inject/15]
+    109       2 root     Sat Dec 26 15:10:07 2026   80841 S    migration/15    [migration/15]
+    110       2 root     Sat Dec 26 15:10:07 2026   80841 S    ksoftirqd/15    [ksoftirqd/15]
+    112       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/15:0H-k [kworker/15:0H-kblockd]
+    129       2 root     Sat Dec 26 15:10:07 2026   80841 S    kdevtmpfs       [kdevtmpfs]
+    130       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-inet_ [kworker/R-inet_frag_wq]
+    131       2 root     Sat Dec 26 15:10:07 2026   80841 I    rcu_tasks_kthre [rcu_tasks_kthread]
+    132       2 root     Sat Dec 26 15:10:07 2026   80841 I    rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+    133       2 root     Sat Dec 26 15:10:07 2026   80841 S    kauditd         [kauditd]
+    134       2 root     Sat Dec 26 15:10:07 2026   80841 S    khungtaskd      [khungtaskd]
+    135       2 root     Sat Dec 26 15:10:07 2026   80841 S    oom_reaper      [oom_reaper]
+    136       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-write [kworker/R-writeback]
+    137       2 root     Sat Dec 26 15:10:07 2026   80841 S    kcompactd0      [kcompactd0]
+    138       2 root     Sat Dec 26 15:10:07 2026   80841 SN   ksmd            [ksmd]
+    139       2 root     Sat Dec 26 15:10:07 2026   80841 SN   khugepaged      [khugepaged]
+    140       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-bio_c [kworker/R-bio_complete]
+    141       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-kbloc [kworker/R-kblockd]
+    142       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+    143       2 root     Sat Dec 26 15:10:07 2026   80841 I<   kworker/R-kinte [kworker/R-kintegrityd]
+    144       2 root     Sat Dec 26 15:10:07 2026   80841 S    irq/9-acpi      [irq/9-acpi]
+    151       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-tpm_d [kworker/R-tpm_dev_wq]
+    152       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-edac- [kworker/R-edac-poller]
+    153       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-devfr [kworker/R-devfreq_wq]
+    154       2 root     Sat Dec 26 15:10:07 2026   80840 S    irq/25-AMD-Vi   [irq/25-AMD-Vi]
+    156       2 root     Sat Dec 26 15:10:07 2026   80840 S    kswapd0         [kswapd0]
+    157       2 root     Sat Dec 26 15:10:07 2026   80840 I    kdamond.0       [kdamond.0]
+    160       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-kthro [kworker/R-kthrotld]
+    162       2 root     Sat Dec 26 15:10:07 2026   80840 S    irq/35-pciehp   [irq/35-pciehp]
+    163       2 root     Sat Dec 26 15:10:07 2026   80840 S    irq/36-pciehp   [irq/36-pciehp]
+    164       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-acpi_ [kworker/R-acpi_thermal_pm]
+    169       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-mld   [kworker/R-mld]
+    170       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-ipv6_ [kworker/R-ipv6_addrconf]
+    171       2 root     Sat Dec 26 15:10:07 2026   80840 I<   kworker/R-kstrp [kworker/R-kstrp]
+    182       2 root     Sat Dec 26 15:10:08 2026   80839 I<   kworker/R-zswap [kworker/R-zswap-shrink]
+    212       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/26-ACPI:Eve [irq/26-ACPI:Event]
+    213       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/27-ACPI:Eve [irq/27-ACPI:Event]
+    214       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/28-ACPI:Eve [irq/28-ACPI:Event]
+    215       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/29-ACPI:Eve [irq/29-ACPI:Event]
+    216       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/30-ACPI:Eve [irq/30-ACPI:Event]
+    217       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/31-ACPI:Eve [irq/31-ACPI:Event]
+    218       2 root     Sat Dec 26 15:10:08 2026   80839 S    irq/32-ACPI:Eve [irq/32-ACPI:Event]
+    309       2 root     Sat Dec 26 15:10:09 2026   80839 I<   kworker/R-nvme- [kworker/R-nvme-wq]
+    310       2 root     Sat Dec 26 15:10:09 2026   80839 I<   kworker/R-nvme- [kworker/R-nvme-reset-wq]
+    311       2 root     Sat Dec 26 15:10:09 2026   80839 I<   kworker/R-nvme- [kworker/R-nvme-delete-wq]
+    312       2 root     Sat Dec 26 15:10:09 2026   80839 I<   kworker/R-nvme- [kworker/R-nvme-auth-wq]
+    314       2 root     Sat Dec 26 15:10:10 2026   80837 I<   kworker/R-amdgp [kworker/R-amdgpu-reset-dev]
+    315       2 root     Sat Dec 26 15:10:10 2026   80837 I<   kworker/R-ttm   [kworker/R-ttm]
+    316       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    317       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    318       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    319       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    320       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    321       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    322       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    323       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    324       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_rx_offload_wq]
+    325       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-dm_vb [kworker/R-dm_vblank_control_workqueue]
+    326       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-hdmi_ [kworker/R-hdmi_frl_status_polling_wq]
+    327       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-amdgp [kworker/R-amdgpu_dm_hpd_wq]
+    328       2 root     Sat Dec 26 15:10:11 2026   80836 S    card0-crtc0     [card0-crtc0]
+    329       2 root     Sat Dec 26 15:10:11 2026   80836 S    card0-crtc1     [card0-crtc1]
+    330       2 root     Sat Dec 26 15:10:11 2026   80836 S    card0-crtc2     [card0-crtc2]
+    331       2 root     Sat Dec 26 15:10:11 2026   80836 S    card0-crtc3     [card0-crtc3]
+    332       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-gfx_0 [kworker/R-gfx_0.0.0]
+    333       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-gfx_0 [kworker/R-gfx_0.1.0]
+    334       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.0.0]
+    335       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.1.0]
+    336       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.2.0]
+    337       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.3.0]
+    338       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.0.1]
+    339       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.1.1]
+    340       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.2.1]
+    341       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-comp_ [kworker/R-comp_1.3.1]
+    342       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-sdma0 [kworker/R-sdma0]
+    343       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-vcn_u [kworker/R-vcn_unified_0]
+    344       2 root     Sat Dec 26 15:10:11 2026   80836 I<   kworker/R-jpeg_ [kworker/R-jpeg_dec]
+    384       2 root     Sat Dec 26 15:10:15 2026   80833 I<   kworker/1:1H-kb [kworker/1:1H-kblockd]
+    385       2 root     Sat Dec 26 15:10:15 2026   80833 I<   kworker/13:1H-k [kworker/13:1H-kblockd]
+    390       2 root     Sat Dec 26 15:20:04 2026   80244 I<   kworker/4:1H    [kworker/4:1H]
+    481       2 root     Sat Dec 26 18:14:17 2026   69791 I<   kworker/10:1H   [kworker/10:1H]
+    490       2 root     Sat Dec 26 18:14:27 2026   69780 I<   kworker/8:1H-kb [kworker/8:1H-kblockd]
+    668       2 root     Sat Dec 26 18:14:35 2026   69773 I<   kworker/R-kdmfl [kworker/R-kdmflush/254:0]
+    669       2 root     Sat Dec 26 18:14:35 2026   69773 I<   kworker/R-kcryp [kworker/R-kcryptd_io-254:0-1]
+    670       2 root     Sat Dec 26 18:14:35 2026   69773 I<   kworker/R-kcryp [kworker/R-kcryptd-254:0-1]
+    671       2 root     Sat Dec 26 18:14:35 2026   69773 S    dmcrypt_write/2 [dmcrypt_write/254:0]
+    679       2 root     Sat Dec 26 18:14:35 2026   69773 I<   kworker/R-kdmfl [kworker/R-kdmflush/254:1]
+    680       2 root     Sat Dec 26 18:14:35 2026   69773 I<   kworker/R-kdmfl [kworker/R-kdmflush/254:2]
+    722       2 root     Sat Dec 26 18:14:35 2026   69772 S    jbd2/dm-1-8     [jbd2/dm-1-8]
+    723       2 root     Sat Dec 26 18:14:35 2026   69772 I<   kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    757       2 root     Sat Dec 26 18:14:35 2026   69772 I<   kworker/12:1H-k [kworker/12:1H-kblockd]
+    758       2 root     Sat Dec 26 18:14:35 2026   69772 I<   kworker/14:1H-k [kworker/14:1H-kblockd]
+    832       2 root     Sat Dec 26 18:14:36 2026   69772 I<   kworker/11:1H-k [kworker/11:1H-kblockd]
+    833       2 root     Sat Dec 26 18:14:36 2026   69772 I<   kworker/0:1H-kb [kworker/0:1H-kblockd]
+    835       2 root     Sat Dec 26 18:14:36 2026   69772 I<   kworker/6:1H-kb [kworker/6:1H-kblockd]
+    837       1 systemd+ Sat Dec 26 18:14:36 2026   69772 Ssl  systemd-timesyn /usr/lib/systemd/systemd-timesyncd
+    866       1 root     Sat Dec 26 18:14:36 2026   69772 Ss   systemd-udevd   /usr/lib/systemd/systemd-udevd
+    867       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/7:1H-kb [kworker/7:1H-kblockd]
+    874       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/15:1H-k [kworker/15:1H-kblockd]
+    876       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/9:1H-kb [kworker/9:1H-kblockd]
+    879       2 root     Sat Dec 26 18:14:36 2026   69771 S    psimon          [psimon]
+    886       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/3:1H-kb [kworker/3:1H-kblockd]
+    888       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/5:1H-kb [kworker/5:1H-kblockd]
+    911       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/2:1H-kb [kworker/2:1H-kblockd]
+    969       2 root     Sat Dec 26 18:14:36 2026   69771 S    irq/63-ELAN0676 [irq/63-ELAN0676:00]
+    998       2 root     Sat Dec 26 18:14:36 2026   69771 S    watchdogd       [watchdogd]
+   1016       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-notif [kworker/R-notifier_wq]
+   1017       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1018       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1019       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1020       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1021       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1022       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-amdxd [kworker/R-amdxdna_js]
+   1026       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-ktpac [kworker/R-ktpacpid]
+   1071       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-cfg80 [kworker/R-cfg80211]
+   1077       2 root     Sat Dec 26 18:14:36 2026   69771 S    irq/121-ACP_PCI [irq/121-ACP_PCI_IRQ]
+   1104       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-ath11 [kworker/R-ath11k_wq]
+   1105       2 root     Sat Dec 26 18:14:36 2026   69771 I<   kworker/R-ath11 [kworker/R-ath11k_aux_wq]
+   1108       2 root     Sat Dec 26 18:14:36 2026   69771 S    irq/124-bhi     [irq/124-bhi]
+   1139       2 root     Sat Dec 26 18:14:37 2026   69771 I<   kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+   1144       2 root     Sat Dec 26 18:14:37 2026   69771 I<   kworker/R-USBC0 [kworker/R-USBC000:00-con1]
+   1292       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  accounts-daemon /usr/libexec/accounts-daemon
+   1295       1 avahi    Sat Dec 26 18:14:37 2026   69770 Ss   avahi-daemon    avahi-daemon: running [redhotcar.local]
+   1297       1 message+ Sat Dec 26 18:14:37 2026   69770 Ss   dbus-daemon     /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1304       1 root     Sat Dec 26 18:14:37 2026   69770 S<s  keyd.rvaiya     /usr/bin/keyd.rvaiya
+   1309       1 polkitd  Sat Dec 26 18:14:37 2026   69770 Ssl  polkitd         /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   1312       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   smartd          /usr/sbin/smartd -n
+   1315       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  switcheroo-cont /usr/libexec/switcheroo-control
+   1322       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   systemd-logind  /usr/lib/systemd/systemd-logind
+   1325       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   systemd-machine /usr/lib/systemd/systemd-machined
+   1331       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  udisksd         /usr/libexec/udisks2/udisksd
+   1339       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   virtlockd       /usr/sbin/virtlockd
+   1347       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   virtlogd        /usr/sbin/virtlogd
+   1376    1295 avahi    Sat Dec 26 18:14:37 2026   69770 S    avahi-daemon    avahi-daemon: chroot helper
+   1432       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  NetworkManager  /usr/sbin/NetworkManager --no-daemon
+   1435       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   wpa_supplicant  /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev -x/etc/wpa_supplicant/
+   1468       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  ModemManager    /usr/sbin/ModemManager
+   1469       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  boltd           /usr/libexec/boltd
+   1546       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   cupsd           /usr/sbin/cupsd -l
+   1547       1 epmd     Sat Dec 26 18:14:37 2026   69770 Ss   epmd            /usr/bin/epmd -systemd
+   1549       1 mysql    Sat Dec 26 18:14:37 2026   69770 Ssl  mariadbd        /usr/sbin/mariadbd
+   1555       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  unattended-upgr /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   1556       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  containerd      /usr/bin/containerd
+   1587       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   cron            /usr/sbin/cron -f
+   1673       1 root     Sat Dec 26 18:14:37 2026   69770 Ss   sshd            sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   1674       1 daemon   Sat Dec 26 18:14:37 2026   69770 Ss   atd             /usr/sbin/atd -f
+   1720       1 colord   Sat Dec 26 18:14:37 2026   69770 Ssl  colord          /usr/libexec/colord
+   1750       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  sddm            /usr/bin/sddm
+   1760       1 daniel   Sat Dec 26 18:14:37 2026   69770 Ss   systemd         /usr/lib/systemd/systemd --user
+   1874    1760 daniel   Sat Dec 26 18:14:37 2026   69770 S    (sd-pam)        (sd-pam)
+   2062    1750 root     Sat Dec 26 18:14:37 2026   69770 Ssl+ Xorg            /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_xYKHrT -noreset -displayfd 16
+   2073       2 root     Sat Dec 26 18:14:37 2026   69770 I<   kworker/R-dio/d [kworker/R-dio/dm-1]
+   2083       1 Debian-+ Sat Dec 26 18:14:37 2026   69770 Ss   exim4           /usr/sbin/exim4 -bdf -q30m
+   2149       1 root     Sat Dec 26 18:14:37 2026   69770 Ssl  cups-browsed    /usr/sbin/cups-browsed
+   2208    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ss   dbus-daemon     /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2210    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ssl  pipewire        /usr/bin/pipewire
+   2211    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ss   pipewire        /usr/bin/pipewire -c filter-chain.conf
+   2212    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ssl  wireplumber     /usr/bin/wireplumber
+   2217    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ssl  pipewire-pulse  /usr/bin/pipewire-pulse
+   2220    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ss   ydotoold        /usr/bin/ydotoold
+   2231    1760 daniel   Sat Dec 26 18:14:38 2026   69770 Ss   mpris-proxy     /usr/bin/mpris-proxy
+   2234       1 rtkit    Sat Dec 26 18:14:38 2026   69770 SNsl rtkit-daemon    /usr/libexec/rtkit-daemon
+   2242       1 root     Sat Dec 26 18:14:38 2026   69770 Ss   bluetoothd      /usr/libexec/bluetooth/bluetoothd
+   2320       2 root     Sat Dec 26 18:14:38 2026   69770 I<   kworker/R-USBC0 [kworker/R-USBC000:00-con2]
+   2577       2 root     Sat Dec 26 18:14:39 2026   69769 S<   krfcommd        [krfcommd]
+   3303    1760 daniel   Sat Dec 26 18:14:39 2026   69768 Ssl  xdg-permission- /usr/libexec/xdg-permission-store
+   3453       1 root     Sat Dec 26 18:14:40 2026   69767 Ssl  power-profiles- /usr/libexec/power-profiles-daemon
+   3529    1750 root     Sat Dec 26 18:14:44 2026   69764 S    sddm-helper     /usr/lib/x86_64-linux-gnu/sddm/sddm-helper --socket /tmp/sddm-auth-9d14ba15-fd44-4391-8c1e-da3e9dc95dbf --id 1 --start /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland --use
+   3534    1760 daniel   Sat Dec 26 18:14:44 2026   69763 SLsl gnome-keyring-d /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+   3556       1 daniel   Sat Dec 26 18:14:44 2026   69763 SLl  kwalletd6       /usr/bin/kwalletd6 --pam-login 13 14
+   3557    3529 daniel   Sat Dec 26 18:14:44 2026   69763 Ssl+ startplasma-way /usr/bin/startplasma-wayland
+   3623    1760 daniel   Sat Dec 26 18:14:45 2026   69762 Ssl  gcr-ssh-agent   /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+   3625    1760 daniel   Sat Dec 26 18:14:45 2026   69762 Ssl  kwin_wayland_wr /usr/bin/kwin_wayland_wrapper --xwayland
+   3626    1760 daniel   Sat Dec 26 18:14:45 2026   69762 Ss   ssh-agent       /usr/bin/ssh-agent -D
+   3634    3625 daniel   Sat Dec 26 18:14:45 2026   69762 Sl   kwin_wayland    /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-0 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :1 --xwayland-xauthority /run/user/1000/xauth_CFtaHn --xwayland
+   3640    1760 daniel   Sat Dec 26 18:14:45 2026   69762 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal
+   3647    1760 daniel   Sat Dec 26 18:14:45 2026   69762 Ssl  xdg-document-po /usr/libexec/xdg-document-portal
+   3654    3647 root     Sat Dec 26 18:14:45 2026   69762 Ss   fusermount3     fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   3716    3634 daniel   Sat Dec 26 18:14:46 2026   69761 Sl   Xwayland        /usr/bin/Xwayland :1 -auth /run/user/1000/xauth_CFtaHn -listenfd 8 -listenfd 9 -displayfd 77 -wm 79 -rootless
+   3752    1760 daniel   Sat Dec 26 18:14:46 2026   69761 Ssl  at-spi-bus-laun /usr/libexec/at-spi-bus-launcher
+   3781    3752 daniel   Sat Dec 26 18:14:47 2026   69761 S    dbus-daemon     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus_1
+   3785    1760 daniel   Sat Dec 26 18:14:47 2026   69761 Ssl  ksmserver       /usr/bin/ksmserver
+   3787    1760 daniel   Sat Dec 26 18:14:47 2026   69761 Ssl  kded6           /usr/bin/kded6
+   3845    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  plasmashell     /usr/bin/plasmashell --no-respawn
+   3847    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Sl   at-spi2-registr /usr/libexec/at-spi2-registryd --use-gnome-session
+   3857    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  dconf-service   /usr/libexec/dconf-service
+   3868    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  kactivitymanage /usr/lib/x86_64-linux-gnu/libexec/kactivitymanagerd
+   3869       1 root     Sat Dec 26 18:14:47 2026   69760 Ssl  upowerd         /usr/libexec/upowerd
+   3901    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  gmenudbusmenupr /usr/bin/gmenudbusmenuproxy
+   3902    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  kaccess         /usr/bin/kaccess
+   3904    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  polkit-kde-auth /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1
+   3905    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  org_kde_powerde /usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdevil
+   3906    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  xembedsniproxy  /usr/bin/xembedsniproxy
+   3974    1760 daniel   Sat Dec 26 18:14:47 2026   69760 Ssl  ksystemstats    /usr/bin/ksystemstats
+   4036       1 geoclue  Sat Dec 26 18:14:47 2026   69760 Ssl  geoclue         /usr/libexec/geoclue
+   4055    1760 daniel   Sat Dec 26 18:14:48 2026   69760 S    xsettingsd      /usr/bin/xsettingsd
+   4057    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  obexd           /usr/libexec/bluetooth/obexd
+   4152    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  xwaylandvideobr /usr/bin/xwaylandvideobridge
+   4162    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  voxtype         /usr/bin/voxtype -q daemon
+   4165    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal-gtk
+   4181    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  DiscoverNotifie /usr/lib/x86_64-linux-gnu/libexec/DiscoverNotifier --check-delay 20
+   4182    1760 daniel   Sat Dec 26 18:14:48 2026   69760 Ssl  kalendarac      /usr/bin/kalendarac
+   4242    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Ssl  dropbox         /home/daniel/.dropbox-dist/dropbox-lnx.x86_64-282.4.9093/dropbox
+   4315    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Ssl  xdg-desktop-por /usr/lib/x86_64-linux-gnu/libexec/xdg-desktop-portal-kde
+   4345    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Ss   brave-browser-s /bin/bash /usr/bin/brave-browser-stable
+   4346    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Rsl  emacs           /usr/bin/emacs
+   4349    4162 daniel   Sat Dec 26 18:14:48 2026   69759 Sl   voxtype-osd-gtk /usr/lib/voxtype/voxtype-osd-gtk4
+   4352    4345 daniel   Sat Dec 26 18:14:48 2026   69759 S    cat             cat
+   4353    4345 daniel   Sat Dec 26 18:14:48 2026   69759 S    cat             cat
+   4354    4345 daniel   Sat Dec 26 18:14:48 2026   69759 Sl   brave           /opt/brave.com/brave/brave
+   4413    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Sl   akonadi_control /usr/bin/akonadi_control
+   4441    1760 daniel   Sat Dec 26 18:14:48 2026   69759 Sl   chrome_crashpad /opt/brave.com/brave/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/BraveSoftware/Brave-Browser/Crash Reports --url=https://cr.brave.com --anno
+   4481       1 root     Sat Dec 26 18:14:49 2026   69759 Ssl  fwupd           /usr/libexec/fwupd/fwupd
+   4497    4413 daniel   Sat Dec 26 18:14:49 2026   69759 Sl   akonadiserver   /usr/bin/akonadiserver
+   4527    4497 daniel   Sat Dec 26 18:14:49 2026   69759 Sl   mysqld          /usr/sbin/mysqld --defaults-file=/home/daniel/.local/share/akonadi/mysql.conf --datadir=/home/daniel/.local/share/akonadi/db_data/ --socket=/run/user/1000/akonadi/mysql.socket --pid-file=/run/user/1000/akonadi/mysql.pid
+   4699    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_archive /usr/bin/akonadi_archivemail_agent --identifier akonadi_archivemail_agent
+   4700    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_birthda /usr/bin/akonadi_birthdays_resource --identifier akonadi_birthdays_resource
+   4701    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_contact /usr/bin/akonadi_contacts_resource --identifier akonadi_contacts_resource_0
+   4702    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_followu /usr/bin/akonadi_followupreminder_agent --identifier akonadi_followupreminder_agent
+   4703    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_ical_re /usr/bin/akonadi_ical_resource --identifier akonadi_ical_resource_0
+   4704    4413 daniel   Sat Dec 26 18:14:49 2026   69758 SNl  akonadi_indexin /usr/bin/akonadi_indexing_agent --identifier akonadi_indexing_agent
+   4705    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_maildir /usr/bin/akonadi_maildir_resource --identifier akonadi_maildir_resource_0
+   4706    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_maildis /usr/bin/akonadi_maildispatcher_agent --identifier akonadi_maildispatcher_agent
+   4707    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_mailfil /usr/bin/akonadi_mailfilter_agent --identifier akonadi_mailfilter_agent
+   4708    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_mailmer /usr/bin/akonadi_mailmerge_agent --identifier akonadi_mailmerge_agent
+   4709    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_migrati /usr/bin/akonadi_migration_agent --identifier akonadi_migration_agent
+   4710    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_newmail /usr/bin/akonadi_newmailnotifier_agent --identifier akonadi_newmailnotifier_agent
+   4711    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_sendlat /usr/bin/akonadi_sendlater_agent --identifier akonadi_sendlater_agent
+   4712    4413 daniel   Sat Dec 26 18:14:49 2026   69758 Sl   akonadi_unified /usr/bin/akonadi_unifiedmailbox_agent --identifier akonadi_unifiedmailbox_agent
+   6006    4346 daniel   Sat Dec 26 18:15:04 2026   69743 Ss   bash            bash /home/daniel/co/pi/pi-test.sh --mode rpc --approve
+   6077    6006 daniel   Sat Dec 26 18:15:04 2026   69743 Rl   pi              pi
+  15161    1760 root     Sat Dec 26 18:23:38 2026   69230 S    bash            bash -c  echo "== getcap targeted =="; timeout 45 /usr/sbin/getcap -r /usr /opt /etc /var/lib /home/daniel/bin /home/daniel/.local/bin /home/daniel/.local/opt /tmp /var/tmp 2>/dev/null; echo rc=$? echo "== SUID/SGID owner
+  15383    1760 daniel   Sat Dec 26 18:23:38 2026   69229 S    catatonit       catatonit -P
+  17336   15161 root     Sat Dec 26 18:25:02 2026   69145 S    grep            grep -R nv-proxy /etc/systemd /usr/lib/systemd /run/systemd
+  17337   15161 root     Sat Dec 26 18:25:02 2026   69145 S    head            head -20
+  18057    1760 root     Sat Dec 26 18:26:01 2026   69086 S    bash            bash -c  echo "== uptime/boot =="; uptime -s; who -b; cat /proc/uptime | cut -d" " -f1; journalctl --list-boots --no-pager | tail -5 echo "== getcap host summary =="; /usr/sbin/getcap -r /usr /opt /etc /var/lib /home/dani
+  18315   18057 root     Sat Dec 26 18:26:18 2026   69069 S    grep            grep -R nv-proxy /etc/systemd /usr/lib/systemd /run/systemd
+  18316   18057 root     Sat Dec 26 18:26:18 2026   69069 S    head            head -20
+  62623    1760 daniel   Sat Dec 26 19:19:24 2026   65883 Ssl  systemsettings  /usr/bin/systemsettings kcm_bluetooth
+  76320    1760 daniel   Sat Dec 26 19:38:08 2026   64759 SLsl gpg-agent       /usr/bin/gpg-agent --supervised
+  77738    3623 daniel   Sat Dec 26 19:39:59 2026   64649 S    ssh-agent       /usr/bin/ssh-agent -D -a /run/user/1000/gcr/.ssh
+ 118837       2 root     Sun Dec 27 09:12:44 2026   15884 I    kworker/3:2-eve [kworker/3:2-events]
+ 120288    1760 daniel   Sun Dec 27 09:14:37 2026   15770 Ssl  konsole         /usr/bin/konsole
+ 120309  120288 daniel   Sun Dec 27 09:14:37 2026   15770 Ss   bash            /bin/bash
+ 120476  120309 daniel   Sun Dec 27 09:14:45 2026   15763 S+   bash            bash /home/daniel/co/pi/pi-test.sh
+ 120486  120476 daniel   Sun Dec 27 09:14:45 2026   15763 Sl+  pi              pi
+ 123170    1760 daniel   Sun Dec 27 09:17:15 2026   15612 Ssl  baloorunner     /usr/lib/x86_64-linux-gnu/libexec/baloorunner
+ 127059       1 root     Sun Dec 27 09:19:09 2026   15498 Ssl  dockerd         /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 127441       1 root     Sun Dec 27 09:19:10 2026   15497 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2 -address /run/containerd/containerd.sock
+ 127461       1 root     Sun Dec 27 09:19:10 2026   15497 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 42eda200e3b660091aa2975f8c4f1e8bb2cc93f43af2f561f27c4d9255c9cb2d -address /run/containerd/containerd.sock
+ 127470       1 root     Sun Dec 27 09:19:10 2026   15497 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 2869f074d023f266207c0b567070e20b0d06a2c230124ac5fa4c61664692372c -address /run/containerd/containerd.sock
+ 127525  127441 70       Sun Dec 27 09:19:10 2026   15497 Ss   postgres        postgres -c log_min_error_statement=PANIC -c log_parameter_max_length_on_error=0 -c log_min_messages=FATAL
+ 127534  127470 root     Sun Dec 27 09:19:10 2026   15497 Ssl  minio           minio server /data --console-address :9001
+ 127537  127461 root     Sun Dec 27 09:19:10 2026   15497 Ssl  mailpit         /mailpit
+ 127653  127059 root     Sun Dec 27 09:19:11 2026   15497 Sl   docker-proxy    /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 11025 -container-ip 172.18.0.2 -container-port 1025 -use-listen-fd
+ 127662  127059 root     Sun Dec 27 09:19:11 2026   15497 Sl   docker-proxy    /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 18025 -container-ip 172.18.0.2 -container-port 8025 -use-listen-fd
+ 127693  127059 root     Sun Dec 27 09:19:11 2026   15497 Sl   docker-proxy    /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 55432 -container-ip 172.18.0.3 -container-port 5432 -use-listen-fd
+ 127733  127059 root     Sun Dec 27 09:19:11 2026   15497 Sl   docker-proxy    /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 19000 -container-ip 172.18.0.4 -container-port 9000 -use-listen-fd
+ 127742  127059 root     Sun Dec 27 09:19:11 2026   15497 Sl   docker-proxy    /usr/bin/docker-proxy -proto tcp -host-ip 127.0.0.1 -host-port 19001 -container-ip 172.18.0.4 -container-port 9001 -use-listen-fd
+ 127801  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: io worker 1
+ 127802  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: io worker 0
+ 127803  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: io worker 2
+ 127804  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: checkpointer 
+ 127805  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: background writer 
+ 127813  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: walwriter 
+ 127814  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: autovacuum launcher 
+ 127815  127525 70       Sun Dec 27 09:19:11 2026   15497 Ss   postgres        postgres: logical replication launcher 
+ 129441       1 root     Sun Dec 27 09:20:13 2026   15435 Ss   systemd-journal /usr/lib/systemd/systemd-journald
+ 140550       2 root     Sun Dec 27 09:31:43 2026   14744 I    kworker/15:1-us [kworker/15:1-usb_hub_wq]
+ 168732       2 root     Sun Dec 27 10:10:18 2026   12429 I    kworker/3:0     [kworker/3:0]
+ 171772       2 root     Sun Dec 27 10:14:12 2026   12195 S    psimon          [psimon]
+ 179451       2 root     Sun Dec 27 10:25:10 2026   11538 I    kworker/2:0-kdm [kworker/2:0-kdmflush/254:0]
+ 193289       2 root     Sun Dec 27 10:45:03 2026   10344 I    kworker/11:1-mm [kworker/11:1-mm_percpu_wq]
+ 200734       2 root     Sun Dec 27 10:55:55 2026    9692 I    kworker/5:0-mm_ [kworker/5:0-mm_percpu_wq]
+ 217938       2 root     Sun Dec 27 11:20:58 2026    8189 I    kworker/u64:7-k [kworker/u64:7-kcryptd-254:0-1]
+ 218889       2 root     Sun Dec 27 11:22:25 2026    8103 I    kworker/7:0-eve [kworker/7:0-events]
+ 227214       2 root     Sun Dec 27 11:34:32 2026    7375 I    kworker/u64:11- [kworker/u64:11-kcryptd-254:0-1]
+ 231383       2 root     Sun Dec 27 11:40:36 2026    7011 I    kworker/u64:4-k [kworker/u64:4-kcryptd-254:0-1]
+ 240155       2 root     Sun Dec 27 11:53:14 2026    6254 I    kworker/u64:16- [kworker/u64:16-kcryptd-254:0-1]
+ 246245    1760 daniel   Sun Dec 27 12:01:56 2026    5731 Ssl  chromium        /usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-remote-extensions --load-extension=/usr/share/chromium/extensio
+ 246261    1760 daniel   Sun Dec 27 12:01:56 2026    5731 Sl   chrome_crashpad /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/daniel/.config/chromium/Crash Reports --annotation=channel=built on D
+ 246263    1760 daniel   Sun Dec 27 12:01:56 2026    5731 S    chrome_crashpad /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/chromium/Crash Reports --annotation=channel=built on Debian GNU/Linux 13 (trix
+ 246506  246245 daniel   Sun Dec 27 12:01:58 2026    5729 Sl   plasma-browser- /usr/bin/plasma-browser-integration-host chrome-extension://cimiefiiaegbelhefglklhhakcgmhkai/
+ 246552    1760 daniel   Sun Dec 27 12:01:59 2026    5729 Sl   kdeconnectd     /usr/bin/kdeconnectd
+ 254536    1760 daniel   Sun Dec 27 12:11:49 2026    5139 Ssl  emacs           /usr/bin/emacs
+ 254684  254536 daniel   Sun Dec 27 12:11:58 2026    5129 Ss   bash            bash /home/daniel/co/pi/pi-test.sh --mode rpc --approve
+ 254710  254684 daniel   Sun Dec 27 12:11:58 2026    5129 Sl   pi              pi
+ 259557       2 root     Sun Dec 27 12:15:48 2026    4899 I    kworker/6:0-eve [kworker/6:0-events]
+ 267433       2 root     Sun Dec 27 12:21:13 2026    4574 I    kworker/10:1-ev [kworker/10:1-events]
+ 268726       2 root     Sun Dec 27 12:22:32 2026    4495 I    kworker/14:2-mm [kworker/14:2-mm_percpu_wq]
+ 270677       2 root     Sun Dec 27 12:24:10 2026    4398 I    kworker/9:2     [kworker/9:2]
+ 278038       2 root     Sun Dec 27 12:27:32 2026    4196 I    kworker/u64:6-k [kworker/u64:6-kcryptd-254:0-1]
+ 278040       2 root     Sun Dec 27 12:27:32 2026    4196 I    kworker/u64:18- [kworker/u64:18-kcryptd-254:0-1]
+ 278041       2 root     Sun Dec 27 12:27:32 2026    4196 I    kworker/u64:19- [kworker/u64:19-kcryptd-254:0-1]
+ 281317       2 root     Sun Dec 27 12:28:14 2026    4153 I    kworker/0:1-eve [kworker/0:1-events]
+ 281957    1760 daniel   Sun Dec 27 12:28:56 2026    4111 Ssl  chromium        /usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-remote-extensions --load-extension=/usr/share/chromium/extensio
+ 281991    1760 daniel   Sun Dec 27 12:28:56 2026    4111 Sl   chrome_crashpad /usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/daniel/.config/chromium/Crash Reports --annotation=channel=built on D
+ 281993    1760 daniel   Sun Dec 27 12:28:56 2026    4111 S    chrome_crashpad /usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/chromium/Crash Reports --annotation=channel=built on Debian GNU/Linux 13 (trix
+ 282135    1760 daniel   Sun Dec 27 12:28:57 2026    4110 Ssl  node-MainThread /home/daniel/.local/share/mise/installs/node/26.13.1/bin/node /home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser/scripts/watch.js
+ 286124       2 root     Sun Dec 27 12:30:38 2026    4009 I    kworker/1:2-eve [kworker/1:2-events]
+ 287587       2 root     Sun Dec 27 12:31:55 2026    3933 I    kworker/2:1-cgr [kworker/2:1-cgroup_free]
+ 288838       2 root     Sun Dec 27 12:33:18 2026    3849 I    kworker/8:0-eve [kworker/8:0-events]
+ 293919       2 root     Sun Dec 27 12:39:05 2026    3502 I    kworker/13:2-cg [kworker/13:2-cgroup_free]
+ 294220       2 root     Sun Dec 27 12:39:24 2026    3483 I    kworker/11:0-cg [kworker/11:0-cgroup_free]
+ 301422       2 root     Sun Dec 27 12:49:07 2026    2900 I    kworker/9:1-eve [kworker/9:1-events]
+ 303865       2 root     Sun Dec 27 12:52:32 2026    2695 I    kworker/u64:2-d [kworker/u64:2-dm_vblank_control_workqueue]
+ 305479       2 root     Sun Dec 27 12:52:44 2026    2683 I    kworker/13:0-ev [kworker/13:0-events]
+ 312586       2 root     Sun Dec 27 12:59:53 2026    2255 I    kworker/4:0     [kworker/4:0]
+ 312733       2 root     Sun Dec 27 13:00:04 2026    2243 I    kworker/1:0-cgr [kworker/1:0-cgroup_free]
+ 312944    1760 daniel   Sun Dec 27 13:00:14 2026    2234 Ssl  dolphin         /usr/bin/dolphin
+ 314978    1760 daniel   Sun Dec 27 13:02:47 2026    2081 Ssl  emacs           /usr/bin/emacs
+ 316604  314978 daniel   Sun Dec 27 13:04:19 2026    1988 Ss   bash            bash /home/daniel/co/pi/pi-test.sh --mode rpc --approve
+ 316630  316604 daniel   Sun Dec 27 13:04:19 2026    1988 Sl   pi              pi
+ 317097       2 root     Sun Dec 27 13:04:48 2026    1960 I    kworker/u64:9-k [kworker/u64:9-kcryptd-254:0-1]
+ 317555       2 root     Sun Dec 27 13:05:09 2026    1938 I    kworker/12:1-ev [kworker/12:1-events]
+ 327432       2 root     Sun Dec 27 13:15:57 2026    1290 I    kworker/4:1-eve [kworker/4:1-events]
+ 328715       2 root     Sun Dec 27 13:17:47 2026    1180 I    kworker/u64:0-k [kworker/u64:0-kcryptd-254:0-1]
+ 328754       2 root     Sun Dec 27 13:17:52 2026    1176 I    kworker/12:2-ev [kworker/12:2-events]
+ 330929       2 root     Sun Dec 27 13:18:49 2026    1119 I    kworker/u64:1-k [kworker/u64:1-kcryptd-254:0-1]
+ 331560       2 root     Sun Dec 27 13:19:14 2026    1093 I    kworker/5:1     [kworker/5:1]
+ 331621       2 root     Sun Dec 27 13:19:18 2026    1089 I<   kworker/u65:0-t [kworker/u65:0-ttm]
+ 331648       2 root     Sun Dec 27 13:19:19 2026    1089 I    kworker/15:0-ev [kworker/15:0-events]
+ 332216       2 root     Sun Dec 27 13:19:45 2026    1062 I    kworker/7:2-cgr [kworker/7:2-cgroup_free]
+ 335543       2 root     Sun Dec 27 13:21:58 2026     929 I    kworker/u64:5-d [kworker/u64:5-dm_vblank_control_workqueue]
+ 336433       2 root     Sun Dec 27 13:22:41 2026     886 I    kworker/8:1     [kworker/8:1]
+ 341067       2 root     Sun Dec 27 13:24:25 2026     783 I    kworker/14:1-mm [kworker/14:1-mm_percpu_wq]
+ 342927       2 root     Sun Dec 27 13:26:56 2026     632 I    kworker/6:1-cgr [kworker/6:1-cgroup_free]
+ 343128       2 root     Sun Dec 27 13:27:12 2026     615 I<   kworker/u65:7-t [kworker/u65:7-ttm]
+ 344221       2 root     Sun Dec 27 13:28:05 2026     563 I    kworker/0:2-cgr [kworker/0:2-cgroup_free]
+ 344260       2 root     Sun Dec 27 13:28:07 2026     560 I    kworker/u64:3-k [kworker/u64:3-kcryptd-254:0-1]
+ 344874       2 root     Sun Dec 27 13:28:57 2026     511 I    kworker/10:2-mm [kworker/10:2-mm_percpu_wq]
+ 345406       2 root     Sun Dec 27 13:29:31 2026     477 I<   kworker/u65:10- [kworker/u65:10-ttm]
+ 351960       2 root     Sun Dec 27 13:33:50 2026     217 I    kworker/u64:8-e [kworker/u64:8-events_unbound]
+ 351961       2 root     Sun Dec 27 13:33:50 2026     217 I    kworker/u64:10- [kworker/u64:10-kcryptd-254:0-1]
+ 351962       2 root     Sun Dec 27 13:33:50 2026     217 I    kworker/u64:12- [kworker/u64:12-kcryptd-254:0-1]
+ 351963       2 root     Sun Dec 27 13:33:50 2026     217 I    kworker/u64:13- [kworker/u64:13-kcryptd-254:0-1]
+ 354041       2 root     Sun Dec 27 13:36:23 2026      64 I    kworker/14:0    [kworker/14:0]
+ 354299       2 root     Sun Dec 27 13:36:36 2026      52 I<   kworker/u65:1-t [kworker/u65:1-ttm]
+ 354526       2 root     Sun Dec 27 13:36:44 2026      43 I<   kworker/u65:2-t [kworker/u65:2-ttm]
+ 358016       2 root     Sun Dec 27 13:36:54 2026      34 I<   kworker/u65:3-t [kworker/u65:3-ttm]
+ 365485    6077 daniel   Sun Dec 27 13:37:28 2026       0 Ss   bash            /bin/bash -c cd /home/daniel/tmp/geoclue-case2/processes echo "=== odd exe paths ===" awk -F'\t' '$6 ~ /deleted|memfd|\/tmp\/|\/dev\/shm/ || $6 ~ /^\/home/ || $6 ~ /^\/opt/ || $6 ~ /^\/usr\/local/ {print}' proc-metadata.t
+ 365489  365487 daniel   Sun Dec 27 13:37:28 2026       0 S    python3         python3 -
+ 365493  365485 daniel   Sun Dec 27 13:37:28 2026       0 S    bash            /bin/bash -c cd /home/daniel/tmp/geoclue-case2/processes echo "=== odd exe paths ===" awk -F'\t' '$6 ~ /deleted|memfd|\/tmp\/|\/dev\/shm/ || $6 ~ /^\/home/ || $6 ~ /^\/opt/ || $6 ~ /^\/usr\/local/ {print}' proc-metadata.t
+ 365494  365493 daniel   Sun Dec 27 13:37:28 2026       0 R    dpkg-query      dpkg-query --search -- /usr/bin/akonadi_archivemail_agent
+ 365495  365493 daniel   Sun Dec 27 13:37:28 2026       0 S    head            head -1
+ 365500  365489 daniel   Sun Dec 27 13:37:28 2026       0 R    ps              ps -eo pid,ppid,user,lstart,etimes,stat,comm,args --sort=pid

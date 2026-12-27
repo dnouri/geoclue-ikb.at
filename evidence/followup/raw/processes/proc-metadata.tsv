@@ -1,0 +1,502 @@
+1	0	systemd	1	0			
+2	0	kthreadd	1	0			
+3	2	pool_workqueue_release	1	0			
+4	2	kworker/R-rcu_gp	1	0			
+5	2	kworker/R-sync_wq	1	0			
+6	2	kworker/R-kvfree_rcu_reclaim	1	0			
+7	2	kworker/R-slub_flushwq	1	0			
+8	2	kworker/R-netns	1	0			
+9	2	kworker/R-quota_events_unbound	1	0			
+11	2	kworker/0:0H-kblockd	1	0			
+14	2	kworker/R-mm_percpu_wq	1	0			
+15	2	ksoftirqd/0	1	0			
+16	2	rcu_preempt	1	0			
+17	2	rcu_exp_par_gp_kthread_worker/0	1	0			
+18	2	rcu_exp_gp_kthread_worker	1	0			
+19	2	migration/0	1	0			
+20	2	kprobe-optimizer	1	0			
+21	2	idle_inject/0	1	0			
+22	2	cpuhp/0	1	0			
+23	2	cpuhp/2	1	0			
+24	2	idle_inject/2	1	0			
+25	2	migration/2	1	0			
+26	2	ksoftirqd/2	1	0			
+28	2	kworker/2:0H-kblockd	1	0			
+29	2	cpuhp/4	1	0			
+30	2	idle_inject/4	1	0			
+31	2	migration/4	1	0			
+32	2	ksoftirqd/4	1	0			
+34	2	kworker/4:0H-kblockd	1	0			
+35	2	cpuhp/6	1	0			
+36	2	idle_inject/6	1	0			
+37	2	migration/6	1	0			
+38	2	ksoftirqd/6	1	0			
+40	2	kworker/6:0H-kblockd	1	0			
+41	2	cpuhp/8	1	0			
+42	2	idle_inject/8	1	0			
+43	2	migration/8	1	0			
+44	2	ksoftirqd/8	1	0			
+46	2	kworker/8:0H-kblockd	1	0			
+47	2	cpuhp/10	1	0			
+48	2	idle_inject/10	1	0			
+49	2	migration/10	1	0			
+50	2	ksoftirqd/10	1	0			
+52	2	kworker/10:0H-kblockd	1	0			
+53	2	cpuhp/12	1	0			
+54	2	idle_inject/12	1	0			
+55	2	migration/12	1	0			
+56	2	ksoftirqd/12	1	0			
+58	2	kworker/12:0H-kblockd	1	0			
+59	2	cpuhp/14	1	0			
+60	2	idle_inject/14	1	0			
+61	2	migration/14	1	0			
+62	2	ksoftirqd/14	1	0			
+64	2	kworker/14:0H-kblockd	1	0			
+65	2	cpuhp/1	1	0			
+66	2	idle_inject/1	1	0			
+67	2	migration/1	1	0			
+68	2	ksoftirqd/1	1	0			
+70	2	kworker/1:0H-kblockd	1	0			
+71	2	cpuhp/3	1	0			
+72	2	idle_inject/3	1	0			
+73	2	migration/3	1	0			
+74	2	ksoftirqd/3	1	0			
+76	2	kworker/3:0H-kblockd	1	0			
+77	2	cpuhp/5	1	0			
+78	2	idle_inject/5	1	0			
+79	2	migration/5	1	0			
+80	2	ksoftirqd/5	1	0			
+82	2	kworker/5:0H-kblockd	1	0			
+83	2	cpuhp/7	1	0			
+84	2	idle_inject/7	1	0			
+85	2	migration/7	1	0			
+86	2	ksoftirqd/7	1	0			
+88	2	kworker/7:0H-kblockd	1	0			
+89	2	cpuhp/9	1	0			
+90	2	idle_inject/9	1	0			
+91	2	migration/9	1	0			
+92	2	ksoftirqd/9	1	0			
+94	2	kworker/9:0H-kblockd	1	0			
+95	2	cpuhp/11	1	0			
+96	2	idle_inject/11	1	0			
+97	2	migration/11	1	0			
+98	2	ksoftirqd/11	1	0			
+100	2	kworker/11:0H-kblockd	1	0			
+101	2	cpuhp/13	1	0			
+102	2	idle_inject/13	1	0			
+103	2	migration/13	1	0			
+104	2	ksoftirqd/13	1	0			
+106	2	kworker/13:0H-kblockd	1	0			
+107	2	cpuhp/15	1	0			
+108	2	idle_inject/15	1	0			
+109	2	migration/15	1	0			
+110	2	ksoftirqd/15	1	0			
+112	2	kworker/15:0H-kblockd	1	0			
+129	2	kdevtmpfs	1	0			
+130	2	kworker/R-inet_frag_wq	1	0			
+131	2	rcu_tasks_kthread	1	0			
+132	2	rcu_tasks_rude_kthread	1	0			
+133	2	kauditd	1	0			
+134	2	khungtaskd	1	0			
+135	2	oom_reaper	1	0			
+136	2	kworker/R-writeback	1	0			
+137	2	kcompactd0	1	0			
+138	2	ksmd	1	0			
+139	2	khugepaged	1	0			
+140	2	kworker/R-bio_complete	1	0			
+141	2	kworker/R-kblockd	1	0			
+142	2	kworker/R-blkcg_punt_bio	1	0			
+143	2	kworker/R-kintegrityd	1	0			
+144	2	irq/9-acpi	1	0			
+151	2	kworker/R-tpm_dev_wq	1	0			
+152	2	kworker/R-edac-poller	1	0			
+153	2	kworker/R-devfreq_wq	1	0			
+154	2	irq/25-AMD-Vi	1	0			
+156	2	kswapd0	1	0			
+157	2	kdamond.0	1	0			
+160	2	kworker/R-kthrotld	1	0			
+162	2	irq/35-pciehp	1	0			
+163	2	irq/36-pciehp	1	0			
+164	2	kworker/R-acpi_thermal_pm	1	0			
+169	2	kworker/R-mld	1	0			
+170	2	kworker/R-ipv6_addrconf	1	0			
+171	2	kworker/R-kstrp	1	0			
+182	2	kworker/R-zswap-shrink	1	0			
+212	2	irq/26-ACPI:Event	1	0			
+213	2	irq/27-ACPI:Event	1	0			
+214	2	irq/28-ACPI:Event	1	0			
+215	2	irq/29-ACPI:Event	1	0			
+216	2	irq/30-ACPI:Event	1	0			
+217	2	irq/31-ACPI:Event	1	0			
+218	2	irq/32-ACPI:Event	1	0			
+309	2	kworker/R-nvme-wq	1	0			
+310	2	kworker/R-nvme-reset-wq	1	0			
+311	2	kworker/R-nvme-delete-wq	1	0			
+312	2	kworker/R-nvme-auth-wq	1	0			
+314	2	kworker/R-amdgpu-reset-dev	1	0			
+315	2	kworker/R-ttm	1	0			
+316	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+317	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+318	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+319	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+320	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+321	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+322	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+323	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+324	2	kworker/R-amdgpu_dm_hpd_rx_offload_wq	1	0			
+325	2	kworker/R-dm_vblank_control_workqueue	1	0			
+326	2	kworker/R-hdmi_frl_status_polling_wq	1	0			
+327	2	kworker/R-amdgpu_dm_hpd_wq	1	0			
+328	2	card0-crtc0	1	0			
+329	2	card0-crtc1	1	0			
+330	2	card0-crtc2	1	0			
+331	2	card0-crtc3	1	0			
+332	2	kworker/R-gfx_0.0.0	1	0			
+333	2	kworker/R-gfx_0.1.0	1	0			
+334	2	kworker/R-comp_1.0.0	1	0			
+335	2	kworker/R-comp_1.1.0	1	0			
+336	2	kworker/R-comp_1.2.0	1	0			
+337	2	kworker/R-comp_1.3.0	1	0			
+338	2	kworker/R-comp_1.0.1	1	0			
+339	2	kworker/R-comp_1.1.1	1	0			
+340	2	kworker/R-comp_1.2.1	1	0			
+341	2	kworker/R-comp_1.3.1	1	0			
+342	2	kworker/R-sdma0	1	0			
+343	2	kworker/R-vcn_unified_0	1	0			
+344	2	kworker/R-jpeg_dec	1	0			
+384	2	kworker/1:1H-kblockd	1	0			
+385	2	kworker/13:1H-kblockd	1	0			
+390	2	kworker/4:1H	1	0			
+481	2	kworker/10:1H	1	0			
+490	2	kworker/8:1H-kblockd	1	0			
+668	2	kworker/R-kdmflush/254:0	1	0			
+669	2	kworker/R-kcryptd_io-254:0-1	1	0			
+670	2	kworker/R-kcryptd-254:0-1	1	0			
+671	2	dmcrypt_write/254:0	1	0			
+679	2	kworker/R-kdmflush/254:1	1	0			
+680	2	kworker/R-kdmflush/254:2	1	0			
+722	2	jbd2/dm-1-8	1	0			
+723	2	kworker/R-ext4-rsv-conversion	1	0			
+757	2	kworker/12:1H-kblockd	1	0			
+758	2	kworker/14:1H-kblockd	1	0			
+832	2	kworker/11:1H-kblockd	1	0			
+833	2	kworker/0:1H-kblockd	1	0			
+835	2	kworker/6:1H-kblockd	1	0			
+837	1	systemd-timesyn	2	996			
+866	1	systemd-udevd	1	0			
+867	2	kworker/7:1H-kblockd	1	0			
+874	2	kworker/15:1H-kblockd	1	0			
+876	2	kworker/9:1H-kblockd	1	0			
+879	2	psimon	1	0			
+886	2	kworker/3:1H-kblockd	1	0			
+888	2	kworker/5:1H-kblockd	1	0			
+911	2	kworker/2:1H-kblockd	1	0			
+969	2	irq/63-ELAN0676:00	1	0			
+998	2	watchdogd	1	0			
+1016	2	kworker/R-notifier_wq	1	0			
+1017	2	kworker/R-amdxdna_js	1	0			
+1018	2	kworker/R-amdxdna_js	1	0			
+1019	2	kworker/R-amdxdna_js	1	0			
+1020	2	kworker/R-amdxdna_js	1	0			
+1021	2	kworker/R-amdxdna_js	1	0			
+1022	2	kworker/R-amdxdna_js	1	0			
+1026	2	kworker/R-ktpacpid	1	0			
+1071	2	kworker/R-cfg80211	1	0			
+1077	2	irq/121-ACP_PCI_IRQ	1	0			
+1104	2	kworker/R-ath11k_wq	1	0			
+1105	2	kworker/R-ath11k_aux_wq	1	0			
+1108	2	irq/124-bhi	1	0			
+1139	2	kworker/R-ext4-rsv-conversion	1	0			
+1144	2	kworker/R-USBC000:00-con1	1	0			
+1292	1	accounts-daemon	4	0			
+1295	1	avahi-daemon	1	105			
+1297	1	dbus-daemon	1	101			
+1304	1	keyd.rvaiya	1	0			
+1309	1	polkitd	4	995			
+1312	1	smartd	1	0			
+1315	1	switcheroo-cont	4	0			
+1322	1	systemd-logind	1	0			
+1325	1	systemd-machine	1	0			
+1331	1	udisksd	6	0			
+1339	1	virtlockd	1	0			
+1347	1	virtlogd	1	0			
+1376	1295	avahi-daemon	1	105			
+1432	1	NetworkManager	4	0			
+1435	1	wpa_supplicant	1	0			
+1468	1	ModemManager	4	0			
+1469	1	boltd	4	0			
+1546	1	cupsd	1	0			
+1547	1	epmd	1	122			
+1549	1	mariadbd	10	108			
+1555	1	unattended-upgr	2	0			
+1556	1	containerd	21	0			
+1587	1	cron	1	0			
+1673	1	sshd	1	0			
+1674	1	atd	1	0			
+1720	1	colord	4	113			
+1750	1	sddm	2	0			
+1760	1	systemd	1	1000			
+1874	1760	(sd-pam)	1	1000			
+2062	1750	Xorg	13	0			
+2073	2	kworker/R-dio/dm-1	1	0			
+2083	1	exim4	1	114			
+2149	1	cups-browsed	4	0			
+2208	1760	dbus-daemon	1	1000	/usr/bin/dbus-daemon	/home/daniel	/
+2210	1760	pipewire	3	1000	/usr/bin/pipewire	/home/daniel	/
+2211	1760	pipewire	1	1000	/usr/bin/pipewire	/home/daniel	/
+2212	1760	wireplumber	6	1000	/usr/bin/wireplumber	/home/daniel	/
+2217	1760	pipewire-pulse	3	1000	/usr/bin/pipewire	/home/daniel	/
+2220	1760	ydotoold	1	1000	/usr/bin/ydotoold	/home/daniel	/
+2231	1760	mpris-proxy	1	1000	/usr/bin/mpris-proxy	/home/daniel	/
+2234	1	rtkit-daemon	3	112			
+2242	1	bluetoothd	1	0			
+2320	2	kworker/R-USBC000:00-con2	1	0			
+2577	2	krfcommd	1	0			
+3303	1760	xdg-permission-	4	1000	/usr/libexec/xdg-permission-store	/home/daniel	/
+3453	1	power-profiles-	4	0			
+3529	1750	sddm-helper	1	0			
+3534	1760	gnome-keyring-d	5	1000	/usr/bin/gnome-keyring-daemon	/home/daniel	/
+3556	1	kwalletd6	11	1000	/usr/bin/kwalletd6	/	/
+3557	3529	startplasma-way	2	1000	/usr/bin/startplasma-wayland	/home/daniel	/
+3623	1760	gcr-ssh-agent	3	1000	/usr/libexec/gcr-ssh-agent	/home/daniel	/
+3625	1760	kwin_wayland_wr	2	1000	/usr/bin/kwin_wayland_wrapper	/home/daniel	/
+3626	1760	ssh-agent	1	1000			
+3634	3625	kwin_wayland	27	1000			
+3640	1760	xdg-desktop-por	8	1000	/usr/libexec/xdg-desktop-portal	/home/daniel	/
+3647	1760	xdg-document-po	9	1000	/usr/libexec/xdg-document-portal	/home/daniel	/
+3654	3647	fusermount3	1	1000			
+3716	3634	Xwayland	14	1000	/usr/bin/Xwayland	/home/daniel	/
+3752	1760	at-spi-bus-laun	5	1000	/usr/libexec/at-spi-bus-launcher	/home/daniel	/
+3781	3752	dbus-daemon	1	1000	/usr/bin/dbus-daemon	/home/daniel	/
+3785	1760	ksmserver	10	1000	/usr/bin/ksmserver	/home/daniel	/
+3787	1760	kded6	19	1000	/usr/bin/kded6	/home/daniel	/
+3845	1760	plasmashell	107	1000	/usr/bin/plasmashell	/home/daniel	/
+3847	1760	at-spi2-registr	4	1000	/usr/libexec/at-spi2-registryd	/home/daniel	/
+3857	1760	dconf-service	4	1000	/usr/libexec/dconf-service	/home/daniel	/
+3868	1760	kactivitymanage	7	1000	/usr/lib/x86_64-linux-gnu/libexec/kactivitymanagerd	/home/daniel	/
+3869	1	upowerd	4	0			
+3901	1760	gmenudbusmenupr	3	1000	/usr/bin/gmenudbusmenuproxy	/home/daniel	/
+3902	1760	kaccess	10	1000	/usr/bin/kaccess	/home/daniel	/
+3904	1760	polkit-kde-auth	14	1000			
+3905	1760	org_kde_powerde	10	1000			
+3906	1760	xembedsniproxy	3	1000	/usr/bin/xembedsniproxy	/home/daniel	/
+3974	1760	ksystemstats	4	1000	/usr/bin/ksystemstats	/home/daniel	/
+4036	1	geoclue	4	110			
+4055	1760	xsettingsd	1	1000	/usr/bin/xsettingsd	/home/daniel	/
+4057	1760	obexd	5	1000	/usr/libexec/bluetooth/obexd	/home/daniel	/
+4152	1760	xwaylandvideobr	13	1000	/usr/bin/xwaylandvideobridge	/home/daniel	/
+4162	1760	voxtype	19	1000	/usr/lib/voxtype/voxtype-vulkan	/home/daniel	/
+4165	1760	xdg-desktop-por	5	1000	/usr/libexec/xdg-desktop-portal-gtk	/home/daniel	/
+4181	1760	DiscoverNotifie	11	1000	/usr/lib/x86_64-linux-gnu/libexec/DiscoverNotifier	/home/daniel	/
+4182	1760	kalendarac	19	1000	/usr/bin/kalendarac	/home/daniel	/
+4242	1760	dropbox	44	1000	/home/daniel/.dropbox-dist/dropbox-lnx.x86_64-282.4.9093/dropbox	/home/daniel	/
+4315	1760	xdg-desktop-por	11	1000	/usr/lib/x86_64-linux-gnu/libexec/xdg-desktop-portal-kde	/home/daniel	/
+4345	1760	brave-browser-s	1	1000	/usr/bin/bash	/home/daniel	/
+4346	1760	emacs	6	1000	/usr/bin/emacs-pgtk	/home/daniel	/
+4349	4162	voxtype-osd-gtk	20	1000	/usr/lib/voxtype/voxtype-osd-gtk4	/home/daniel	/
+4352	4345	cat	1	1000	/usr/bin/cat	/home/daniel	/
+4353	4345	cat	1	1000	/usr/bin/cat	/home/daniel	/
+4354	4345	brave	51	1000	/opt/brave.com/brave/brave	/home/daniel	/
+4413	1760	akonadi_control	14	1000	/usr/bin/akonadi_control	/home/daniel	/
+4438	1760	chrome_crashpad	3	1000	/opt/brave.com/brave/chrome_crashpad_handler	/home/daniel	/
+4441	1760	chrome_crashpad	2	1000	/opt/brave.com/brave/chrome_crashpad_handler	/home/daniel	/
+4474	4354	brave	1	1000	/opt/brave.com/brave/brave	/home/daniel	/
+4475	4354	brave	1	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+4481	1	fwupd	4	0			
+4490	4475	brave	1	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+4497	4413	akonadiserver	27	1000	/usr/bin/akonadiserver	/home/daniel	/
+4527	4497	mysqld	14	1000	/usr/sbin/mariadbd	/home/daniel/.local/share/akonadi/db_data	/
+4583	4474	brave	29	1000	/opt/brave.com/brave/brave	/home/daniel	/
+4588	4354	brave	18	1000	/opt/brave.com/brave/brave	/home/daniel	/
+4642	4490	brave	11	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+4699	4413	akonadi_archive	19	1000	/usr/bin/akonadi_archivemail_agent	/home/daniel	/
+4700	4413	akonadi_birthda	12	1000	/usr/bin/akonadi_birthdays_resource	/home/daniel	/
+4701	4413	akonadi_contact	12	1000	/usr/bin/akonadi_contacts_resource	/home/daniel	/
+4702	4413	akonadi_followu	12	1000	/usr/bin/akonadi_followupreminder_agent	/home/daniel	/
+4703	4413	akonadi_ical_re	12	1000	/usr/bin/akonadi_ical_resource	/home/daniel	/
+4704	4413	akonadi_indexin	12	1000	/usr/bin/akonadi_indexing_agent	/home/daniel	/
+4705	4413	akonadi_maildir	12	1000	/usr/bin/akonadi_maildir_resource	/home/daniel	/
+4706	4413	akonadi_maildis	12	1000	/usr/bin/akonadi_maildispatcher_agent	/home/daniel	/
+4707	4413	akonadi_mailfil	19	1000	/usr/bin/akonadi_mailfilter_agent	/home/daniel	/
+4708	4413	akonadi_mailmer	12	1000	/usr/bin/akonadi_mailmerge_agent	/home/daniel	/
+4709	4413	akonadi_migrati	12	1000	/usr/bin/akonadi_migration_agent	/home/daniel	/
+4710	4413	akonadi_newmail	12	1000	/usr/bin/akonadi_newmailnotifier_agent	/home/daniel	/
+4711	4413	akonadi_sendlat	18	1000	/usr/bin/akonadi_sendlater_agent	/home/daniel	/
+4712	4413	akonadi_unified	18	1000	/usr/bin/akonadi_unifiedmailbox_agent	/home/daniel	/
+5101	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5443	4354	brave	11	1000	/opt/brave.com/brave/brave	/home/daniel	/
+5482	4490	brave	29	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5518	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5632	4490	brave	32	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5651	4490	brave	28	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5782	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5799	4490	brave	28	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+5880	4490	brave	40	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+6006	4346	bash	1	1000	/usr/bin/bash	/home/daniel/tmp/harden	/
+6077	6006	pi	11	1000	/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node	/home/daniel/tmp/harden	/
+15161	1760	bash	1	0			
+15383	1760	catatonit	1	1000	/usr/bin/catatonit	/	/
+17336	15161	grep	1	0			
+17337	15161	head	1	0			
+18057	1760	bash	1	0			
+18315	18057	grep	1	0			
+18316	18057	head	1	0			
+62623	1760	systemsettings	22	1000	/usr/bin/systemsettings	/home/daniel	/
+76320	1760	gpg-agent	2	1000			
+77738	3623	ssh-agent	1	1000			
+118837	2	kworker/3:2-events	1	0			
+120288	1760	konsole	18	1000	/usr/bin/konsole	/home/daniel	/
+120309	120288	bash	1	1000	/usr/bin/bash	/home/daniel/tmp	/
+120476	120309	bash	1	1000	/usr/bin/bash	/home/daniel/tmp	/
+120486	120476	pi	11	1000	/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node	/home/daniel/tmp	/
+123170	1760	baloorunner	11	1000	/usr/lib/x86_64-linux-gnu/libexec/baloorunner	/home/daniel	/
+124492	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+127059	1	dockerd	28	0			
+127441	1	containerd-shim	12	0			
+127461	1	containerd-shim	11	0			
+127470	1	containerd-shim	11	0			
+127525	127441	postgres	1	70			
+127534	127470	minio	21	0			
+127537	127461	mailpit	14	0			
+127653	127059	docker-proxy	7	0			
+127662	127059	docker-proxy	7	0			
+127693	127059	docker-proxy	7	0			
+127733	127059	docker-proxy	8	0			
+127742	127059	docker-proxy	7	0			
+127801	127525	postgres	1	70			
+127802	127525	postgres	1	70			
+127803	127525	postgres	1	70			
+127804	127525	postgres	1	70			
+127805	127525	postgres	1	70			
+127813	127525	postgres	1	70			
+127814	127525	postgres	1	70			
+127815	127525	postgres	1	70			
+129441	1	systemd-journal	1	0			
+140550	2	kworker/15:1-usb_hub_wq	1	0			
+168732	2	kworker/3:0	1	0			
+171772	2	psimon	1	0			
+179451	2	kworker/2:0-events	1	0			
+193289	2	kworker/11:1-mm_percpu_wq	1	0			
+200734	2	kworker/5:0-events	1	0			
+217938	2	kworker/u64:7-kcryptd-254:0-1	1	0			
+218889	2	kworker/7:0-events	1	0			
+227214	2	kworker/u64:11-kec	1	0			
+231383	2	kworker/u64:4-kcryptd-254:0-1	1	0			
+240155	2	kworker/u64:16-kcryptd-254:0-1	1	0			
+246245	1760	chromium	40	1000	/usr/lib/chromium/chromium	/home/daniel	/
+246261	1760	chrome_crashpad	2	1000	/usr/lib/chromium/chrome_crashpad_handler	/home/daniel	/
+246263	1760	chrome_crashpad	1	1000	/usr/lib/chromium/chrome_crashpad_handler	/home/daniel	/
+246274	246245	chromium	1	1000	/usr/lib/chromium/chromium	/home/daniel	/
+246275	246245	chromium	1	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246277	246275	chromium	1	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246331	246274	chromium	41	1000	/usr/lib/chromium/chromium	/home/daniel	/
+246333	246245	chromium	24	1000	/usr/lib/chromium/chromium	/home/daniel	/
+246387	246277	chromium	11	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246410	246277	chromium	24	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246422	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246437	246277	chromium	28	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246452	246277	chromium	26	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246486	246277	chromium	27	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246506	246245	plasma-browser-	11	1000	/usr/bin/plasma-browser-integration-host	/usr/bin	/
+246519	246277	chromium	34	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246552	1760	kdeconnectd	11	1000	/usr/bin/kdeconnectd	/home/daniel	/
+246629	246277	chromium	27	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246643	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246698	246277	chromium	23	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246759	246245	chromium	11	1000	/usr/lib/chromium/chromium	/home/daniel	/
+246777	246277	chromium	23	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246788	246277	chromium	24	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246851	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246886	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246897	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246946	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+246957	246277	chromium	27	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+247015	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+248386	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+248612	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+248658	246277	chromium	28	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+248710	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+248723	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+249509	246277	chromium	26	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+252064	246277	chromium	25	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+254536	1760	emacs	6	1000	/usr/bin/emacs-pgtk	/home/daniel	/
+254684	254536	bash	1	1000	/usr/bin/bash	/home/daniel/tmp/harden	/
+254710	254684	pi	11	1000	/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node	/home/daniel/tmp/harden	/
+259557	2	kworker/6:0-events	1	0			
+267433	2	kworker/10:1-events	1	0			
+268726	2	kworker/14:2-events	1	0			
+270677	2	kworker/9:2	1	0			
+278038	2	kworker/u64:6-kcryptd-254:0-1	1	0			
+278040	2	kworker/u64:18-kcryptd-254:0-1	1	0			
+278041	2	kworker/u64:19-kcryptd-254:0-1	1	0			
+281317	2	kworker/0:1-events	1	0			
+281957	1760	chromium	35	1000	/usr/lib/chromium/chromium	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+281991	1760	chrome_crashpad	2	1000	/usr/lib/chromium/chrome_crashpad_handler	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+281993	1760	chrome_crashpad	1	1000	/usr/lib/chromium/chrome_crashpad_handler	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+281997	281957	chromium	1	1000	/usr/lib/chromium/chromium	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+281998	281957	chromium	1	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+282001	281998	chromium	1	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+282024	281997	chromium	28	1000	/usr/lib/chromium/chromium	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+282026	281957	chromium	14	1000	/usr/lib/chromium/chromium	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+282066	282001	chromium	11	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+282086	282001	chromium	24	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+282135	1760	node-MainThread	11	1000	/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node	/home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser	/
+282178	282001	chromium	15	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+282836	282001	chromium	11	1000	/usr/lib/chromium/chromium	/proc/282000/fdinfo	/proc/282000/fdinfo
+286124	2	kworker/1:2-events	1	0			
+287587	2	kworker/2:1-cgroup_free	1	0			
+288838	2	kworker/8:0-events	1	0			
+293514	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+293919	2	kworker/13:2-cgroup_free	1	0			
+294220	2	kworker/11:0-cgroup_free	1	0			
+301422	2	kworker/9:1-mm_percpu_wq	1	0			
+303865	2	kworker/u64:2-kcryptd-254:0-1	1	0			
+305479	2	kworker/13:0-events	1	0			
+312438	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+312586	2	kworker/4:0	1	0			
+312733	2	kworker/1:0-cgroup_free	1	0			
+312944	1760	dolphin	25	1000	/usr/bin/dolphin	/home/daniel	/
+314978	1760	emacs	6	1000	/usr/bin/emacs-pgtk	/home/daniel	/
+316604	314978	bash	1	1000	/usr/bin/bash	/home/daniel/docs/Dropbox/Inbox	/
+316630	316604	pi	11	1000	/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node	/home/daniel/docs/Dropbox/Inbox	/
+317097	2	kworker/u64:9-kcryptd-254:0-1	1	0			
+317555	2	kworker/12:1-events	1	0			
+327432	2	kworker/4:1-events	1	0			
+328715	2	kworker/u64:0-kcryptd-254:0-1	1	0			
+328754	2	kworker/12:2-events	1	0			
+330929	2	kworker/u64:1-kcryptd-254:0-1	1	0			
+331560	2	kworker/5:1	1	0			
+331621	2	kworker/u65:0-ttm	1	0			
+331648	2	kworker/15:0-events	1	0			
+332216	2	kworker/7:2-cgroup_free	1	0			
+335543	2	kworker/u64:5-kcryptd-254:0-1	1	0			
+335643	246277	chromium	27	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+335792	246277	chromium	30	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+336433	2	kworker/8:1	1	0			
+341045	246277	chromium	29	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+341067	2	kworker/14:1-mm_percpu_wq	1	0			
+341087	246277	chromium	11	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+342927	2	kworker/6:1-cgroup_free	1	0			
+343128	2	kworker/u65:7-ttm	1	0			
+344221	2	kworker/0:2-cgroup_free	1	0			
+344260	2	kworker/u64:3-kcryptd-254:0-1	1	0			
+344874	2	kworker/10:2-mm_percpu_wq	1	0			
+345406	2	kworker/u65:10-ttm	1	0			
+351960	2	kworker/u64:8-events_unbound	1	0			
+351961	2	kworker/u64:10-kcryptd-254:0-1	1	0			
+351962	2	kworker/u64:12-kcryptd-254:0-1	1	0			
+351963	2	kworker/u64:13-kcryptd-254:0-1	1	0			
+353208	4490	brave	14	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+353985	?	?	?	?			
+353988	?	?	?	?			
+353996	4490	brave	25	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+354041	2	kworker/14:0	1	0			
+354149	246277	chromium	12	1000	/usr/lib/chromium/chromium	/proc/246276/fdinfo	/proc/246276/fdinfo
+354234	4490	brave	16	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+354299	2	kworker/u65:1-ttm	1	0			
+354405	4490	brave	12	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+354436	4490	brave	13	1000	/opt/brave.com/brave/brave	/proc/4487/fdinfo	/proc/4487/fdinfo
+354447	6077	bash	1	1000	/usr/bin/bash	/home/daniel/tmp/geoclue-case2/processes	/
+354448	?	?	?	?			
+354449	?	?	?	?			
+354450	?	?	?	?			

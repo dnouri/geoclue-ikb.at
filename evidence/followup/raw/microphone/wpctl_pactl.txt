@@ -1,0 +1,107 @@
+=== wpctl status ===
+PipeWire 'pipewire-0' [1.4.2, daniel@redhotcar, cookie:1661621239]
+ └─ Clients:
+        33. WirePlumber                         [1.4.2, daniel@redhotcar, pid:2212]
+        34. pipewire                            [1.4.2, daniel@redhotcar, pid:2217]
+        47. WirePlumber [export]                [1.4.2, daniel@redhotcar, pid:2212]
+        70. kwin_wayland                        [1.4.2, daniel@redhotcar, pid:3634]
+        71. libcanberra                         [1.4.2, daniel@redhotcar, pid:3787]
+        72.                                     [1.4.2, daniel@redhotcar, pid:3787]
+        73. libcanberra                         [1.4.2, daniel@redhotcar, pid:3845]
+        74. xdg-desktop-portal                  [1.4.2, daniel@redhotcar, pid:3640]
+        75. plasmashell                         [1.4.2, daniel@redhotcar, pid:3845]
+        76.                                     [1.4.2, daniel@redhotcar, pid:3845]
+        77. Brave input                         [1.4.2, daniel@redhotcar, pid:5443]
+        80. KWin                                [1.4.2, daniel@redhotcar, pid:3634]
+        82. Chromium input                      [1.4.2, daniel@redhotcar, pid:246759]
+        86. pactl                               [1.4.2, daniel@redhotcar, pid:353780]
+        89. KDE Power Management System         [1.4.2, daniel@redhotcar, pid:3905]
+        96. wpctl                               [1.4.2, daniel@redhotcar, pid:353776]
+
+Audio
+ ├─ Devices:
+ │      48. Radeon High Definition Audio Controller [alsa]
+ │      49. Ryzen HD Audio Controller           [alsa]
+ │  
+ ├─ Sinks:
+ │  *   57. Ryzen HD Audio Controller Speaker   [vol: 0.82]
+ │  
+ ├─ Sources:
+ │      58. Ryzen HD Audio Controller Stereo Microphone [vol: 1.00]
+ │  *   59. Ryzen HD Audio Controller Digital Microphone [vol: 0.69 MUTED]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │      53. Integrated Camera                   [v4l2]
+ │      54. Integrated Camera                   [v4l2]
+ │      55. Integrated Camera                   [v4l2]
+ │      56. Integrated Camera                   [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  *   63. Integrated Camera (V4L2)           
+ │      65. Integrated Camera (V4L2)           
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        78. kwin_wayland                                                
+             98. output_1        > plasmashell:input_1	[init]
+        81. plasmashell                                                 
+             79. input_1         < kwin_wayland:output_1	[init]
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    alsa_output.pci-0000_c3_00.1.HiFi__HDMI2__sink
+         1. Audio/Source  alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source
+=== default source ===
+Volume: 0.69 [MUTED]
+=== default source mute ===
+Usage:
+  wpctl [OPTION…] COMMAND [COMMAND_OPTIONS] - WirePlumber Control CLI
+
+Commands:
+  status 
+  get-volume ID
+  inspect ID
+  set-default ID
+  set-volume ID VOL[%][-/+]
+  set-mute ID 1|0|toggle
+  set-profile ID INDEX
+  set-route ID INDEX
+  clear-default [ID]
+  settings [KEY] [VAL]
+  set-log-level [ID] LEVEL
+
+Help Options:
+  -h, --help       Show help options
+
+Pass -h after a command to see command-specific options
+
+=== default sink vol ===
+Volume: 0.82
+=== pactl info ===
+Server String: /run/user/1000/pulse/native
+Library Protocol Version: 35
+Server Protocol Version: 35
+Is Local: yes
+Client Index: 553
+Tile Size: 65472
+User Name: daniel
+Host Name: redhotcar
+Server Name: PulseAudio (on PipeWire 1.4.2)
+Server Version: 15.0.0
+Default Sample Specification: float32le 2ch 48000Hz
+Default Channel Map: front-left,front-right
+Default Sink: alsa_output.pci-0000_c3_00.6.HiFi__Speaker__sink
+Default Source: alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source
+Cookie: 630a:53f7
+=== pactl get-default-source ===
+alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source
+=== pactl get-default-sink ===
+alsa_output.pci-0000_c3_00.6.HiFi__Speaker__sink

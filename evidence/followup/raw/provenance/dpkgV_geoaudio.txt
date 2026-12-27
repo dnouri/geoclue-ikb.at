@@ -1,0 +1,13 @@
+geoclue-2.0: clean
+plasma-workspace: clean
+libqt6positioning6: clean
+libqt6positioning6-plugins: clean
+libqt5positioning5: clean
+kded6: clean
+kwin-wayland: clean
+kwin-common: clean
+wireplumber: clean
+pipewire: clean
+pipewire-bin: clean
+libspa-0.2-modules: clean
+pipewire-pulse: clean

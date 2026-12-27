@@ -1,0 +1,294 @@
+START 13:41:23 duration=65.0 baseline_pids=508 canary=/home/daniel/tmp/geoclue-case2/traps/roundB/canary
+BASELINE_EXTRA_RELEVANT:
+  1304 ppid=1 comm=keyd.rvaiya cmd=/usr/bin/keyd.rvaiya
+  1555 ppid=1 comm=unattended-upgr cmd=/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+  1673 ppid=1 comm=sshd cmd=sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+  2210 ppid=1760 comm=pipewire cmd=/usr/bin/pipewire
+  2211 ppid=1760 comm=pipewire cmd=/usr/bin/pipewire -c filter-chain.conf
+  2212 ppid=1760 comm=wireplumber cmd=/usr/bin/wireplumber
+  2217 ppid=1760 comm=pipewire-pulse cmd=/usr/bin/pipewire-pulse
+  2220 ppid=1760 comm=ydotoold cmd=/usr/bin/ydotoold
+  3303 ppid=1760 comm=xdg-permission- cmd=/usr/libexec/xdg-permission-store
+  3534 ppid=1760 comm=gnome-keyring-d cmd=/usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+  3623 ppid=1760 comm=gcr-ssh-agent cmd=/usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+  3626 ppid=1760 comm=ssh-agent cmd=/usr/bin/ssh-agent -D
+  3654 ppid=3647 comm=fusermount3 cmd=fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+  3787 ppid=1760 comm=kded6 cmd=/usr/bin/kded6
+  4036 ppid=1 comm=geoclue cmd=/usr/libexec/geoclue
+  4162 ppid=1760 comm=voxtype cmd=/usr/bin/voxtype -q daemon
+  4242 ppid=1760 comm=dropbox cmd=/home/daniel/.dropbox-dist/dropbox-lnx.x86_64-282.4.9093/dropbox
+  4345 ppid=1760 comm=brave-browser-s cmd=/bin/bash /usr/bin/brave-browser-stable
+  4349 ppid=4162 comm=voxtype-osd-gtk cmd=/usr/lib/voxtype/voxtype-osd-gtk4
+  4354 ppid=4345 comm=brave cmd=/opt/brave.com/brave/brave
+  4438 ppid=1760 comm=chrome_crashpad cmd=/opt/brave.com/brave/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/danie
+  4441 ppid=1760 comm=chrome_crashpad cmd=/opt/brave.com/brave/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/BraveSoftware/
+  4474 ppid=4354 comm=brave cmd=/opt/brave.com/brave/brave --type=zygote --no-zygote-sandbox --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --change-
+  4475 ppid=4354 comm=brave cmd=/opt/brave.com/brave/brave --type=zygote --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --change-stack-guard-on-fork=
+  4490 ppid=4475 comm=brave cmd=/opt/brave.com/brave/brave --type=zygote --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --change-stack-guard-on-fork=
+  4583 ppid=4474 comm=brave cmd=/opt/brave.com/brave/brave --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --crashpad-handler-
+  4588 ppid=4354 comm=brave cmd=/opt/brave.com/brave/brave --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/d
+  4642 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --render-node-override=/de
+  5101 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5443 ppid=4354 comm=brave cmd=/opt/brave.com/brave/brave --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/r
+  5482 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5518 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5632 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5651 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5782 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5799 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  5880 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  15161 ppid=1760 comm=bash cmd=bash -c 
+echo "== getcap targeted =="; timeout 45 /usr/sbin/getcap -r /usr /opt /etc /var/lib /home/daniel/bin /home/daniel/.local/bin /home/daniel/.local/opt /
+  18057 ppid=1760 comm=bash cmd=bash -c 
+echo "== uptime/boot =="; uptime -s; who -b; cat /proc/uptime | cut -d" " -f1; journalctl --list-boots --no-pager | tail -5
+echo "== getcap host summar
+  77738 ppid=3623 comm=ssh-agent cmd=/usr/bin/ssh-agent -D -a /run/user/1000/gcr/.ssh
+  124492 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  246245 ppid=1760 comm=chromium cmd=/usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-re
+  246261 ppid=1760 comm=chrome_crashpad cmd=/usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/daniel/.
+  246263 ppid=1760 comm=chrome_crashpad cmd=/usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/chromium/Crash Re
+  246274 ppid=246245 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --no-zygote-sandbox --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --chan
+  246275 ppid=246245 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fo
+  246277 ppid=246275 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --change-stack-guard-on-fo
+  246331 ppid=246274 comm=chromium cmd=/usr/lib/chromium/chromium --type=gpu-process --gpu-recent-crash-count=0 --enable-gpu-rasterization --ozone-platform=wayland --render-node-override=/dev/dri/ren
+  246333 ppid=246245 comm=chromium cmd=/usr/lib/chromium/chromium --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/d
+  246387 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --render-node-override=/de
+  246410 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --or
+  246422 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --top-chrome-webui --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --ori
+  246437 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246452 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --or
+  246486 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246506 ppid=246245 comm=plasma-browser- cmd=/usr/bin/plasma-browser-integration-host chrome-extension://cimiefiiaegbelhefglklhhakcgmhkai/
+  246519 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246629 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246643 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246698 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246759 ppid=246245 comm=chromium cmd=/usr/lib/chromium/chromium --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/r
+  246777 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246788 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246851 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246886 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246897 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246946 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  246957 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  247015 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  248386 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  248612 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  248658 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  248710 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  248723 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  249509 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  252064 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  281957 ppid=1760 comm=chromium cmd=/usr/lib/chromium/chromium --show-component-extension-options --enable-gpu-rasterization --no-default-browser-check --disable-pings --media-router=0 --enable-re
+  281991 ppid=1760 comm=chrome_crashpad cmd=/usr/lib/chromium/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/daniel/.
+  281993 ppid=1760 comm=chrome_crashpad cmd=/usr/lib/chromium/chrome_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/daniel/.config/chromium/Crash Re
+  281997 ppid=281957 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --no-zygote-sandbox --headless --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (tri
+  281998 ppid=281957 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --headless --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs 
+  282001 ppid=281998 comm=chromium cmd=/usr/lib/chromium/chromium --type=zygote --headless --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs 
+  282024 ppid=281997 comm=chromium cmd=/usr/lib/chromium/chromium --type=gpu-process --gpu-recent-crash-count=0 --enable-gpu-rasterization --headless --ozone-platform=headless --use-angle=swiftshader
+  282026 ppid=281957 comm=chromium cmd=/usr/lib/chromium/chromium --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --use-angle=swiftshader-webgl
+  282066 ppid=282001 comm=chromium cmd=/usr/lib/chromium/chromium --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --use-angle=swiftshader-we
+  282086 ppid=282001 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --top-chrome-webui --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noe
+  282135 ppid=1760 comm=node-MainThread cmd=/home/daniel/.local/share/mise/installs/node/26.13.1/bin/node /home/daniel/co/mitsuhiko-agent-stuff/skills/web-browser/scripts/watch.js
+  282178 ppid=282001 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-da
+  282836 ppid=282001 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=281991 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --noerrdialogs --user-da
+  293514 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  312438 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  335643 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  335792 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  341045 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  341087 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --origin-trial-disabled-
+  354234 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  354436 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  358654 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --extension-process --init-
+  358760 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  373343 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  373789 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --extension-process --enabl
+  374362 ppid=4490 comm=brave cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-ser
+  375894 ppid=246277 comm=chromium cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --or
+  375973 ppid=6077 comm=bash cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== other packages requested: ownership, version, dpkg -V ==="
+for p in libsoup-3.0-0 libglib2.0-
+  375974 ppid=375973 comm=bash cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== other packages requested: ownership, version, dpkg -V ==="
+for p in libsoup-3.0-0 libglib2.0-
+  376006 ppid=375974 comm=dpkg cmd=dpkg -V voxtype
+  376050 ppid=6077 comm=bash cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/traps/roundB
+sed -i 's/fd=libc.inotify_init1(0o4000|0o2000)  # NONBLOCK|CLOEXEC/fd=libc.inotify_init1(0x800|0x800
+  376053 ppid=376050 comm=python3 cmd=python3 trap.py canary roundB.log 65
+EXIT_PID 13:41:24 pid=376006 comm=dpkg lifetime=-0.0s cmd=dpkg -V voxtype
+EXIT_PID 13:41:24 pid=376007 comm=head lifetime=-0.0s cmd=head -10
+EXIT_PID 13:41:25 pid=373343 comm=brave lifetime=-0.0s cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-service --origin-trial-public-key=bYUKPJoPn
+EXIT_PID 13:41:25 pid=375973 comm=bash lifetime=-0.0s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== other packages requested: ownership, version, dpkg -V ==="
+for p in libsoup-3.0-0 libglib2.0-0t64 wpa_supplicant pipewire wireplumber
+EXIT_PID 13:41:25 pid=375974 comm=bash lifetime=-0.0s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== other packages requested: ownership, version, dpkg -V ==="
+for p in libsoup-3.0-0 libglib2.0-0t64 wpa_supplicant pipewire wireplumber
+EXIT_PID 13:41:25 pid=375975 comm=tee lifetime=-0.0s cmd=tee other-packages.txt
+NEW_PID 13:41:27 pid=376132 ppid=127441 comm=runc start=8108052 state=S cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --systemd-cgroup exec --process /tmp/runc-process3297485606 --detach --pid-file /run/containerd/io.contai
+NEW_PID 13:41:27 pid=376145 ppid=376132 comm=runc:[2:INIT] start=8108054 state=R cmd=runc init
+EXIT_PID 13:41:28 pid=376132 comm=runc lifetime=0.4s cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --sys
+EXIT_PID 13:41:28 pid=376145 comm=runc:[2:INIT] lifetime=0.4s cmd=runc init
+EXIT_PID 13:41:34 pid=341067 comm=kworker/14:1-mm_percpu_wq lifetime=-0.0s cmd=
+NEW_PID 13:41:38 pid=376264 ppid=127441 comm=pg_isready start=8109116 state=S cmd=pg_isready -U postgres -d postgres
+EXIT_PID 13:41:39 pid=376264 comm=pg_isready lifetime=0.4s cmd=pg_isready -U postgres -d postgres
+NEW_PID 13:41:40 pid=376271 ppid=4490 comm=brave start=8109270 state=S cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-service --origin-trial-public-key=bYUKPJoPnCxeNvu72j4EmPuK7tr1PAC7SHh8ld9Mw3E=,fMS4mpO6buLQ/QMd+zJmxzty/VQ6B1EUZqoCU04zoRU= --change-stack-guar
+NEW_PID 13:41:43 pid=376323 ppid=246277 comm=chromium start=8109580 state=S cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescriptors --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=e
+EXIT_PID 13:41:43 pid=375894 comm=chromium lifetime=-0.0s cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --origin-trial-disabled-features=CanvasTextN
+NEW_PID 13:41:47 pid=376366 ppid=376354 comm=runc:[2:INIT] start=8109965 state=R cmd=runc init
+NEW_PID 13:41:47 pid=376354 ppid=127441 comm=runc start=8109963 state=S cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --systemd-cgroup exec --process /tmp/runc-process1104752602 --detach --pid-file /run/containerd/io.contai
+NEW_PID 13:41:47 pid=376379 ppid=6077 comm=bash start=8109973 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+for n in 177 204 157 140 111 100; do curl -sS -m 20 -L -o issue-$n.json "https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/$n"; done
+python3 - <<'EOF'
+import json
+for n in (177,204,157,140,111,100):
+ i=json.load(open(f'issue-
+NEW_PID 13:41:47 pid=376372 ppid=6077 comm=bash start=8109970 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+curl -sS -m 20 -L -o cveorg-test.json -w '%{http_code} %{size_download}\n' 'https://cveawg.mitre.org/api/cve/CVE-2026-85197'
+python3 - <<'EOF'
+import json
+try:
+ d=json.load(open('cveorg-test.json'))
+ print(d.get('cveMetadata',{}))
+ c=d.get('contai
+NEW_PID 13:41:47 pid=376376 ppid=6077 comm=bash start=8109972 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+# diffs of selected commits
+for h in 416a6e4f 907db955 ac436c15 9f065a7e 1b4c01b7 70e6bc3b 9e27081c; do
+ curl -sS -m 20 -L -o commit-$h.diff "https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits/$h/diff"
+ echo "=== $
+NEW_PID 13:41:47 pid=376392 ppid=376379 comm=curl start=8109998 state=S cmd=curl -sS -m 20 -L -o issue-204.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/204
+NEW_PID 13:41:47 pid=376373 ppid=376372 comm=curl start=8109971 state=S cmd=curl -sS -m 20 -L -o cveorg-test.json -w %{http_code} %{size_download}\n https://cveawg.mitre.org/api/cve/CVE-2026-85197
+EXIT_PID 13:41:47 pid=376354 comm=runc lifetime=0.4s cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --sys
+EXIT_PID 13:41:47 pid=376366 comm=runc:[2:INIT] lifetime=0.4s cmd=runc init
+NEW_PID 13:41:47 pid=376408 ppid=376379 comm=curl start=8110037 state=S cmd=curl -sS -m 20 -L -o issue-140.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/140
+NEW_PID 13:41:47 pid=376407 ppid=376372 comm=curl start=8110036 state=R cmd=curl -sS -m 20 -L -o nvd-test.json -w %{http_code} %{size_download}\n https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-85197
+NEW_PID 13:41:47 pid=376414 ppid=376376 comm=curl start=8110041 state=S cmd=curl -sS -m 20 -L -o commit-1b4c01b7.diff https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits/1b4c01b7/diff
+EXIT_PID 13:41:47 pid=376373 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o cveorg-test.json -w %{http_code} %{size_download}\n https://cveawg.mitre.org/api/cve/CVE-2026-85197
+EXIT_PID 13:41:47 pid=376392 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o issue-204.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/204
+EXIT_PID 13:41:48 pid=376408 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o issue-140.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/140
+EXIT_PID 13:41:48 pid=376414 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o commit-1b4c01b7.diff https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits/1b4c01b7/diff
+EXIT_PID 13:41:48 pid=376372 comm=bash lifetime=1.1s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+curl -sS -m 20 -L -o cveorg-test.json -w '%{http_code} %{size_download}\n' 'https://cveawg.mitre.org/api/cve/CVE-2026-85197'
+python3 - <<'EOF'
+impo
+EXIT_PID 13:41:48 pid=376376 comm=bash lifetime=1.1s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+# diffs of selected commits
+for h in 416a6e4f 907db955 ac436c15 9f065a7e 1b4c01b7 70e6bc3b 9e27081c; do
+ curl -sS -m 20 -L -o commit-$h.diff "https
+EXIT_PID 13:41:48 pid=376379 comm=bash lifetime=1.1s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+for n in 177 204 157 140 111 100; do curl -sS -m 20 -L -o issue-$n.json "https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/issues/$n
+EXIT_PID 13:41:48 pid=376407 comm=curl lifetime=0.7s cmd=curl -sS -m 20 -L -o nvd-test.json -w %{http_code} %{size_download}\n https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-85197
+NEW_PID 13:41:55 pid=376526 ppid=376514 comm=runc:[2:INIT] start=8110814 state=R cmd=runc init
+NEW_PID 13:41:55 pid=376514 ppid=127441 comm=runc start=8110812 state=S cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --systemd-cgroup exec --process /tmp/runc-process3876253779 --detach --pid-file /run/containerd/io.contai
+EXIT_PID 13:41:55 pid=376514 comm=runc lifetime=0.4s cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --sys
+EXIT_PID 13:41:55 pid=376526 comm=runc:[2:INIT] lifetime=0.4s cmd=runc init
+EXIT_PID 13:42:01 pid=373789 comm=brave lifetime=-0.0s cmd=
+NEW_PID 13:42:02 pid=376590 ppid=4490 comm=brave start=8111470 state=S cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --extension-process --enable-distillability-service --origin-trial-public-key=bYUKPJoPnCxeNvu72j4EmPuK7tr1PAC7SHh8ld9Mw3E=,fMS4mpO6buLQ/QMd+zJmxzty/VQ6B1EUZqoCU04zoRU=
+NEW_PID 13:42:06 pid=376634 ppid=127441 comm=runc start=8111873 state=S cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --systemd-cgroup exec --process /tmp/runc-process3110636752 --detach --pid-file /run/containerd/io.contai
+NEW_PID 13:42:06 pid=376646 ppid=376634 comm=runc:[2:INIT] start=8111874 state=R cmd=runc init
+EXIT_PID 13:42:06 pid=376634 comm=runc lifetime=0.4s cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --sys
+EXIT_PID 13:42:06 pid=376646 comm=runc:[2:INIT] lifetime=0.4s cmd=runc init
+NEW_PID 13:42:12 pid=376754 ppid=376748 comm=python3 start=8112453 state=R cmd=python3 -
+NEW_PID 13:42:12 pid=376736 ppid=6077 comm=bash start=8112451 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/microphone && { echo "=== package history exact pipewire/wireplumber/ucm ==="; for f in /var/log/dpkg.log /var/log/dpkg.log.*; do zcat -f "$f" 2>/dev/null; done | grep -E ' (install|upgrade) (pipewire|wireplumber|libpipewire|libspa|alsa-ucm-conf|libasou
+NEW_PID 13:42:12 pid=376748 ppid=6077 comm=bash start=8112452 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/microphone && { echo "=== analyze plughw_hw1 / arecord_default / raw hw2 values ==="; python3 - <<'PY'
+import wave, numpy as np, os
+for f in ['plughw_hw1.wav','arecord_default.wav','arecord-default.wav']:
+    if not os.path.exists(f): continue
+    print
+NEW_PID 13:42:12 pid=376804 ppid=376736 comm=dpkg-query start=8112501 state=R cmd=dpkg-query --list -- voxtype
+NEW_PID 13:42:12 pid=376805 ppid=376736 comm=tail start=8112501 state=S cmd=tail -1
+EXIT_PID 13:42:12 pid=376748 comm=bash lifetime=0.4s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/microphone && { echo "=== analyze plughw_hw1 / arecord_default / raw hw2 values ==="; python3 - <<'PY'
+import wave, numpy as np, os
+for f in ['plughw_hw1
+EXIT_PID 13:42:12 pid=376754 comm=python3 lifetime=0.4s cmd=python3 -
+EXIT_PID 13:42:12 pid=376736 comm=bash lifetime=0.7s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/microphone && { echo "=== package history exact pipewire/wireplumber/ucm ==="; for f in /var/log/dpkg.log /var/log/dpkg.log.*; do zcat -f "$f" 2>/dev/nul
+EXIT_PID 13:42:12 pid=376804 comm=dpkg-query lifetime=0.4s cmd=dpkg-query --list -- voxtype
+EXIT_PID 13:42:12 pid=376805 comm=tail lifetime=0.4s cmd=tail -1
+NEW_PID 13:42:13 pid=376830 ppid=246277 comm=chromium start=8112587 state=S cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescriptors --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=e
+EXIT_PID 13:42:13 pid=376323 comm=chromium lifetime=30.1s cmd=/usr/lib/chromium/chromium --type=renderer --crashpad-handler-pid=246261 --enable-crash-reporter=,built on Debian GNU/Linux 13 (trixie) --extension-process --origin-trial-disabled-features=CanvasTextN
+NEW_PID 13:42:14 pid=376854 ppid=376842 comm=runc:[2:INIT] start=8112723 state=R cmd=runc init
+NEW_PID 13:42:14 pid=376842 ppid=127441 comm=runc start=8112721 state=S cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --systemd-cgroup exec --process /tmp/runc-process2341885113 --detach --pid-file /run/containerd/io.contai
+EXIT_PID 13:42:15 pid=376842 comm=runc lifetime=0.4s cmd=runc --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/8bbb4df0b7f16ea3d6c602d3e46eca7defd789f8b7d27d010f3877546e0f88a2/log.json --log-format json --sys
+EXIT_PID 13:42:15 pid=376854 comm=runc:[2:INIT] lifetime=0.4s cmd=runc init
+NEW_PID 13:42:15 pid=376865 ppid=376864 comm=bash start=8112813 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant pipewire:amd64 wireplumber voxtype:amd64 keyd:amd64 ydotool:amd64 libqt5positioning5:amd64 libqt6po
+NEW_PID 13:42:15 pid=376866 ppid=376864 comm=tee start=8112813 state=S cmd=tee dpkg-V-relevant.txt
+NEW_PID 13:42:15 pid=376864 ppid=6077 comm=bash start=8112812 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant pipewire:amd64 wireplumber voxtype:amd64 keyd:amd64 ydotool:amd64 libqt5positioning5:amd64 libqt6po
+NEW_PID 13:42:16 pid=376895 ppid=376894 comm=dpkg-query start=8112870 state=R cmd=dpkg-query -W -f=${Version} ${Status} pipewire:amd64
+NEW_PID 13:42:16 pid=376894 ppid=376865 comm=bash start=8112870 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant pipewire:amd64 wireplumber voxtype:amd64 keyd:amd64 ydotool:amd64 libqt5positioning5:amd64 libqt6po
+NEW_PID 13:42:16 pid=376909 ppid=376908 comm=dpkg start=8112908 state=R cmd=dpkg -V voxtype:amd64
+NEW_PID 13:42:16 pid=376908 ppid=376865 comm=bash start=8112908 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant pipewire:amd64 wireplumber voxtype:amd64 keyd:amd64 ydotool:amd64 libqt5positioning5:amd64 libqt6po
+EXIT_PID 13:42:16 pid=376894 comm=bash lifetime=0.4s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant
+EXIT_PID 13:42:16 pid=376895 comm=dpkg-query lifetime=0.4s cmd=dpkg-query -W -f=${Version} ${Status} pipewire:amd64
+EXIT_PID 13:42:19 pid=376908 comm=bash lifetime=3.2s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant
+EXIT_PID 13:42:19 pid=376909 comm=dpkg lifetime=3.2s cmd=dpkg -V voxtype:amd64
+NEW_PID 13:42:20 pid=376981 ppid=376980 comm=dpkg-query start=8113265 state=R cmd=dpkg-query -W -f=${Version} ${Status} libcolorcorrect6:amd64
+NEW_PID 13:42:20 pid=376980 ppid=376865 comm=bash start=8113265 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant pipewire:amd64 wireplumber voxtype:amd64 keyd:amd64 ydotool:amd64 libqt5positioning5:amd64 libqt6po
+EXIT_PID 13:42:20 pid=374362 comm=brave lifetime=-0.0s cmd=/opt/brave.com/brave/brave --type=renderer --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --enable-distillability-service --origin-trial-public-key=bYUKPJoPn
+EXIT_PID 13:42:20 pid=376980 comm=bash lifetime=0.3s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant
+EXIT_PID 13:42:20 pid=376981 comm=dpkg-query lifetime=0.3s cmd=dpkg-query -W -f=${Version} ${Status} libcolorcorrect6:amd64
+NEW_PID 13:42:20 pid=377019 ppid=376864 comm=dpkg-query start=8113328 state=Z cmd=
+EXIT_PID 13:42:20 pid=376865 comm=bash lifetime=4.9s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant
+EXIT_PID 13:42:20 pid=376866 comm=tee lifetime=4.9s cmd=tee dpkg-V-relevant.txt
+EXIT_PID 13:42:21 pid=376864 comm=bash lifetime=5.2s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/integrity
+echo "=== dpkg -V all relevant properly (multiarch) ==="
+for p in libsoup-3.0-0:amd64 libglib2.0-0t64:amd64 libglib2.0-0t64:i386 wpa_supplicant
+EXIT_PID 13:42:21 pid=377019 comm=dpkg-query lifetime=0.3s cmd=
+EXIT_PID 13:42:23 pid=227214 comm=kworker/u64:11-kcryptd-254:0-1 lifetime=-0.0s cmd=
+EXIT_PID 13:42:23 pid=317097 comm=kworker/u64:9-kcryptd-254:0-1 lifetime=-0.0s cmd=
+NEW_PID 13:42:25 pid=377139 ppid=127441 comm=pg_isready start=8113778 state=S cmd=pg_isready -U postgres -d postgres
+NEW_PID 13:42:25 pid=377118 ppid=4490 comm=brave start=8113771 state=R cmd=/opt/brave.com/brave/brave --type=utility --utility-sub-type=patch.mojom.FilePatcher --lang=en-US --service-sandbox-type=service --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=4438 --enable-crash-reporter=dedc68be-5af4-4762-a276-9a548b55c141, --change-stack-guard-on-fork=enable --
+EXIT_PID 13:42:25 pid=377118 comm=brave lifetime=0.4s cmd=/opt/brave.com/brave/brave --type=utility --utility-sub-type=patch.mojom.FilePatcher --lang=en-US --service-sandbox-type=service --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=4438 
+EXIT_PID 13:42:25 pid=377139 comm=pg_isready lifetime=0.4s cmd=pg_isready -U postgres -d postgres
+NEW_PID 13:42:26 pid=377156 ppid=2 comm=kworker/u64:9-kcryptd-254:0-1 start=8113842 state=I cmd=
+NEW_PID 13:42:26 pid=377155 ppid=2 comm=kworker/u64:8-kcryptd-254:0-1 start=8113842 state=I cmd=
+NEW_PID 13:42:26 pid=377157 ppid=2 comm=kworker/u64:11-kcryptd-254:0-1 start=8113842 state=I cmd=
+NEW_PID 13:42:27 pid=377184 ppid=6077 comm=bash start=8114020 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+# list repository tree at 2.7.2
+curl -sS -m 20 -L -o tree-2.7.2.json 'https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/tree?ref=2.7.2&recursive=true&per_page=100'
+python3 - <<'EOF'
+import json
+d=json.load(open('tree-2.7.
+NEW_PID 13:42:27 pid=377177 ppid=6077 comm=bash start=8114018 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+ls -la /var/lib/apt/lists/ | grep -E 'security|trixie-updates' | head -20; echo ---
+apt-cache policy geoclue-2.0 libsoup-3.0-0 libglib2.0-0t64 wpasupplicant pipewire wireplumber pipewire-pulse polkitd systemd libqt6positioning6 libkf6configcore6 2
+NEW_PID 13:42:27 pid=377181 ppid=6077 comm=bash start=8114019 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+python3 - <<'EOF'
+from bs4 import BeautifulSoup
+import glob,json
+out={}
+for f in glob.glob('tracker-*.html'):
+    if f in ('tracker-pkg.html',): continue
+    soup=BeautifulSoup(open(f),'html.parser')
+    title=soup.find('title').text if soup.find(
+NEW_PID 13:42:27 pid=377183 ppid=377181 comm=python3 start=8114020 state=R cmd=python3 -
+NEW_PID 13:42:27 pid=377188 ppid=377187 comm=curl start=8114022 state=R cmd=curl -sS -m 20 -L -o master-commits.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits?ref_name=master&per_page=30
+NEW_PID 13:42:27 pid=377187 ppid=6077 comm=bash start=8114021 state=S cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+# recent master commits and tags
+curl -sS -m 20 -L -o master-commits.json 'https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits?ref_name=master&per_page=30'
+curl -sS -m 20 -L -o repo-tags.json 'https://gitlab.freedes
+NEW_PID 13:42:27 pid=377186 ppid=377184 comm=curl start=8114021 state=R cmd=curl -sS -m 20 -L -o tree-2.7.2.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/tree?ref=2.7.2&recursive=true&per_page=100
+EXIT_PID 13:42:28 pid=377177 comm=bash lifetime=0.4s cmd=/bin/bash -c cd /home/daniel/tmp/geoclue-case2/cves/
+ls -la /var/lib/apt/lists/ | grep -E 'security|trixie-updates' | head -20; echo ---
+apt-cache policy geoclue-2.0 libsoup-3.0-0 libglib2.0-0t64 wpas
+EXIT_PID 13:42:28 pid=377186 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o tree-2.7.2.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/tree?ref=2.7.2&recursive=true&per_page=100
+EXIT_PID 13:42:28 pid=377188 comm=curl lifetime=0.4s cmd=curl -sS -m 20 -L -o master-commits.json https://gitlab.freedesktop.org/api/v4/projects/geoclue%2Fgeoclue/repository/commits?ref_name=master&per_page=30
+END 13:42:28

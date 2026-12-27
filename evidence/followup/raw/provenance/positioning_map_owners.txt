@@ -1,0 +1,15 @@
+PID 3787 /usr/bin/kded6 
+/usr/lib/x86_64-linux-gnu/libcolorcorrect.so.6.3.6
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so
+PID 4182 /usr/bin/kalendarac 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4699 /usr/bin/akonadi_archivemail_agent --identifier akonadi_archivemail_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4707 /usr/bin/akonadi_mailfilter_agent --identifier akonadi_mailfilter_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4711 /usr/bin/akonadi_sendlater_agent --identifier akonadi_sendlater_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4712 /usr/bin/akonadi_unifiedmailbox_agent --identifier akonadi_unifiedmailbox_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2

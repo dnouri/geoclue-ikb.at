@@ -1,0 +1,26 @@
+ new Debian package, version 2.0.
+ size 120700 bytes: control archive=2520 bytes.
+     108 bytes,     3 lines      conffiles
+     858 bytes,    17 lines      control
+    1665 bytes,    20 lines      md5sums
+    2245 bytes,    72 lines   *  postinst             #!/bin/sh
+    1624 bytes,    51 lines   *  postrm               #!/bin/sh
+     312 bytes,     6 lines   *  preinst              #!/bin/sh
+     545 bytes,    11 lines   *  prerm                #!/bin/sh
+ Package: geoclue-2.0
+ Version: 2.7.2-2
+ Architecture: amd64
+ Maintainer: Laurent Bigonville <bigon@debian.org>
+ Installed-Size: 462
+ Depends: adduser, libavahi-client3 (>= 0.6.16), libavahi-common3 (>= 0.6.16), libavahi-glib1 (>= 0.6.16), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libjson-glib-1.0-0 (>= 1.5.2), libmm-glib0 (>= 1.18.2), libnotify4 (>= 0.7.0), libsoup-3.0-0 (>= 3.0.3)
+ Recommends: avahi-daemon, iio-sensor-proxy, modemmanager, wpasupplicant
+ Breaks: geoclue (>= 2.0)
+ Replaces: geoclue (>= 2.0)
+ Section: utils
+ Priority: optional
+ Homepage: https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home
+ Description: geoinformation service
+  GeoClue is a D-Bus geoinformation service. The goal of the Geoclue project
+  is to make creating location-aware applications as simple as possible.
+  .
+  This package contains the D-Bus system service for GeoClue.

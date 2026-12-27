@@ -1,0 +1,10 @@
+/usr/libexec/geoclue | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/libexec/geoclue-2.0/demos/agent | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/lib/systemd/system/geoclue.service | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/share/dbus-1/system-services/org.freedesktop.GeoClue2.service | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/etc/geoclue/geoclue.conf | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:14:59.117540836 +0200
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2 | 2025-03-01 12:54:25.000000000 +0100 | 2025-09-11 12:04:36.971579958 +0200
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so | 2025-07-21 18:21:10.000000000 +0200 | 2025-09-11 12:43:15.064436938 +0200
+/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so | 2025-03-01 12:54:25.000000000 +0100 | 2025-09-11 12:04:37.231582795 +0200
+stat: cannot statx '/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue.so': No such file or directory
+/usr/lib/x86_64-linux-gnu/libQt5Positioning.so.5.15.15 | 2025-03-14 00:34:59.000000000 +0100 | 2025-09-11 12:06:26.436774509 +0200

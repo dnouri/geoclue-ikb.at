@@ -1,0 +1,55 @@
+=== kernel install dates / boots ===
+2026-12-25 10:52:53 status half-installed linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:52:54 status unpacked linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:52:57 install linux-headers-7.3.8+deb13-common:all <none> 7.3.8-1~bpo13+1
+2026-12-25 10:52:57 status half-installed linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1
+2026-12-25 10:52:58 install linux-headers-7.3.8+deb13-amd64:amd64 <none> 7.3.8-1~bpo13+1
+2026-12-25 10:52:58 status half-installed linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:52:58 status unpacked linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1
+2026-12-25 10:52:59 status unpacked linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:01 configure linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1 <none>
+2026-12-25 10:53:01 status half-configured linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1
+2026-12-25 10:53:01 status installed linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1
+2026-12-25 10:53:01 status unpacked linux-headers-7.3.8+deb13-common:all 7.3.8-1~bpo13+1
+2026-12-25 10:53:02 configure linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1 <none>
+2026-12-25 10:53:02 status half-configured linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:02 status unpacked linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:04 status installed linux-headers-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:08 configure linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1 <none>
+2026-12-25 10:53:08 status half-configured linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:08 status unpacked linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+2026-12-25 10:53:28 status installed linux-image-7.3.8+deb13-amd64:amd64 7.3.8-1~bpo13+1
+=== audio config mtimes ===
+2025-09-15 10:53:17.967825389 +0200 /etc/modprobe.d/audio-fix.conf
+2025-08-04 13:08:52.183614339 +0200 /etc/modprobe.d/blacklist.conf
+2026-11-02 20:38:23.162101627 +0100 /home/daniel/.config/pipewire/pipewire.conf.d
+2025-10-08 18:36:11.423227732 +0200 /home/daniel/.config/pipewire/pipewire.conf.d/99-acp63-microphone.conf.disabled
+2026-11-03 21:27:17.397698778 +0100 /home/daniel/.config/voxtype/config.toml
+=== modprobe audio files ===
+--- /etc/modprobe.d/audio-fix.conf
+options snd_hda_intel dmic_detect=0
+--- /etc/modprobe.d/blacklist.conf
+blacklist snd_pci_acp6x
+
+=== package ver of kernel ===
+ii  linux-headers-7.3.4+deb13-amd64                     7.3.4-1~bpo13+1                      amd64        Linux 7.3.4 for 64-bit PCs (module development)
+ii  linux-headers-7.3.4+deb13-common                    7.3.4-1~bpo13+1                      all          Common header files for Linux 7.3.4+deb13
+ii  linux-headers-7.3.8+deb13-amd64                     7.3.8-1~bpo13+1                      amd64        Linux 7.3.8 for 64-bit PCs (module development)
+ii  linux-headers-7.3.8+deb13-common                    7.3.8-1~bpo13+1                      all          Common header files for Linux 7.3.8+deb13
+ii  linux-image-7.3.4+deb13-amd64                       7.3.4-1~bpo13+1                      amd64        Linux 7.3.4 for 64-bit PCs
+ii  linux-image-7.3.8+deb13-amd64                       7.3.8-1~bpo13+1                      amd64        Linux 7.3.8 for 64-bit PCs
+=== boot history dates ===
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -8 537ad44b67374b25bd7d28d1a4e45532 Wed 2026-12-16 14:21:53 CET Thu 2026-12-17 23:16:56 CET
+ -7 b704f5d8081e4905a6f6ee09e7f858e5 Fri 2026-12-18 00:37:17 CET Fri 2026-12-18 00:49:03 CET
+ -6 92f4b256cac44558b69307dda81fff3a Fri 2026-12-18 00:50:39 CET Fri 2026-12-18 01:01:38 CET
+ -5 bb8b060f6de54551b7805d2404492810 Fri 2026-12-18 03:14:40 CET Fri 2026-12-25 11:46:16 CET
+ -4 34a0a90526be4c53a9bcee0dabaa7f59 Fri 2026-12-25 12:16:39 CET Sat 2026-12-26 05:42:49 CET
+ -3 406ec35ed5234858b6fff15568624f55 Sat 2026-12-26 08:32:40 CET Sat 2026-12-26 12:00:29 CET
+ -2 51698fa09aac4ee38b10166de3fcc388 Sat 2026-12-26 14:16:54 CET Sat 2026-12-26 14:20:39 CET
+ -1 afb40fef7b6e463b9225251b8449595e Sat 2026-12-26 14:21:22 CET Sat 2026-12-26 14:58:20 CET
+  0 8f6bb8f4e2004e5691052e9758281491 Sat 2026-12-26 18:14:37 CET Sun 2026-12-27 13:47:56 CET
+=== last boot start / current uptime ===
+2026-12-26 15:10:07

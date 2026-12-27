@@ -1,0 +1,26 @@
+PID 1304 | start=2026-12-26 18:14:37.279455949 +0100 | exe= | cmd=/usr/bin/keyd.rvaiya 
+
+PID 1673 | start=2026-12-26 18:14:37.607458663 +0100 | exe= | cmd=sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups 
+
+PID 2210 | start=2026-12-26 18:14:37.888808850 +0100 | exe=/usr/bin/pipewire | cmd=/usr/bin/pipewire 
+
+PID 2211 | start=2026-12-26 18:14:37.889782818 +0100 | exe=/usr/bin/pipewire | cmd=/usr/bin/pipewire -c filter-chain.conf 
+
+PID 2212 | start=2026-12-26 18:14:37.891049033 +0100 | exe=/usr/bin/wireplumber | cmd=/usr/bin/wireplumber 
+
+PID 2217 | start=2026-12-26 18:14:37.891997603 +0100 | exe=/usr/bin/pipewire | cmd=/usr/bin/pipewire-pulse 
+
+PID 2220 | start=2026-12-26 18:14:37.893087778 +0100 | exe=/usr/bin/ydotoold | cmd=/usr/bin/ydotoold 
+
+PID 3787 | start=2026-12-26 18:14:46.912558272 +0100 | exe=/usr/bin/kded6 | cmd=/usr/bin/kded6 
+
+PID 4036 | start=2026-12-26 18:14:47.819598522 +0100 | exe= | cmd=/usr/libexec/geoclue 
+
+PID 4162 | start=2026-12-26 18:14:48.090509004 +0100 | exe=/usr/lib/voxtype/voxtype-vulkan | cmd=/usr/bin/voxtype -q daemon 
+
+PID 4242 | start=2026-12-26 18:14:48.267523546 +0100 | exe=/home/daniel/.dropbox-dist/dropbox-lnx.x86_64-282.4.9093/dropbox | cmd=/home/daniel/.dropbox-dist/dropbox-lnx.x86_64-282.4.9093/dropbox 
+
+PID 4349 | start=2026-12-26 18:14:48.520047561 +0100 | exe=/usr/lib/voxtype/voxtype-osd-gtk4 | cmd=/usr/lib/voxtype/voxtype-osd-gtk4 
+
+PID 246552 | start=2026-12-27 12:01:59.479014656 +0100 | exe=/usr/bin/kdeconnectd | cmd=/usr/bin/kdeconnectd 
+

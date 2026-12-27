@@ -1,0 +1,11 @@
+b5144ce1008187a1e18268c59b686ef065cf42eb05b54a64d29d2b90f3c8d4d8  /usr/libexec/geoclue
+902d0fbf614a7c985a9a98918c41bcbe52a30088ff743996a68f5dfced999908  /usr/libexec/geoclue-2.0/demos/agent
+8e6c5bcf43707edf3e73f4bdf9c10c54b49ccb7476c7014ebbaa24d99b2b9a62  /usr/lib/systemd/system/geoclue.service
+8e0bc3429cbcbef4c353497f55e5032951ee0991b17a31fb48e576df207b75ec  /etc/geoclue/geoclue.conf
+6d87bcd697a2282d1838961a82f537bf8a5f3d32322e91326d44ae44480fb6be  /etc/apparmor.d/usr.libexec.geoclue
+250ca8799e193f7713a8213a7ad8f121976a046e6b95a278c22dc192de3c1482  /etc/xdg/autostart/geoclue-demo-agent.desktop
+250ca8799e193f7713a8213a7ad8f121976a046e6b95a278c22dc192de3c1482  /usr/share/applications/geoclue-demo-agent.desktop
+4ed1fcf5ebb441d66e852d9d9ebc554ed291ea0301ad9548ff7db07455a8ffbb  /usr/share/dbus-1/system-services/org.freedesktop.GeoClue2.service
+e038ad22fdcb24e5429ecd378bab2f0902c30d9a734624eafb073c554e86ca24  /usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.conf
+5d36f87a10c49258e7b726560043d6e69d5659698c44908d604591e094dd2303  /usr/share/dbus-1/system.d/org.freedesktop.GeoClue2.Agent.conf
+392e205d6b993b8e629c35ddd2307ad8460bd41ff893801028c2e530fe816567  /usr/share/polkit-1/rules.d/org.freedesktop.GeoClue2.rules

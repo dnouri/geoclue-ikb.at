@@ -1,0 +1,43 @@
+--- 2210 /usr/bin/pipewire
+/memfd:pipewire-memfd:flags=0x0000000f,type=2,size=2312
+/memfd:pipewire-memfd:flags=0x0000000f,type=2,size=4096
+rw-s /memfd:pipewire-memfd:flags=0x0000000f,type=2,size=2312
+rw-s /memfd:pipewire-memfd:flags=0x0000000f,type=2,size=4096
+--- 2211 /usr/bin/pipewire
+--- 2212 /usr/bin/wireplumber
+/memfd:pipewire-memfd:flags=0x0000000f,type=2,size=2312
+rw-s /memfd:pipewire-memfd:flags=0x0000000f,type=2,size=2312
+--- 2217 /usr/bin/pipewire
+--- 2220 /usr/bin/ydotoold
+--- 3787 /usr/bin/kded6
+/home/daniel/.cache/fontconfig/089dead882dea3570ffc31a9898cfb69-le64.cache-9
+/home/daniel/.cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-9
+/home/daniel/.cache/fontconfig/14cd1e423bb39ea85555d89c362a30f5-le64.cache-9
+/home/daniel/.cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-9
+/home/daniel/.cache/fontconfig/190ffc35f1a3b2dab79b3911db521db5-le64.cache-9
+/home/daniel/.cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-9
+/home/daniel/.cache/fontconfig/198dcdad82c1ebc3868edff741eb1653-le64.cache-9
+/home/daniel/.cache/fontconfig/199c1c7bd88380a6edcc43c7631ccded-le64.cache-9
+/home/daniel/.cache/fontconfig/1c0a88db7606d722e207873623e4d111-le64.cache-9
+/home/daniel/.cache/fontconfig/20f64362fe0e193f346f70b7c4c81449-le64.cache-9
+rw-s /memfd:pulseaudio
+--- 4162 /usr/lib/voxtype/voxtype-vulkan
+/home/daniel/.cache/mesa_shader_cache_db/index
+/home/daniel/.cache/radv_builtin_shaders/index
+/memfd:lp_dma_buf
+rw-s /memfd:lp_dma_buf
+--- 4349 /usr/lib/voxtype/voxtype-osd-gtk4
+/home/daniel/.cache/fontconfig/089dead882dea3570ffc31a9898cfb69-le64.cache-9
+/home/daniel/.cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-9
+/home/daniel/.cache/fontconfig/14cd1e423bb39ea85555d89c362a30f5-le64.cache-9
+/home/daniel/.cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-9
+/home/daniel/.cache/fontconfig/190ffc35f1a3b2dab79b3911db521db5-le64.cache-9
+/home/daniel/.cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-9
+/home/daniel/.cache/fontconfig/198dcdad82c1ebc3868edff741eb1653-le64.cache-9
+/home/daniel/.cache/fontconfig/199c1c7bd88380a6edcc43c7631ccded-le64.cache-9
+/home/daniel/.cache/fontconfig/1c0a88db7606d722e207873623e4d111-le64.cache-9
+/home/daniel/.cache/fontconfig/20f64362fe0e193f346f70b7c4c81449-le64.cache-9
+r--p /memfd:kwin-dmabuf-feedback-table
+rw-s /memfd:wayland-cursor
+--- 246552 /usr/bin/kdeconnectd
+/home/daniel/.cache/mesa_shader_cache_db/index

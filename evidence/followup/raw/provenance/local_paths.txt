@@ -1,0 +1,77 @@
+2026-12-27 09:20:28.2435217930 d /usr/local -> 
+2026-12-25 10:52:52.4908622630 d /opt/brave.com/brave -> 
+2026-12-25 10:52:52.4868622490 d /opt/brave.com/brave/locales -> 
+2026-12-25 10:52:52.4844259640 d /opt/brave.com/brave/MEIPreload -> 
+2026-12-25 10:52:52.4844259640 d /opt/brave.com/brave/cron -> 
+2026-12-25 10:52:52.4844259640 d /opt/brave.com/brave/apparmor.d -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/vk_swiftshader_icd.json -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/v8_context_snapshot.bin -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/resources.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_64.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_48.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_32.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_256.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_24.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_16.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/product_logo_128.png -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/LICENSE -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/libvulkan.so.1 -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/libvk_swiftshader.so -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/libqt6_shim.so -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/libqt5_shim.so -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/icudtl.dat -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/default-app-block -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/chrome-sandbox -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/chrome-management-service -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/chrome_crashpad_handler -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/chrome_200_percent.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/chrome_100_percent.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/brave_resources.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/brave-browser -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/brave_200_percent.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/brave_100_percent.pak -> 
+2026-12-22 02:32:12.0000000000 f /opt/brave.com/brave/brave -> 
+2026-12-12 06:57:14.7697084300 d /usr/local/share/emacs/site-lisp -> 
+2026-12-12 06:57:14.7697084300 d /usr/local/share/emacs -> 
+2026-12-12 06:57:14.7644370520 d /usr/local/share -> 
+2026-12-04 04:39:13.9607971050 f /home/daniel/bin/splashtop-business -> 
+2026-12-04 04:39:13.9567970540 d /home/daniel/bin -> 
+2026-11-11 02:28:47.2583320700 f /home/daniel/bin/jsonschema -> 
+2026-10-23 15:16:50.8657547660 l /home/daniel/bin/gmcli -> /home/daniel/co/gmcli/dist/cli.js
+2026-10-22 04:30:16.6186092870 l /home/daniel/bin/python3.11 -> /home/daniel/co/-scratch/voxtype-setup/tmp/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11
+2026-10-18 15:19:34.5442777910 l /home/daniel/bin/polymarket -> /home/daniel/co/polymarket-cli/target/release/polymarket
+2026-10-18 15:19:34.5406751470 l /home/daniel/bin/playwright-cli -> /home/daniel/co/playwright-cli/playwright-cli.js
+2026-10-18 15:19:34.3185876380 f /home/daniel/bin/yt-dlp -> 
+2026-10-18 15:19:34.3104058170 f /home/daniel/bin/pi -> 
+2026-09-28 16:48:50.1906374370 f /usr/local/bin/sops -> 
+2026-09-28 16:48:50.1386367730 d /usr/local/bin -> 
+2026-09-25 01:39:41.6599959490 d /opt -> 
+2026-09-10 21:12:30.0000000000 f /home/daniel/bin/uvx -> 
+2026-09-10 21:12:30.0000000000 f /home/daniel/bin/uv -> 
+2026-01-09 20:15:23.1876166790 d /opt/brave.com/brave/resources -> 
+2026-01-09 20:15:17.4465717480 d /opt/brave.com -> 
+2025-12-17 00:10:32.8204396450 f /home/daniel/bin/yt-audio.sh -> 
+2025-09-11 11:50:25.8982925210 d /usr/local/share/xml/schema -> 
+2025-09-11 11:50:25.8982925210 d /usr/local/share/xml -> 
+2025-09-11 11:50:25.8942924770 d /usr/local/share/xml/misc -> 
+2025-09-11 11:50:25.8902924340 d /usr/local/share/xml/entities -> 
+2025-09-11 11:50:25.8862923900 d /usr/local/share/xml/declaration -> 
+2025-09-11 11:50:02.2540344990 d /usr/local/share/sgml/stylesheet -> 
+2025-09-11 11:50:02.2540344990 d /usr/local/share/sgml -> 
+2025-09-11 11:50:02.2500344560 d /usr/local/share/sgml/misc -> 
+2025-09-11 11:50:02.2460344120 d /usr/local/share/sgml/entities -> 
+2025-09-11 11:50:02.2380343240 d /usr/local/share/sgml/dtd -> 
+2025-09-11 11:50:02.2340342810 d /usr/local/share/sgml/declaration -> 
+2025-07-21 23:09:40.8009699880 d /usr/local/share/texmf -> 
+2025-07-17 13:30:22.0134639730 d /opt/containerd -> 
+2025-07-11 11:15:03.4376172150 l /home/daniel/.local/bin -> /home/daniel/bin/
+2025-07-10 12:45:37.5191406190 d /usr/local/share/fonts/t -> 
+2025-07-10 12:45:37.5151406460 d /usr/local/share/fonts -> 
+2025-07-09 22:57:36.3015281220 d /usr/local/share/ca-certificates -> 
+2025-07-09 22:49:21.3535383060 l /usr/local/man -> share/man
+2025-07-09 22:49:21.3535383060 d /usr/local/src -> 
+2025-07-09 22:49:21.3535383060 d /usr/local/etc -> 
+2025-07-09 22:49:21.3495383060 d /usr/local/sbin -> 
+2025-07-09 22:49:21.3495383060 d /usr/local/include -> 
+2025-07-09 22:49:21.3495383060 d /usr/local/games -> 
+2025-07-09 22:49:21.3455383060 d /usr/local/share/man -> 

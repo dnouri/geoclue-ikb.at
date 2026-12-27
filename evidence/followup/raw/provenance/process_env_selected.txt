@@ -1,0 +1,72 @@
+--- pid 2210 /usr/bin/pipewire 
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+--- pid 2211 /usr/bin/pipewire -c filter-chain.conf 
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+--- pid 2212 /usr/bin/wireplumber 
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+--- pid 2217 /usr/bin/pipewire-pulse 
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+--- pid 2220 /usr/bin/ydotoold 
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+--- pid 3787 /usr/bin/kded6 
+PATH=/home/daniel/bin:/home/daniel/.local/bin:/home/daniel/.local/share/mise/installs/aws-cli/latest/aws/dist:/home/daniel/.local/share/mise/installs/duckdb/latest:/home/daniel/.local/share/mise/installs/gh/latest/gh_2.103.1_linux_amd64/bin:/home/daniel/.local/share/mise/installs/jq/latest:/home/daniel/.local/share/mise/installs/pnpm/latest:/home/daniel/.local/share/mise/installs/node/latest/bin:/home/daniel/.local/share/mise/installs/npm-openai-codex/latest/bin:/home/daniel/.local/share/mise/installs/pre-commit/latest:/home/daniel/.local/share/mise/installs/ruff/latest/ruff-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/npm-mariozechner-gmcli/latest/bin:/home/daniel/.local/share/mise/installs/mongosh/2.6.0/bin:/home/daniel/.local/share/mise/installs/npm-clawdhub/latest/bin:/home/daniel/.local/share/mise/installs/npm-undici/latest:/home/daniel/.local/share/mise/installs/bun/latest/bin:/home/daniel/.local/share/mise/installs/azure-cli/latest/bin:/home/daniel/.local/share/mise/installs/npm-clawdbot/2026.1.20-2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gccli/0.1.2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gdcli/latest/bin:/home/daniel/.local/share/mise/installs/npm-anthropic-ai-claude-code/latest/bin:/home/daniel/.cargo/bin:/home/daniel/.local/share/mise/installs/uv/latest/uv-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/zig/0.16.0/bin:/home/daniel/.local/share/mise/installs/claude-code/latest:/home/daniel/.local/share/mise/installs/go/1.24.5/bin:/home/daniel/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/daniel/.dotnet/tools
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+DISPLAY=:1
+KDE_APPLICATIONS_AS_SCOPE=1
+KDE_FULL_SESSION=true
+KDE_SESSION_UID=1000
+KDE_SESSION_VERSION=6
+QT_AUTO_SCREEN_SCALE_FACTOR=0
+QT_WAYLAND_RECONNECT=1
+WAYLAND_DISPLAY=wayland-0
+XDG_CONFIG_DIRS=/home/daniel/.config/kdedefaults:/etc/xdg:/usr/share/desktop-base/kf5-settings
+--- pid 4162 /usr/bin/voxtype -q daemon 
+PATH=/home/daniel/bin:/home/daniel/.local/bin:/home/daniel/.local/share/mise/installs/aws-cli/latest/aws/dist:/home/daniel/.local/share/mise/installs/duckdb/latest:/home/daniel/.local/share/mise/installs/gh/latest/gh_2.103.1_linux_amd64/bin:/home/daniel/.local/share/mise/installs/jq/latest:/home/daniel/.local/share/mise/installs/pnpm/latest:/home/daniel/.local/share/mise/installs/node/latest/bin:/home/daniel/.local/share/mise/installs/npm-openai-codex/latest/bin:/home/daniel/.local/share/mise/installs/pre-commit/latest:/home/daniel/.local/share/mise/installs/ruff/latest/ruff-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/npm-mariozechner-gmcli/latest/bin:/home/daniel/.local/share/mise/installs/mongosh/2.6.0/bin:/home/daniel/.local/share/mise/installs/npm-clawdhub/latest/bin:/home/daniel/.local/share/mise/installs/npm-undici/latest:/home/daniel/.local/share/mise/installs/bun/latest/bin:/home/daniel/.local/share/mise/installs/azure-cli/latest/bin:/home/daniel/.local/share/mise/installs/npm-clawdbot/2026.1.20-2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gccli/0.1.2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gdcli/latest/bin:/home/daniel/.local/share/mise/installs/npm-anthropic-ai-claude-code/latest/bin:/home/daniel/.cargo/bin:/home/daniel/.local/share/mise/installs/uv/latest/uv-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/zig/0.16.0/bin:/home/daniel/.local/share/mise/installs/claude-code/latest:/home/daniel/.local/share/mise/installs/go/1.24.5/bin:/home/daniel/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/daniel/.dotnet/tools
+QT_ACCESSIBILITY=1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+DISPLAY=:1
+KDE_APPLICATIONS_AS_SCOPE=1
+KDE_FULL_SESSION=true
+KDE_SESSION_UID=1000
+KDE_SESSION_VERSION=6
+QT_AUTO_SCREEN_SCALE_FACTOR=0
+QT_WAYLAND_RECONNECT=1
+WAYLAND_DISPLAY=wayland-0
+XDG_CONFIG_DIRS=/home/daniel/.config/kdedefaults:/etc/xdg:/usr/share/desktop-base/kf5-settings
+--- pid 4349 /usr/lib/voxtype/voxtype-osd-gtk4 
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+DISPLAY=:1
+KDE_APPLICATIONS_AS_SCOPE=1
+KDE_FULL_SESSION=true
+KDE_SESSION_UID=1000
+KDE_SESSION_VERSION=6
+PATH=/home/daniel/bin:/home/daniel/.local/bin:/home/daniel/.local/share/mise/installs/aws-cli/latest/aws/dist:/home/daniel/.local/share/mise/installs/duckdb/latest:/home/daniel/.local/share/mise/installs/gh/latest/gh_2.103.1_linux_amd64/bin:/home/daniel/.local/share/mise/installs/jq/latest:/home/daniel/.local/share/mise/installs/pnpm/latest:/home/daniel/.local/share/mise/installs/node/latest/bin:/home/daniel/.local/share/mise/installs/npm-openai-codex/latest/bin:/home/daniel/.local/share/mise/installs/pre-commit/latest:/home/daniel/.local/share/mise/installs/ruff/latest/ruff-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/npm-mariozechner-gmcli/latest/bin:/home/daniel/.local/share/mise/installs/mongosh/2.6.0/bin:/home/daniel/.local/share/mise/installs/npm-clawdhub/latest/bin:/home/daniel/.local/share/mise/installs/npm-undici/latest:/home/daniel/.local/share/mise/installs/bun/latest/bin:/home/daniel/.local/share/mise/installs/azure-cli/latest/bin:/home/daniel/.local/share/mise/installs/npm-clawdbot/2026.1.20-2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gccli/0.1.2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gdcli/latest/bin:/home/daniel/.local/share/mise/installs/npm-anthropic-ai-claude-code/latest/bin:/home/daniel/.cargo/bin:/home/daniel/.local/share/mise/installs/uv/latest/uv-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/zig/0.16.0/bin:/home/daniel/.local/share/mise/installs/claude-code/latest:/home/daniel/.local/share/mise/installs/go/1.24.5/bin:/home/daniel/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/daniel/.dotnet/tools
+QT_ACCESSIBILITY=1
+QT_AUTO_SCREEN_SCALE_FACTOR=0
+QT_WAYLAND_RECONNECT=1
+WAYLAND_DISPLAY=wayland-0
+XDG_CONFIG_DIRS=/home/daniel/.config/kdedefaults:/etc/xdg:/usr/share/desktop-base/kf5-settings
+--- pid 246552 /usr/bin/kdeconnectd 
+QT_AUTO_SCREEN_SCALE_FACTOR=0
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus,guid=c210761e4abd00f961117f9e6b2ff5fd
+KDE_APPLICATIONS_AS_SCOPE=1
+QT_ACCESSIBILITY=1
+QT_WAYLAND_RECONNECT=1
+KDE_FULL_SESSION=true
+WAYLAND_DISPLAY=wayland-0
+DISPLAY=:1
+PATH=/home/daniel/bin:/home/daniel/.local/bin:/home/daniel/.local/share/mise/installs/aws-cli/latest/aws/dist:/home/daniel/.local/share/mise/installs/duckdb/latest:/home/daniel/.local/share/mise/installs/gh/latest/gh_2.103.1_linux_amd64/bin:/home/daniel/.local/share/mise/installs/jq/latest:/home/daniel/.local/share/mise/installs/pnpm/latest:/home/daniel/.local/share/mise/installs/node/latest/bin:/home/daniel/.local/share/mise/installs/npm-openai-codex/latest/bin:/home/daniel/.local/share/mise/installs/pre-commit/latest:/home/daniel/.local/share/mise/installs/ruff/latest/ruff-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/npm-mariozechner-gmcli/latest/bin:/home/daniel/.local/share/mise/installs/mongosh/2.6.0/bin:/home/daniel/.local/share/mise/installs/npm-clawdhub/latest/bin:/home/daniel/.local/share/mise/installs/npm-undici/latest:/home/daniel/.local/share/mise/installs/bun/latest/bin:/home/daniel/.local/share/mise/installs/azure-cli/latest/bin:/home/daniel/.local/share/mise/installs/npm-clawdbot/2026.1.20-2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gccli/0.1.2/bin:/home/daniel/.local/share/mise/installs/npm-mariozechner-gdcli/latest/bin:/home/daniel/.local/share/mise/installs/npm-anthropic-ai-claude-code/latest/bin:/home/daniel/.cargo/bin:/home/daniel/.local/share/mise/installs/uv/latest/uv-x86_64-unknown-linux-musl:/home/daniel/.local/share/mise/installs/zig/0.16.0/bin:/home/daniel/.local/share/mise/installs/claude-code/latest:/home/daniel/.local/share/mise/installs/go/1.24.5/bin:/home/daniel/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/daniel/.dotnet/tools
+KDE_SESSION_UID=1000
+KDE_SESSION_VERSION=6
+XDG_CONFIG_DIRS=/home/daniel/.config/kdedefaults:/etc/xdg:/usr/share/desktop-base/kf5-settings

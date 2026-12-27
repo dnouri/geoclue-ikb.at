@@ -1,0 +1,59 @@
+=== date ===
+2026-12-27T13:36:10+01:00
+=== whoami ===
+daniel
+=== hostname ===
+redhotcar
+=== kernel ===
+Linux redhotcar 7.3.8+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 7.3.8-1~bpo13+1 (2026-12-12) x86_64 GNU/Linux
+=== uptime ===
+ 13:36:10 up 22:26,  1 user,  load average: 0.41, 0.64, 0.78
+=== arecord -l ===
+**** List of CAPTURE Hardware Devices ****
+card 1: Generic_1 [HD-Audio Generic], device 0: ALC257 Analog [ALC257 Analog]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 2: acp63 [acp63], device 0: DMIC capture dmic-hifi-0 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== aplay -l ===
+**** List of PLAYBACK Hardware Devices ****
+card 0: Generic [HD-Audio Generic], device 3: HDMI 0 [HDMI 0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: Generic [HD-Audio Generic], device 7: HDMI 1 [HDMI 1]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: Generic [HD-Audio Generic], device 8: HDMI 2 [HDMI 2]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: Generic_1 [HD-Audio Generic], device 0: ALC257 Analog [ALC257 Analog]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== /proc/asound/cards ===
+ 0 [Generic        ]: HDA-Intel - HD-Audio Generic
+                      HD-Audio Generic at 0x905c8000 irq 122
+ 1 [Generic_1      ]: HDA-Intel - HD-Audio Generic
+                      HD-Audio Generic at 0x905c0000 irq 123
+ 2 [acp63          ]: acp63 - acp63
+                      LENOVO-21F8002JMX-ThinkPadT14sGen4
+=== /proc/asound/devices ===
+  1:        : sequencer
+  2: [ 0- 3]: digital audio playback
+  3: [ 0- 7]: digital audio playback
+  4: [ 0- 8]: digital audio playback
+  5: [ 0- 0]: hardware dependent
+  6: [ 0]   : control
+  7: [ 1- 0]: digital audio playback
+  8: [ 1- 0]: digital audio capture
+  9: [ 1- 0]: hardware dependent
+ 10: [ 1]   : control
+ 11: [ 2- 0]: digital audio capture
+ 12: [ 2]   : control
+ 33:        : timer
+=== /proc/asound/pcm ===
+00-03: HDMI 0 : HDMI 0 : playback 1
+00-07: HDMI 1 : HDMI 1 : playback 1
+00-08: HDMI 2 : HDMI 2 : playback 1
+01-00: ALC257 Analog : ALC257 Analog : playback 1 : capture 1
+02-00: DMIC capture dmic-hifi-0 :  : capture 1

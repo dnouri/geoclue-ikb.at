@@ -1,0 +1,278 @@
+=== voxtype proc ===
+    PID    PPID USER                      STARTED     ELAPSED COMMAND
+   4162    1760 daniel   Sat Dec 26 18:14:48 2026    19:22:25 /usr/bin/voxtype -q daemon
+=== voxtype files ===
+ls: cannot access '/home/daniel/.local/state/voxtype': No such file or directory
+ls: cannot access '/home/daniel/.cache/voxtype': No such file or directory
+/home/daniel/.config/voxtype:
+total 20
+drwxrwxr-x  2 daniel daniel  4096 Nov  3 21:27 .
+drwx------ 87 daniel daniel 12288 Dec 27 13:37 ..
+-rw-r--r--  1 daniel daniel  1626 Nov  3 21:27 config.toml
+/home/daniel/.config/voxtype/config.toml
+=== voxtype config ===
+--- /home/daniel/.config/voxtype/config.toml
+# Voxtype 1.0.1 preset for KDE Plasma 6 on Wayland.
+# CPU/GPU selection is managed by the packaged Voxtype installation.
+engine = "whisper"
+state_file = "auto"
+
+[hotkey]
+# KDE owns Super+Space; do not also enable an evdev hotkey.
+enabled = false
+mode = "toggle"
+
+[audio]
+# Follow the system-default microphone at each recording start.
+device = "default"
+sample_rate = 16000
+# Manual-stop preset: 1.0.1 has no unlimited sentinel (zero stops immediately).
+# This finite u32 ceiling is ~136 years; stop explicitly to avoid growing RAM.
+# Audio buffers use ~230 MB/hour before processing overhead.
+max_duration_secs = 4294967295
+
+[whisper]
+# English baseline. Adjust model/language for another use case.
+model = "small.en"
+language = "en"
+translate = false
+on_demand_loading = false
+eager_processing = false
+
+[output]
+# Copy the complete final text, then send one application paste shortcut.
+# Ctrl+V suits browser/editor text fields; terminals or Emacs may need another key.
+mode = "paste"
+paste_keys = "ctrl+v"
+restore_clipboard = false
+pre_type_delay_ms = 100
+# Do not append Enter. Embedded newlines can still affect the target application.
+auto_submit = false
+wait_for_modifier_release = true
+# No history post-processor: normal clipboard publication is enough.
+# No typing-driver order: paste mode chooses its shortcut backend itself.
+
+[output.notification]
+on_recording_start = true
+on_recording_stop = true
+on_transcription = true
+urgency = "normal"
+
+[osd]
+enabled = true
+frontend = "gtk4"
+position = "bottom-center"
+top_margin = 0.85
+width_px = 400
+height_px = 48
+
+[vad]
+enabled = false
+
+[text]
+smart_auto_submit = false
+--- /home/daniel/.config/voxtype/config.toml
+# Voxtype 1.0.1 preset for KDE Plasma 6 on Wayland.
+# CPU/GPU selection is managed by the packaged Voxtype installation.
+engine = "whisper"
+state_file = "auto"
+
+[hotkey]
+# KDE owns Super+Space; do not also enable an evdev hotkey.
+enabled = false
+mode = "toggle"
+
+[audio]
+# Follow the system-default microphone at each recording start.
+device = "default"
+sample_rate = 16000
+# Manual-stop preset: 1.0.1 has no unlimited sentinel (zero stops immediately).
+# This finite u32 ceiling is ~136 years; stop explicitly to avoid growing RAM.
+# Audio buffers use ~230 MB/hour before processing overhead.
+max_duration_secs = 4294967295
+
+[whisper]
+# English baseline. Adjust model/language for another use case.
+model = "small.en"
+language = "en"
+translate = false
+on_demand_loading = false
+eager_processing = false
+
+[output]
+# Copy the complete final text, then send one application paste shortcut.
+# Ctrl+V suits browser/editor text fields; terminals or Emacs may need another key.
+mode = "paste"
+paste_keys = "ctrl+v"
+restore_clipboard = false
+pre_type_delay_ms = 100
+# Do not append Enter. Embedded newlines can still affect the target application.
+auto_submit = false
+wait_for_modifier_release = true
+# No history post-processor: normal clipboard publication is enough.
+# No typing-driver order: paste mode chooses its shortcut backend itself.
+
+[output.notification]
+on_recording_start = true
+on_recording_stop = true
+on_transcription = true
+urgency = "normal"
+
+[osd]
+enabled = true
+frontend = "gtk4"
+position = "bottom-center"
+top_margin = 0.85
+width_px = 400
+height_px = 48
+
+[vad]
+enabled = false
+
+[text]
+smart_auto_submit = false
+=== voxtype systemd ===
+● voxtype.service - Voxtype push-to-talk voice-to-text daemon
+     Loaded: loaded (/usr/lib/systemd/user/voxtype.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 18:14:48 CET; 19h ago
+ Invocation: 59f9fa51be0c49e8bfdf85d777bdde9e
+       Docs: man:voxtype(1)
+   Main PID: 4162 (voxtype)
+      Tasks: 39 (limit: 36813)
+     Memory: 141.1M (peak: 661M, swap: 30.1M, swap peak: 30.6M, zswap: 5.8M)
+        CPU: 3min 55.529s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/voxtype.service
+             ├─4162 /usr/bin/voxtype -q daemon
+             └─4349 /usr/lib/voxtype/voxtype-osd-gtk4
+
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: device 0: Vulkan0 (type: 2)
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: found GPU device 0: Vulkan0 (type: 2, cnt: 0)
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: using Vulkan0 backend
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv self size  =   18.87 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv cross size =   56.62 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv pad  size  =    4.72 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (conv)   =   23.38 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (encode) =  132.63 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (cross)  =   24.63 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (decode) =   98.20 MB
+# /usr/lib/systemd/user/voxtype.service
+[Unit]
+Description=Voxtype push-to-talk voice-to-text daemon
+Documentation=man:voxtype(1)
+PartOf=graphical-session.target
+After=graphical-session.target pipewire.service pipewire-pulse.service
+Wants=ydotool.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/voxtype -q daemon
+Restart=on-failure
+RestartSec=5
+
+# Note: User must be in 'input' group for evdev access
+# Before enabling this service, run: voxtype setup --download
+
+[Install]
+WantedBy=graphical-session.target
+=== voxtype open fds ===
+total 0
+lr-x------ 1 daniel daniel 64 Dec 26 18:14 0 -> /dev/null
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 1 -> socket:[28738]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 10 -> anon_inode:[pidfd]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 12 -> socket:[29745]
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 13 -> /dev/dri/renderD128
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 14 -> /dev/dri/renderD128
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 15 -> /dev/udmabuf
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 16 -> /memfd:lp_dma_buf (deleted)
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 17 -> /dmabuf:
+lr-x------ 1 daniel daniel 64 Dec 27 12:22 18 -> anon_inode:sync_file
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 19 -> /memfd:allocation fd (deleted)
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 2 -> socket:[28738]
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 3 -> anon_inode:[eventpoll]
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 4 -> anon_inode:[eventfd]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 5 -> anon_inode:[eventpoll]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 6 -> socket:[10110]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 7 -> socket:[10111]
+lrwx------ 1 daniel daniel 64 Dec 27 12:22 8 -> socket:[10110]
+lrwx------ 1 daniel daniel 64 Dec 26 18:14 9 -> socket:[28777]
+=== voxtype maps snd ===
+7f86ae30e000-7f86ae32e000 r--p 00000000 fe:01 20118067                   /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0.1402.0
+7f86ae32e000-7f86ae3c4000 r-xp 00020000 fe:01 20118067                   /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0.1402.0
+7f86ae3c4000-7f86ae3e9000 r--p 000b6000 fe:01 20118067                   /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0.1402.0
+7f86ae3e9000-7f86ae3fe000 r--p 000db000 fe:01 20118067                   /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0.1402.0
+7f86ae3fe000-7f86ae3ff000 rw-p 000f0000 fe:01 20118067                   /usr/lib/x86_64-linux-gnu/libpipewire-0.3.so.0.1402.0
+7f86aff45000-7f86aff49000 r--p 00000000 fe:01 20187101                   /usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pipewire.so
+7f86aff49000-7f86aff55000 r-xp 00004000 fe:01 20187101                   /usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pipewire.so
+7f86aff55000-7f86aff59000 r--p 00010000 fe:01 20187101                   /usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pipewire.so
+7f86aff59000-7f86aff5b000 r--p 00013000 fe:01 20187101                   /usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pipewire.so
+7f86aff5b000-7f86aff5c000 rw-p 00015000 fe:01 20187101                   /usr/lib/x86_64-linux-gnu/alsa-lib/libasound_module_pcm_pipewire.so
+7f86f0466000-7f86f0496000 r--p 00000000 fe:01 20056296                   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+7f86f0496000-7f86f0538000 r-xp 00030000 fe:01 20056296                   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+7f86f0538000-7f86f057e000 r--p 000d2000 fe:01 20056296                   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+7f86f057e000-7f86f0586000 r--p 00117000 fe:01 20056296                   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+7f86f0586000-7f86f0587000 rw-p 0011f000 fe:01 20056296                   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+=== voxtype logs recent ===
+Dec 26 18:14:48 redhotcar systemd[1760]: Started voxtype.service - Voxtype push-to-talk voice-to-text daemon.
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_from_file_with_params_no_state: loading model from '/home/daniel/.local/share/voxtype/models/ggml-small.en.bin'
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: use gpu    = 1
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: flash attn = 0
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: gpu_device = 0
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: dtw        = 0
+Dec 26 18:14:48 redhotcar voxtype[4349]: 2026-12-26T17:14:48.571144Z  INFO voxtype_osd_gtk4: voxtype-osd-gtk4 starting; socket="/run/user/1000/voxtype/audio.sock" size=400x48 margin=24 pos=BottomCenter
+Dec 26 18:14:48 redhotcar voxtype[4349]: 2026-12-26T17:14:48.571972Z  INFO voxtype::osd::ipc: Connected to daemon at "/run/user/1000/voxtype/audio.sock"
+Dec 26 18:14:48 redhotcar voxtype-osd-gtk[4349]: Unknown key gtk-modules in /home/daniel/.config/gtk-4.0/settings.ini
+Dec 26 18:14:48 redhotcar voxtype[4162]: ggml_vulkan: Found 1 Vulkan devices:
+Dec 26 18:14:48 redhotcar voxtype[4162]: ggml_vulkan: 0 = AMD Radeon 780M (RADV PHOENIX) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: KHR_coopmat
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: devices    = 2
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_init_with_params_no_state: backends   = 2
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: loading model
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_vocab       = 51864
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_audio_ctx   = 1500
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_audio_state = 768
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_audio_head  = 12
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_audio_layer = 12
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_text_ctx    = 448
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_text_state  = 768
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_text_head   = 12
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_text_layer  = 12
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_mels        = 80
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: ftype         = 1
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: qntvr         = 0
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: type          = 3 (small)
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: adding 1607 extra tokens
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load: n_langs       = 99
+Dec 26 18:14:48 redhotcar voxtype[4162]: whisper_model_load:      Vulkan0 total size =   487.00 MB
+Dec 26 18:14:48 redhotcar voxtype[4349]: 2026-12-26T17:14:48.823998Z  INFO voxtype_osd_gtk4: hiding (idle for 3600.25s)
+Dec 26 18:14:49 redhotcar voxtype[4162]: whisper_model_load: model size    =  487.00 MB
+Dec 27 13:28:34 redhotcar voxtype[4349]: 2026-12-27T12:28:34.869591Z  INFO voxtype_osd_gtk4: showing (frame seq=6, last_at=0.012s ago)
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: device 0: Vulkan0 (type: 2)
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: found GPU device 0: Vulkan0 (type: 2, cnt: 0)
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: using Vulkan0 backend
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv self size  =   18.87 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv cross size =   56.62 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv pad  size  =    4.72 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: compute buffer (conv)   =   23.38 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: compute buffer (encode) =  132.63 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: compute buffer (cross)  =   24.63 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: compute buffer (decode) =   98.20 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: device 0: Vulkan0 (type: 2)
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: found GPU device 0: Vulkan0 (type: 2, cnt: 0)
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_backend_init_gpu: using Vulkan0 backend
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv self size  =   18.87 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv cross size =   56.62 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: kv pad  size  =    4.72 MB
+Dec 27 13:29:27 redhotcar voxtype[4162]: whisper_init_state: compute buffer (conv)   =   23.38 MB
+Dec 27 13:29:28 redhotcar voxtype[4162]: whisper_init_state: compute buffer (encode) =  132.63 MB
+Dec 27 13:29:28 redhotcar voxtype[4162]: whisper_init_state: compute buffer (cross)  =   24.63 MB
+Dec 27 13:29:28 redhotcar voxtype[4162]: whisper_init_state: compute buffer (decode) =   98.20 MB
+Dec 27 13:29:28 redhotcar voxtype[4349]: 2026-12-27T12:29:28.047607Z  INFO voxtype_osd_gtk4: hiding (idle for 0.16s)
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: device 0: Vulkan0 (type: 2)
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: found GPU device 0: Vulkan0 (type: 2, cnt: 0)
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_backend_init_gpu: using Vulkan0 backend
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv self size  =   18.87 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv cross size =   56.62 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: kv pad  size  =    4.72 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (conv)   =   23.38 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (encode) =  132.63 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (cross)  =   24.63 MB
+Dec 27 13:29:29 redhotcar voxtype[4162]: whisper_init_state: compute buffer (decode) =   98.20 MB

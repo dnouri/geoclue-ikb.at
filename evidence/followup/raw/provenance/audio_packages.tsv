@@ -1,0 +1,35 @@
+dpkg-query: no packages found matching libcamera*
+alsa-topology-conf	1.2.5.1-3	install ok installed
+alsa-ucm-conf	1.2.14-1	install ok installed
+alsa-utils	1.2.14-1	install ok installed
+libasound-dev		unknown ok not-installed
+libasound2		unknown ok not-installed
+libasound2-data	1.2.14-1+deb13u1	install ok installed
+libasound2-dev	1.2.14-1+deb13u1	install ok installed
+libasound2-doc		unknown ok not-installed
+libasound2-plugins	1.2.12-2+b1	install ok installed
+libasound2-plugins-extra		unknown ok not-installed
+libasound2t64	1.2.14-1+deb13u1	install ok installed
+libspa-0.2-bluetooth	1.4.2-1	install ok installed
+libspa-0.2-libcamera		unknown ok not-installed
+libspa-0.2-modules	1.4.2-1	install ok installed
+libspandsp2		unknown ok not-installed
+libspandsp2t64	0.0.6+dfsg-2.2	install ok installed
+libspatialaudio0		unknown ok not-installed
+libspatialaudio0t64	0.3.0+git20180730+dfsg1-2.1+b1	install ok installed
+libspatialite8		unknown ok not-installed
+libspatialite8t64	5.1.0-3+b2	install ok installed
+pipewire	1.4.2-1	install ok installed
+pipewire-alsa	1.4.2-1	install ok installed
+pipewire-audio-client-libraries	1.4.2-1	install ok installed
+pipewire-bin	1.4.2-1	install ok installed
+pipewire-jack	1.4.2-1	install ok installed
+pipewire-media-session		unknown ok not-installed
+pipewire-pulse	1.4.2-1	install ok installed
+plasma-pa	4:6.3.4-1	install ok installed
+pulseaudio		unknown ok not-installed
+pulseaudio-module-bluetooth		unknown ok not-installed
+pulseaudio-module-gsettings		unknown ok not-installed
+pulseaudio-utils	17.0+dfsg1-2+b1	install ok installed
+wireplumber	0.5.8-2	install ok installed
+wireplumber-doc		unknown ok not-installed

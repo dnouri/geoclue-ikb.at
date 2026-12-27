@@ -1,0 +1,156 @@
+=== full wpctl inspect 59 current keys? ===
+id 59, type PipeWire:Interface:Node
+    alsa.device = "0"
+    alsa.mixer_device = "_ucm0003.hw:Generic_1"
+    alsa.subdevice = "0"
+    alsa.subdevice_name = "subdevice #0"
+    card.profile.device = "2"
+    device.api = "alsa"
+    device.class = "sound"
+    device.icon-name = "audio-card-analog"
+    device.icon_name = "audio-input-microphone"
+  * device.id = "49"
+    device.profile.description = "Digital Microphone"
+    device.profile.name = "HiFi: Mic1: source"
+    device.routes = "1"
+  * node.description = "Ryzen HD Audio Controller Digital Microphone"
+    node.driver = "true"
+    node.loop.name = "data-loop.0"
+  * node.name = "alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source"
+  * node.nick = "Digital Microphone"
+    node.pause-on-idle = "false"
+=== pactl sources current ===
+Source #57
+	State: SUSPENDED
+	Name: alsa_output.pci-0000_c3_00.6.HiFi__Speaker__sink.monitor
+	Description: Monitor of Ryzen HD Audio Controller Speaker
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	Base Volume: 65536 / 100% / 0.00 dB
+		alsa.card = "1"
+		alsa.card_name = "HD-Audio Generic"
+		alsa.driver_name = "snd_hda_intel"
+		alsa.mixer_device = "_ucm0003.hw:Generic_1"
+		alsa.mixer_name = "Realtek ALC257"
+		alsa.name = "ALC257 Analog"
+		api.alsa.card.longname = "HD-Audio Generic at 0x905c0000 irq 123"
+		api.alsa.card.name = "HD-Audio Generic"
+		api.alsa.open.ucm = "true"
+		api.alsa.path = "hw:Generic_1"
+		api.alsa.pcm.card = "1"
+		api.alsa.pcm.stream = "playback"
+		card.profile.device = "0"
+		device.id = "49"
+		device.profile.description = "Speaker"
+		device.profile.name = "HiFi: Speaker: sink"
+		factory.name = "api.alsa.pcm.sink"
+		api.alsa.card = "1"
+		api.alsa.split-enable = "true"
+		api.alsa.use-acp = "true"
+		device.name = "alsa_card.pci-0000_c3_00.6"
+	Active Port: [Out] Speaker
+Source #58
+	State: SUSPENDED
+	Name: alsa_input.pci-0000_c3_00.6.HiFi__Mic2__source
+	Description: Ryzen HD Audio Controller Stereo Microphone
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	Base Volume: 65536 / 100% / 0.00 dB
+		alsa.card = "1"
+		alsa.card_name = "HD-Audio Generic"
+		alsa.driver_name = "snd_hda_intel"
+		alsa.mixer_device = "_ucm0003.hw:Generic_1"
+		alsa.mixer_name = "Realtek ALC257"
+		alsa.name = "ALC257 Analog"
+		api.alsa.card.longname = "HD-Audio Generic at 0x905c0000 irq 123"
+		api.alsa.card.name = "HD-Audio Generic"
+		api.alsa.open.ucm = "true"
+		api.alsa.path = "hw:Generic_1"
+		api.alsa.pcm.card = "1"
+		api.alsa.pcm.stream = "capture"
+		card.profile.device = "1"
+		device.id = "49"
+		device.profile.description = "Stereo Microphone"
+		device.profile.name = "HiFi: Mic2: source"
+		factory.name = "api.alsa.pcm.source"
+		api.alsa.card = "1"
+		api.alsa.split-enable = "true"
+		api.alsa.use-acp = "true"
+		device.name = "alsa_card.pci-0000_c3_00.6"
+	Active Port: [In] Mic2
+Source #59
+	State: SUSPENDED
+	Name: alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source
+	Description: Ryzen HD Audio Controller Digital Microphone
+	Mute: no
+	Volume: front-left: 45220 /  69% / -9.67 dB,   front-right: 45220 /  69% / -9.67 dB
+	Base Volume: 65536 / 100% / 0.00 dB
+		alsa.card = "2"
+		alsa.card_name = "acp63"
+		alsa.driver_name = "snd_soc_ps_mach"
+		alsa.mixer_device = "_ucm0003.hw:Generic_1"
+		alsa.name = ""
+		api.alsa.card.longname = "HD-Audio Generic at 0x905c0000 irq 123"
+		api.alsa.card.name = "HD-Audio Generic"
+		api.alsa.open.ucm = "true"
+		api.alsa.path = "hw:acp63"
+		api.alsa.pcm.card = "1"
+		api.alsa.pcm.stream = "capture"
+		card.profile.device = "2"
+		device.id = "49"
+		device.profile.description = "Digital Microphone"
+		device.profile.name = "HiFi: Mic1: source"
+		factory.name = "api.alsa.pcm.source"
+		api.alsa.card = "1"
+		api.alsa.split-enable = "true"
+		api.alsa.use-acp = "true"
+		device.name = "alsa_card.pci-0000_c3_00.6"
+		alsa.mixer_name = "Realtek ALC257"
+	Active Port: [In] Mic1
+=== health: /proc/asound card1/2 info ===
+card: 1
+device: 0
+subdevice: 0
+stream: CAPTURE
+id: ALC257 Analog
+name: ALC257 Analog
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+---
+card: 2
+device: 0
+subdevice: 0
+stream: CAPTURE
+id: DMIC capture dmic-hifi-0
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+=== /sys card2 driver ===
+/sys/bus/platform/drivers/acp_ps_mach
+acpi-battery
+acpi-button
+acpi-ec
+acpi-fan
+acpi-ged
+acpi-hardware-error-device
+acpi-thermal
+acpi-wmi
+acp_ps_mach
+acp_ps_pdm_dma
+axp288_pmic_acpi
+clk-lpss-atom
+hpet_acpi
+thinkpad_acpi
+tpm_crb_acpi
+ucsi_acpi
+=== kernel module params snd_soc_dmic ===
+modeswitch_delay
+wakeup_delay
+modeswitch_delay=0
+wakeup_delay=0

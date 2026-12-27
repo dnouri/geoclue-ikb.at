@@ -1,0 +1,77 @@
+captured 2026-12-27T13:47:20+01:00 host redhotcar
+--- package dates ---
+geoclue-2.0	2.7.2-2	2025-09-11 12:11:21.335992643 +0200
+libqt5positioning5:amd64	5.15.15+dfsg-3+b1	2025-09-11 12:06:26.444774596 +0200
+libqt6positioning6:amd64	6.8.2-3	2025-09-11 12:04:36.971579958 +0200
+libqt6positioning6-plugins:amd64	6.8.2-3	2025-09-11 12:04:37.231582795 +0200
+plasma-workspace	4:6.3.6-2	2025-09-11 12:43:15.096441183 +0200
+kded6	6.13.0-1	2025-09-11 12:08:17.765989407 +0200
+libcolorcorrect6:amd64	NO-LIST
+libkf6networkmanagerqt6:amd64	6.13.0-1	2025-09-11 12:04:33.219539014 +0200
+network-manager	1.52.1-1	2025-09-11 12:08:14.185950339 +0200
+wpa_supplicant	NO-LIST
+wireplumber	0.5.8-2	2025-09-11 12:03:30.798857837 +0200
+pipewire:amd64	1.4.2-1	2025-09-11 12:03:30.278852163 +0200
+pipewire-bin	1.4.2-1	2025-09-11 12:03:29.990849020 +0200
+pipewire-pulse	1.4.2-1	2025-09-11 12:03:29.538844087 +0200
+libspa-0.2-modules:amd64	1.4.2-1	2025-09-15 09:54:39.697047389 +0200
+speech-dispatcher	0.12.0-5	2025-09-11 12:08:49.010330365 +0200
+keyd	2.5.0-4	2026-01-09 13:57:36.135584073 +0100
+ydotool	1.0.4-2~bpo13+1	2026-03-03 17:25:28.024598767 +0100
+voxtype	1.0.1-1	2026-10-21 17:24:04.737050980 +0200
+dropbox	2025.05.20	2025-07-11 11:03:29.157191420 +0200
+tor	0.4.9.15-0+deb13u1	2026-10-31 06:59:44.466792997 +0100
+docker-ce	5:29.10.2-1~debian.12~bookworm	2026-12-18 00:45:26.702782663 +0100
+podman	5.4.2+ds1-2+b2	2026-02-20 02:09:23.778718934 +0100
+--- file mtimes ---
+/usr/libexec/geoclue | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/libexec/geoclue-2.0/demos/agent | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/lib/systemd/system/geoclue.service | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/usr/share/dbus-1/system-services/org.freedesktop.GeoClue2.service | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:11:21.327992556 +0200
+/etc/geoclue/geoclue.conf | 2024-12-22 10:11:37.000000000 +0100 | 2025-09-11 12:14:59.117540836 +0200
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2 | 2025-03-01 12:54:25.000000000 +0100 | 2025-09-11 12:04:36.971579958 +0200
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so | 2025-07-21 18:21:10.000000000 +0200 | 2025-09-11 12:43:15.064436938 +0200
+/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so | 2025-03-01 12:54:25.000000000 +0100 | 2025-09-11 12:04:37.231582795 +0200
+stat: cannot statx '/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue.so': No such file or directory
+/usr/lib/x86_64-linux-gnu/libQt5Positioning.so.5.15.15 | 2025-03-14 00:34:59.000000000 +0100 | 2025-09-11 12:06:26.436774509 +0200
+--- kded6 loaded geo plugins ---
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so
+--- positioning map owners ---
+PID 3787 /usr/bin/kded6 
+/usr/lib/x86_64-linux-gnu/libcolorcorrect.so.6.3.6
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/colorcorrectlocationupdater.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so
+PID 4182 /usr/bin/kalendarac 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4699 /usr/bin/akonadi_archivemail_agent --identifier akonadi_archivemail_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4707 /usr/bin/akonadi_mailfilter_agent --identifier akonadi_mailfilter_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4711 /usr/bin/akonadi_sendlater_agent --identifier akonadi_sendlater_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+PID 4712 /usr/bin/akonadi_unifiedmailbox_agent --identifier akonadi_unifiedmailbox_agent 
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2
+--- demo agent hidden override ---
+-rw-rw-r-- 1 daniel daniel 69 2026-12-27 09:17:56.025168874 +0100 /home/daniel/.config/autostart/geoclue-demo-agent.desktop
+[Desktop Entry]
+Type=Application
+Name=Geoclue Demo Agent
+Hidden=true
+--- voxtype local change ---
+?M5??????   /usr/bin/voxtype
+/usr/lib/voxtype/voxtype-vulkan
+2026-10-21 17:24:31.366832916 +0200 /usr/bin/voxtype
+2026-09-01 01:07:34.000000000 +0200 /usr/lib/voxtype/voxtype-vulkan
+2026-09-01 01:10:56.000000000 +0200 /home/daniel/tmp/voxtype_1.0.1-1_amd64.deb
+--- audio custom config ---
+options snd_hda_intel dmic_detect=0
+blacklist snd_pci_acp6x
+
+-rw-rw-r-- 1 daniel daniel 979 2025-10-08 18:36:11.423227732 +0200 /home/daniel/.config/pipewire/pipewire.conf.d/99-acp63-microphone.conf.disabled
+--- local custom/unowned paths ---
+UNOWNED /usr/local/bin/sops
+UNOWNED /etc/profile.d/dotnet-cli-tools-bin-path.sh
+UNOWNED /etc/modprobe.d/audio-fix.conf
+UNOWNED /etc/modprobe.d/blacklist.conf

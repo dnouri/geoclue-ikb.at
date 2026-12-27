@@ -1,0 +1,27 @@
+geoclue-2.0	2.7.2-2	list_mtime=2025-09-11 12:11:21.335992643 +0200
+libqt5positioning5	5.15.15+dfsg-3+b1	list_mtime=no-list
+libqt6positioning6	6.8.2-3	list_mtime=no-list
+kded6	6.13.0-1	list_mtime=2025-09-11 12:08:17.765989407 +0200
+plasma-workspace	4:6.3.6-2	list_mtime=2025-09-11 12:43:15.096441183 +0200
+systemsettings	4:6.3.4-2	list_mtime=2025-09-11 12:43:20.729149142 +0200
+kwalletmanager	4:25.04.2-1	list_mtime=2025-09-11 12:05:58.784472747 +0200
+libkf6networkmanagerqt6	6.13.0-1	list_mtime=no-list
+network-manager	1.52.1-1	list_mtime=2025-09-11 12:08:14.185950339 +0200
+pipewire	1.4.2-1	list_mtime=no-list
+wireplumber	0.5.8-2	list_mtime=2025-09-11 12:03:30.798857837 +0200
+libpipewire-0.3-0	NOT-INSTALLED
+libwireplumber-0.5-0	0.5.8-2	list_mtime=no-list
+pipewire-pulse	1.4.2-1	list_mtime=2025-09-11 12:03:29.538844087 +0200
+plasma-pa	4:6.3.4-1	list_mtime=2025-09-11 12:43:20.197086023 +0200
+libasound2t64	1.2.14-1+deb13u1	list_mtime=no-list
+libcamera0.2	NOT-INSTALLED
+libspa-0.2-modules	1.4.2-1	list_mtime=no-list
+kdeconnect	25.04.2-1+deb13u1	list_mtime=2025-12-03 23:37:42.780973506 +0100
+tor	0.4.9.15-0+deb13u1	list_mtime=2026-10-31 06:59:44.466792997 +0100
+docker.io	NOT-INSTALLED
+splashtop	NOT-INSTALLED
+dropbox	2025.05.20	list_mtime=2025-07-11 11:03:29.157191420 +0200
+voxtype	1.0.1-1	list_mtime=2026-10-21 17:24:04.737050980 +0200
+keyd	2.5.0-4	list_mtime=2026-01-09 13:57:36.135584073 +0100
+ydotool	1.0.4-2~bpo13+1	list_mtime=2026-03-03 17:25:28.024598767 +0100
+speech-dispatcher	0.12.0-5	list_mtime=2025-09-11 12:08:49.010330365 +0200
