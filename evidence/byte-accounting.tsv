@@ -1,0 +1,32 @@
+# TLS 1.3 records on the single TCP connection to api.beacondb.net (49.13.72.183:443).
+# Times are CET (UTC+1) on 2026-12-26. Wire bytes include the 5-byte TLS record header.
+# Plaintext bytes remove the 1-byte inner content type and 16-byte AEAD tag for encrypted records.
+# Classifications below the record layer are inferred from source, order, and exact sizes.
+record	direction	time_cet	wire_bytes	payload_bytes	plaintext_bytes	classification
+1	C->S	19:03:44.977527	517	512	512	ClientHello 1
+2	S->C	19:03:45.058476	93	88	88	HelloRetryRequest (selects secp384r1)
+3	C->S	19:03:45.058977	517	512	512	ClientHello 2
+4	S->C	19:03:45.059315	6	1	1	ChangeCipherSpec
+5	S->C	19:03:45.090359	192	187	187	ServerHello
+6	C->S	19:03:45.091485	6	1	1	ChangeCipherSpec
+7	S->C	19:03:45.091968	61	56	39	EncryptedExtensions (inferred)
+8	S->C	19:03:45.092075	3490	3485	3468	Certificate chain (inferred)
+9	S->C	19:03:45.092196	132	127	110	CertificateVerify (inferred)
+10	S->C	19:03:45.097514	74	69	52	Server Finished (inferred)
+11	C->S	19:03:45.097656	74	69	52	Client Finished (inferred)
+12	C->S	19:03:45.098494	46	41	24	HTTP/2 connection preface (inferred)
+13	C->S	19:03:45.098633	49	44	27	HTTP/2 SETTINGS (inferred)
+14	C->S	19:03:45.098727	35	30	13	HTTP/2 WINDOW_UPDATE (inferred)
+15	C->S	19:03:45.098978	129	124	107	HTTP/2 HEADERS (inferred)
+16	C->S	19:03:45.099060	11316	11311	11294	HTTP/2 DATA: 9-byte frame header + 11285-byte JSON (inferred)
+17	S->C	19:03:45.121887	303	298	281	Post-handshake record, likely TLS ticket (inferred)
+18	S->C	19:03:45.122078	303	298	281	Post-handshake record, likely TLS ticket (inferred)
+19	S->C	19:03:45.122173	71	66	49	HTTP/2 control (inferred)
+20	C->S	19:03:45.122278	31	26	9	HTTP/2 SETTINGS ACK (inferred)
+21	S->C	19:03:45.122432	35	30	13	HTTP/2 WINDOW_UPDATE (inferred)
+22	S->C	19:03:45.163121	374	369	352	HTTP/2 response: HEADERS + DATA (inferred)
+23	S->C	19:04:00.165459	39	34	17	Idle HTTP/2 GOAWAY or PING (inferred)
+24	C->S	19:04:00.165654	39	34	17	Client GOAWAY or PING ACK (inferred)
+25	C->S	19:04:00.166031	24	19	2	TLS close_notify alert (inferred)
+# Totals: client 12783 B / 12 records; server 5173 B / 13 records; both 17956 B / 25 records.
+# TLS plaintext content: client 12570 B, server 4938 B, total 17508 B.

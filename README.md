@@ -1,13 +1,370 @@
-# GeoClue and BeaconDB on the desktop
+# GeoClue, BeaconDB, and a Hospital Wi-Fi Network
 
-What a Linux desktop tells a Wi-Fi geolocation database, when it tells it, what the network traffic looks like, and how to check your own computer.
+<img src="assets/geoclue-wink.svg" alt="Animated diagram: a laptop scans Wi-Fi, posts to BeaconDB, and receives a 25 km IP fallback with a wink" width="100%">
 
-This repository documents an observed GeoClue 2.7.2 location lookup to `api.beacondb.net`, with raw evidence, reproducibility scripts, and plain-language notes for exposed users and technical investigators.
+**Where:** University Hospital in Innsbruck (Universitätsklinikum Innsbruck), on the hospital Wi-Fi network `tk-patienten-internet`.
+**When:** 26 December 2026, 19:03 CET (18:03 UTC).
+**What:** GeoClue 2.7.2-2 on Debian 13 scanned nearby Wi-Fi and sent an encrypted `POST` to `https://api.beacondb.net/v1/geolocate` containing the local Wi-Fi environment. BeaconDB answered with an IP fallback: latitude 47.2833, longitude 11.5167, accuracy 25,000 metres, `fallback: ipf`. GeoClue labelled it `ipf fallback (from WiFi data)`.
 
-Write to [geoclue@ikb.at](mailto:geoclue@ikb.at) for technical assistance.
+The laptop did not ask the hospital where it was. It asked a public database, over the hospital's Wi-Fi, and the hospital carried the question. No hospital record or hospital software is known to have received the Wi-Fi list. The visible recipient was BeaconDB. What the hospital network itself logged is a separate question, not answered by this evidence.
 
-## Status
+**Quick check for your own computer:**
 
-The full report, scripts, and evidence are being prepared. The first commit establishes the repository and the contact address.
+```sh
+git clone https://github.com/dnouri/geoclue-ikb.at.git
+cd geoclue-ikb.at
+./scripts/check-geoclue.sh
+```
 
-GitHub: [dnouri/geoclue-ikb.at](https://github.com/dnouri/geoclue-ikb.at)
+**Technical assistance:** [geoclue@ikb.at](mailto:geoclue@ikb.at)
+
+---
+
+## The short version
+
+- GeoClue is the freedesktop.org location service used by Linux desktops. Debian 13 ships `geoclue-2.0` 2.7.2-2 with BeaconDB as the compiled default Wi-Fi location service.
+- On a client `Start()`, GeoClue asked `wpa_supplicant` for a passive Wi-Fi scan, enumerated the BSS cache, waited for scan completion, and made one HTTPS request to `api.beacondb.net`.
+- The observed request was a TLS 1.3 connection using HTTP/2 to IPv4 `49.13.72.183:443`. The client sent **12,783 bytes in 12 TLS records** and received **5,173 bytes in 13 TLS records**. The largest application record was **11,316 bytes**.
+- The encrypted request body is consistent with a JSON object containing about **131 Wi-Fi access points** (INFERRED). Debian's package source sends `macAddress`, `ssid`, `signalStrength`, and `age` for each access point. No file contents, account name, host name, or API key are part of that schema.
+- The server answered with `fallback: ipf` and a 25 km accuracy radius. That is an IP-fallback response. GeoClue's phrase `from WiFi data` describes what GeoClue sent, not proof that BeaconDB used the Wi-Fi observations to compute the coordinates.
+- GeoClue does not send continuously by default. It queries while a client is active and a fresh scan is needed. In this 56-second observation there was no idle traffic before the trigger, one request, and one graceful close 15.002 seconds after the response.
+- The demo agent is not the location requester. It is an authorization agent. KDE's `kded6` Night Light component activated GeoClue at 22 recorded logins between 11 June and 26 December 2026; the real requester of a lookup is whichever client calls `Start()`.
+- After the audit, the demo agent was hidden and stopped. GeoClue itself remained active, with its default settings unchanged. Hiding the demo agent does not stop GeoClue, and it is not a privacy switch.
+- No packet capture or request log exists for any earlier day. Only this controlled request proves the endpoint, timing, and byte flow. Historical frequency is a **GAP**.
+
+---
+
+## Where and when
+
+The observed request occurred at the **University Hospital in Innsbruck** (**Universitätsklinikum Innsbruck**) while the laptop was connected to the hospital Wi-Fi network **`tk-patienten-internet`**. The passive scan looked at the whole radio neighborhood, not just that one network. From the D-Bus BSS replies, **160 access point entries** remained at query time, **131** had non-empty SSIDs and survived GeoClue's filters, and those 131 represented **8 distinct SSIDs** (SSIDs and BSSIDs are omitted from the public report, except the connected hospital network name above). GeoClue's own filter ignores empty or hidden SSIDs and SSIDs ending in `_nomap`, and ignores signals at or below -90 dBm.
+
+The request happened inside a 56-second trace window on **26 December 2026 at 19:03:39 CET**. The TLS exchange completed at 19:03:45.164 CET, with the final server response read at 19:03:45.163 CET. The host clock was CET (UTC+1). Convert everything to UTC before comparing with server or router logs: 19:03:45 CET is 18:03:45 UTC.
+
+A hospital Wi-Fi network is not a private place. It is a crowd of radios. GeoClue reported the crowd.
+
+---
+
+## What was installed, and when
+
+`geoclue-2.0` version **2.7.2-2** (amd64, Debian 13 trixie) is installed. The package database records an installation on **11 September 2025 at 12:11:21 +0200**; its `.list` metadata was born and modified at that second. Many unrelated KDE and Qt packages have the same installation minute, so GeoClue arrived in a large desktop package batch, not as a lone installation. The Debian installer itself ran on 9 July 2025, so GeoClue was added later.
+
+The package was **auto-installed**: `/var/lib/apt/extended_states` marks it `Auto-Installed: 1`, and the only installed package that depends on or recommends it is `libqt5positioning5` (which recommends `geoclue-2.0`). No shell history command names GeoClue.
+
+No later unpack, upgrade, or removal appears in the retained APT and dpkg logs. Those logs begin on 3 December 2025; any history before that date is rotated away. The exact `apt` command that installed GeoClue on 11 September 2025 is a **GAP**. We can say no later change is evidenced; we cannot say "never upgraded".
+
+All three GeoClue conffiles match the package defaults and `dpkg -V geoclue-2.0` is clean:
+
+- `/etc/geoclue/geoclue.conf` with `[wifi] enable=true`, `submit-data=false`, `submission-nick=geoclue`, no `url=`, `[static-source] enable=true`, and no local `conf.d` override files.
+- `/etc/xdg/autostart/geoclue-demo-agent.desktop`, which starts the authorization helper at login.
+- `/etc/apparmor.d/usr.libexec.geoclue`, in enforce mode.
+
+`/etc/geolocation` is absent. `/var/lib/geoclue` is empty. GeoClue keeps no persistent query cache or request history in these directories.
+
+The compiled default location endpoint is **`https://api.beacondb.net/v1/geolocate`**. A naive `strings /usr/libexec/geoclue` prints `https://api.beacondb.net/v1/geol` and stops. That is a compiler storage trick, not the URL. Debian's `debian/rules` builds the full `/v1/geolocate`; disassembly of the installed binary constructs the same string, and `POST /v1/geol` returns 404 while `POST /v1/geolocate` returns 200. Do not trust a string when you can inspect the code.
+
+---
+
+## What GeoClue is, and who asks it
+
+GeoClue 2 is free software. It runs as the system service `geoclue.service`, user `geoclue`, D-Bus name `org.freedesktop.GeoClue2`. The unit is static and starts on system D-Bus activation. `PrivateNetwork=false`, so the service has network access. AppArmor confines it; the confinement does not make the request private from BeaconDB.
+
+A local client creates a client object, sets `DesktopId` and `RequestedAccuracyLevel`, and calls `Start()`. GeoClue chooses sources: Wi-Fi, 3G, CDMA, modem GPS, network NMEA, compass, and a static file. Wi-Fi at accuracy level 6 (STREET) triggers a passive scan and a web lookup. Accuracy 6 is the highest accuracy the Wi-Fi source offers; it is STREET, not EXACT.
+
+The **demo agent** autostarts as `/usr/libexec/geoclue-2.0/demos/agent`. It registers `org.freedesktop.GeoClue2.Agent`, calls `AddAgent("geoclue-demo-agent")`, and shows an authorization notification when asked. It never creates a client and never calls `Start()`. It is the clerk, not the customer.
+
+Two kinds of requesters were observed in the retained system journal:
+
+- **KDE `kded6`** (`org.kde.colorcorrectlocationupdater`, which provides location updates for Night Light) activated GeoClue at 22 recorded logins between 11 June and 26 December 2026. The demo agent registered as `InUse=false` at those logins. A login-time lookup is plausible but not proven by the journal.
+- **KDE System Settings** (`systemsettings kcm_nightlight`) produced the only two recorded pre-trap `InUse=true` intervals: 5 June 2026 for 12 seconds and 27 June 2026 for 18 seconds. Whether either completed a BeaconDB request is not logged.
+
+GeoClue activations are recorded only from 5 June 2026 in the retained system journal. The journal begins 31 March 2026; earlier history is gone. Any local app with system D-Bus access can ask GeoClue unless policy or its desktop agent refuses it. The two observed desktop requesters used the desktop's ordinary integration.
+
+---
+
+## When it sends
+
+The trigger is a client request, not a clock.
+
+1. A client calls `Start()` with accuracy level 6. In the controlled probe, `DistanceThreshold=0` and `TimeThreshold=0` disabled throttling.
+2. GeoClue calls `wpa_supplicant` over system D-Bus: `Scan(Type=passive)`. The passive scan took **4.126 seconds** in the trace and produced 62 new BSS signals alongside the existing cache.
+3. GeoClue enumerates BSS properties and waits one second after `ScanDone`.
+4. If the BSS list changed, GeoClue sends a POST to the configured Wi-Fi location URL. In this run, DNS began 1.55 seconds after `ScanDone`; the full exchange from `Start()` to `LocationUpdated` took **5.975 seconds**.
+5. If the client stays active, GeoClue schedules another scan in **10 seconds** at accuracy 6, or 300 seconds at lower accuracy. This probe's client called `Stop()` 4 milliseconds after receiving the result, so no second scan or request occurred.
+6. A network-change event can also refresh the web source when the URL becomes reachable. This was not tested in the audit window.
+7. GeoClue caches locations in memory for up to 48 hours, keyed by cell tower tuple and sorted BSSID list, with a 5 dBm signal tolerance. A cache hit suppresses the HTTP request and gives the result a fresh timestamp. The cache is lost when the service restarts. No cache-hit test was done.
+
+In the observed window there was no continuous polling: no established TCP connection before the trigger, no traffic during idle before `Start()`, one query, and one close. Do not turn this into "GeoClue never sends unless you ask" for all systems. Other clients, active requests, network changes, or cache misses can send again. Historical request frequency on this laptop is a **GAP**.
+
+`submit-data=false` is not "send nothing". It disables the separate GPS/NMEA geosubmit path. The locate lookup itself always uploads the Wi-Fi observations. With `submit-data=false`, `submission-nick=geoclue` is not an extra submitted identity and no `X-Nickname` header is sent.
+
+---
+
+## What it sent exactly
+
+### Observed at the wire
+
+| Item | Observed value | Basis |
+| --- | --- | --- |
+| Query name | `api.beacondb.net` | DNS packets, VERIFIED |
+| DNS answers | CNAME `hz16gb0.beacondb.net`; A `49.13.72.183`; AAAA `2a01:4f8:1c17:4f88::`; TTL 300 | VERIFIED; only IPv4 was used |
+| Destination | `49.13.72.183:443`, TCP | VERIFIED |
+| TLS | TLS 1.3, cipher `TLS_AES_256_GCM_SHA384`, ALPN offered `h2,http/1.1,http/1.0` | VERIFIED handshake; HTTP/2 chosen by inference |
+| TLS quirk | HelloRetryRequest (88-byte payload, 93-byte record), second ClientHello, then ServerHello | VERIFIED from record bytes |
+| Client to server | **12,783 bytes in 12 TLS records / 12 `sendto` calls** | VERIFIED return values |
+| Server to client | **5,173 bytes in 13 TLS records** | VERIFIED return values |
+| Largest application record | **11,316 bytes** sent at 19:03:45.099060 CET | VERIFIED record size |
+| Other application records | 46, 49, 35, 129 bytes before it; 31 bytes after it | VERIFIED sizes |
+| Response records | 303, 303, 71, 35, 374 bytes; idle 39, 39, 24 bytes | VERIFIED sizes |
+| Other remote endpoints | None in the trace | VERIFIED |
+
+The 46, 49, 35, 129, and 11,316-byte records line up with HTTP/2 frames: connection preface (24 bytes plaintext), SETTINGS (27), WINDOW_UPDATE (13), HEADERS (107), and DATA (11,294 bytes of plaintext including a 9-byte frame header, leaving an **11,285-byte JSON body**). Those frame labels and body length are **INFERRED** from exact sizes and source. TLS hides the bytes on the wire.
+
+The server response record is 374 bytes on the wire, 352 bytes of TLS plaintext. An independent `POST /v1/geolocate` from this host returned a 173-byte JSON body matching `accuracy:25000`, `fallback:"ipf"`, and the coordinates below. That corroborates the framing; the trap response itself was not decrypted.
+
+Full record-by-record counts are in [evidence/byte-accounting.tsv](evidence/byte-accounting.tsv). A normalized syscall excerpt is in [evidence/sanitized-network-excerpt.txt](evidence/sanitized-network-excerpt.txt). Structured values are in [evidence/transmission.json](evidence/transmission.json).
+
+### What the request contained
+
+From Debian's patched GeoClue 2.7.2-2 source and the installed binary, the POST body has this form:
+
+```json
+{
+  "wifiAccessPoints": [
+    {
+      "macAddress": "xx:xx:xx:xx:xx:xx",
+      "ssid": "network name",
+      "signalStrength": -71,
+      "age": 5000
+    }
+  ]
+}
+```
+
+- `POST https://api.beacondb.net/v1/geolocate`
+- `Content-Type: application/json`
+- User agent: `geoclue/2.7.2 (Debian GNU/Linux; 13 (trixie))`
+- No API key. No cell towers were observed (no modem traffic); `cellTowers` is possible in general when a modem has a tower. No `frequency` or `channel` in this locate query; frequency appears only in the unused geosubmit query. `fallback` is a response field, not a request field.
+- `macAddress` is the access point BSSID as a lowercase colon-separated string.
+- `ssid` is the network name. Debian carries patch `0001` that adds `ssid` to the locate query; plain upstream 2.7.2 does not send it for locate. The patch is present in the installed binary.
+- `signalStrength` is an integer in dBm. Access points at or below -90 dBm are filtered before the query.
+- `age` is the age of the scan observation in milliseconds (wpa_supplicant `Age` seconds times 1000).
+- GeoClue emits `wifiAccessPoints` only when at least two non-ignored access points exist. With fewer than two and no tower, the body is `{}` and BeaconDB may answer by IP.
+
+The exact access point list is not recoverable byte-for-byte from the trace. The trace captured full SSIDs and BSSIDs for the 160 remaining BSS entries and signal strengths for 112 of the 131 candidates; 19 signal fields and every `Age`/`Frequency` value were truncated by `strace -s 200`. The 131 count is strongly inferred: 160 proxies remained after removals, 29 had empty SSIDs, 131 were non-empty; rendering 131 objects with `age:0` gives about 10,875 bytes, and the observed 11,285-byte JSON adds 410 bytes, which fits 131 small age values (`3 x 131 + 17 = 410`). The exact ages and exact AP count remain **INFERRED**, not decrypted facts.
+
+### What the response said
+
+GeoClue received and exposed this D-Bus `Location`:
+
+| Property | Value |
+| --- | --- |
+| Latitude | `47.2833` |
+| Longitude | `11.5167` |
+| Accuracy | `25000.0` metres |
+| Description | `ipf fallback (from WiFi data)` |
+| Altitude | `-1.7976931348623157e+308` (unknown sentinel) |
+| Speed / Heading | `-1.0` / `-1.0` (unknown sentinels) |
+| Timestamp | `1798308225` = 2026-12-26T18:03:45Z |
+
+GeoClue builds `ipf fallback (from WiFi data)` from the response's `fallback: "ipf"` and its own query label `WiFi`. The `ipf` tag means an IP fallback. The coordinates are city-scale, 25 km wide, and do not prove a Wi-Fi position match. The laptop sent the neighborhood and received a shrug with a coordinate. Whether BeaconDB used any of the access points in choosing that shrug is a **GAP**.
+
+### What did not leave
+
+In this request, no file contents, document names, account identifier, user name, host name, browser history, or API key were part of GeoClue's JSON schema. That is a statement about GeoClue's payload, not a guarantee about every byte on the wire: BeaconDB necessarily saw the source IP address, request time, TLS metadata, HTTP headers, and the Wi-Fi list. The resolver and network path saw the DNS name `api.beacondb.net`, destination IP, timing, packet sizes, and normally TLS SNI. No TLS keys or decrypted capture were saved, so the exact plaintext headers, JSON bytes, and response body remain encrypted evidence.
+
+No account name, host name, or device identifier is added to the JSON. No proxy resolver was configured. No persistent cookie jar is configured. The request carried the neighborhood's BSSIDs, SSIDs, signal strengths, and ages; that is a radio-environment fingerprint, not a random number. It can be more identifying than the coarse answer.
+
+---
+
+## What happened afterwards
+
+- At 19:03:45.164679 CET, GeoClue emitted `LocationUpdated`.
+- At 19:03:45.168980 the probe called `Stop()`, and at 19:03:45.249124 it called `DeleteClient()`. The probe had used a fresh synthetic client with `DesktopId=geoclue-demo-agent`; the real demo agent was only the authorization helper and was not the requester.
+- At 19:04:00.165262, **15.002 seconds after the response**, the server sent a 39-byte TLS record matching an HTTP/2 GOAWAY or PING. The client replied with 39 bytes and then a 24-byte TLS `close_notify`. No second request or reconnect followed. GOAWAY is the better fit for libsoup's code path; PING has the same frame size, so the label is **INFERRED**.
+- The socket was gone by the post-check at 19:04:33. GeoClue's file descriptors were unchanged, no TCP connection remained, and the real demo agent was still running. No system or browser config changed during the trap.
+- GeoClue wrote no request record to disk. Its query cache is in memory only, and `/var/lib/geoclue` is empty. At the default log level GeoClue logs no per-query line. If you want history, you must turn on debug logging or capture packets before the event; debug output is itself full of SSIDs and BSSIDs, so treat it as private.
+- During hardening on 27 December 2026 at 09:17:56 CET, the user autostart override `~/.config/autostart/geoclue-demo-agent.desktop` with `Hidden=true` was created and the running demo agent was stopped. The user journal recorded the stop.
+- A second controlled probe on 27 December, after the demo agent was stopped, first stalled in `CreateClient`. GeoClue 2.7.2 waits for an authorization agent for the user before returning a client. Starting `/usr/libexec/geoclue-2.0/demos/agent` temporarily let the request through; it returned the same 25 km `ipf` fallback. The temporary agent was stopped again after the test.
+- **GeoClue itself was not changed.** `geoclue.service` remained active, the config files stayed package-default, and the Wi-Fi source stayed enabled. Any client that can complete `CreateClient` and call `Start()` can still cause a scan and a BeaconDB lookup. Hiding the demo agent may block a client as well as remove its prompt; it does not disable the service. Whether a future KDE login request succeeds without the demo agent is a **GAP**.
+- What the hospital's Wi-Fi controllers or DHCP servers logged is unknown. The laptop's evidence proves the destination name and TLS traffic; it does not prove what the hospital retained or noticed.
+
+The demo agent was hidden. The service stayed awake. That is the kind of privacy fix that looks better in a summary than in a packet.
+
+---
+
+## Check whether your computer is affected
+
+The scripts run without root for the basics and do not modify configuration. They are written for Debian and Ubuntu-like systemd systems.
+
+```sh
+git clone https://github.com/dnouri/geoclue-ikb.at.git
+cd geoclue-ikb.at
+./scripts/check-geoclue.sh
+```
+
+`check-geoclue.sh` is read-only and makes no network request. It checks the package, binary, effective config including `conf.d`, service and D-Bus state, demo agent autostart/process, KDE Night Color hints, `/etc/hosts` blocking, and readable journal lines. Exit codes:
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | GeoClue/BeaconDB risk not found |
+| `1` | GeoClue is installed and configured for BeaconDB lookups (potentially affected) |
+| `2` | Usage or unexpected error |
+
+The check proves configuration and potential, not that a past request was sent. GeoClue does not keep that history by default.
+
+Optional active probe, which **sends a real GeoClue request** and may send nearby Wi-Fi data to the configured service:
+
+```sh
+./scripts/probe-geoclue.sh
+./scripts/probe-geoclue.sh --yes
+```
+
+It uses `python3` and Python Gio (`python3-gi`), requests accuracy 6 as `geoclue-demo-agent`, waits up to 40 seconds for `LocationUpdated`, prints the location properties, and calls `Stop`/`DeleteClient` even on failure. GeoClue 2.7.2 waits for an authorization agent before `CreateClient` returns, so if no `/usr/libexec/geoclue-2.0/demos/agent` process is running the script starts one temporarily and stops it afterward; pass `--no-agent` to leave the agent alone. Run it on a machine whose location service you are prepared to ask. If the result says `ipf fallback` and 25 km, you have reproduced the hospital's shrug.
+
+Collect local evidence for a report or a case:
+
+```sh
+./scripts/collect-geoclue-evidence.sh --yes /path/to/output-base
+```
+
+It writes a timestamped directory with package state, binary hashes, config copies, effective settings, service state, DNS, socket snapshot, readable journal excerpts, and a `manifest.sha256`. Its output can contain host names, user paths, SSIDs, MACs, private IPs, or coordinates; sanitize before publishing.
+
+Manual quick checks, if you prefer not to clone:
+
+```sh
+dpkg-query -W geoclue-2.0 2>&1
+grep -nE '^\[|^[[:space:]]*(enable|submit-data|url|submission-nick)=' /etc/geoclue/geoclue.conf
+grep -RIn 'beacondb' /usr/libexec/geoclue /etc/geoclue 2>/dev/null
+systemctl status geoclue.service --no-pager
+```
+
+---
+
+## How to stop BeaconDB lookups
+
+`submit-data=false` does not stop lookups. Hiding the demo agent does not stop GeoClue. Blocking the name hides the symptom; the scan still happens. Choose the level you want.
+
+| Measure | What it does | Limit |
+| --- | --- | --- |
+| `[wifi] enable=false` **and** `[static-source] enable=true` with a valid `/etc/geolocation` | Stops GeoClue's Wi-Fi scan and its BeaconDB web query; returns your chosen fixed location | Requires root edit and service restart; the fixed point is a lie you choose, which is often better than a 25 km guess |
+| `[wifi] enable=false`, `[static-source] enable=false` | **Still queries BeaconDB** with an empty/GeoIP request | A config trap: the locator creates a city-accuracy web source for IP fallback |
+| Hide or stop the demo agent | Removes the authorization helper and notification prompt | GeoClue 2.7.2 can leave `CreateClient` waiting when no user agent is registered; starting the agent again unblocks it. It can still query BeaconDB; the demo agent was never the requester |
+| Turn off KDE Night Light automatic location | Stops the observed desktop requester | Other apps can still ask GeoClue |
+| Override `[wifi] url=https://...` | Redirects the lookup to another endpoint | Still egresses; scanning remains |
+| `/etc/hosts`, DNS, router, or firewall block of `api.beacondb.net` | Fails or hides the request | No lookup reaches BeaconDB, but GeoClue still scans and tries; IPs change; other apps are unaffected |
+| Disable the Night Light module or session integration | Fewer desktop requests | Not a service-level guarantee |
+| `systemctl mask --now geoclue.service` or purge `geoclue-2.0` | Strongest stop for the GeoClue path | Clients lose GeoClue; browsers and other apps can use their own location services |
+
+An example that stops GeoClue's Wi-Fi lookup and supplies a fixed location. It changes system config; read it before running it. Choose your own four numbers; the example values are placeholders.
+
+```sh
+sudo install -d /etc/geoclue/conf.d
+sudo tee /etc/geoclue/conf.d/99-no-beacondb.conf >/dev/null <<'EOF'
+[static-source]
+enable=true
+[wifi]
+enable=false
+[3g]
+enable=false
+[cdma]
+enable=false
+[modem-gps]
+enable=false
+[network-nmea]
+enable=false
+EOF
+
+# /etc/geolocation: latitude, longitude, altitude in metres, accuracy in metres.
+printf '%s\n' '<lat>' '<lon>' '0' '1000' | sudo tee /etc/geolocation >/dev/null
+sudo chown geoclue:geoclue /etc/geolocation
+sudo chmod 600 /etc/geolocation
+sudo systemctl restart geoclue.service
+```
+
+This machine only had the demo agent hidden and stopped. Its GeoClue config and service were left alone, so it remains able to query BeaconDB. That was a deliberate minimal change, not a claim that the hole is closed.
+
+Verify after any change:
+
+```sh
+systemctl status geoclue.service --no-pager
+grep -vE '^\s*(#|$)' /etc/geoclue/geoclue.conf /etc/geoclue/conf.d/*.conf 2>&1
+pgrep -af '/usr/libexec/geoclue-2.0/demos/agent' || echo 'demo agent not running'
+ss -tnp | grep -E 'geoclue|:443' || true
+```
+
+If a client still gets a location, ask which source answered. A static source should not phone BeaconDB. A hidden demo agent proves only that the clerk went home.
+
+---
+
+## White-hat evidence and a possible case
+
+This is a technical evidence record, not legal advice. It separates what the machine proves from what needs the server, the router, or the hospital network.
+
+| Artifact | What it proves | Limits |
+| --- | --- | --- |
+| `/etc/geoclue/geoclue.conf` and package version | The installed policy: Wi-Fi source enabled, BeaconDB compiled default, no local `url=`, `submit-data=false` | Policy gives potential, not that a lookup ran |
+| system journal (`journalctl -u geoclue.service`) | Service activation time and requester (`kded6`, systemsettings), start/stop, unit state | Does not log HTTPS requests, APs, or coordinates at default level; rotates or gets vacuumed |
+| D-Bus (`org.freedesktop.GeoClue2`, `wpa_supplicant1`) | Client `Start`/`Stop`/`DeleteClient`, passive scan call, BSS properties, `LocationUpdated` and coordinates | Volatile; raw bus exposes SSIDs/BSSIDs; live capture must be done before the event or reproduced |
+| Network syscall trace (`strace -f -e trace=network`) | Exact timing, DNS query and answer, destination IP/port, TLS record sizes, byte counts, D-Bus scans, socket lifetime | Needs root/ptrace; TLS body is opaque; `-s 200` truncated some fields; only one window |
+| Packet capture (`tcpdump` or similar) | Independent wire-level timing, DNS, TLS SNI/ALPN/certificate, TCP behavior | No pcap was saved in this case; passive capture cannot read TLS body without keys |
+| GeoClue D-Bus `Location` result | What the application received: coordinates, accuracy, description, timestamp | Does not prove BeaconDB used the Wi-Fi list; `ipf` fallback is explicit |
+| wpa_supplicant BSS cache | Nearby access points at scan time | In-memory and overwritten; not logged by default; raw SSIDs/BSSIDs are personal |
+| Router/DHCP/DNS/AP logs | Source IP/NAT, lease/MAC/time mapping, resolver query logs, association records | Outside the laptop; retention unknown; not captured here |
+| Local binary and Debian source package | Exact code path, endpoint, JSON schema, filters, SSID patch, cache behavior | Package upgrades can change behavior; record version and hash |
+
+Strongest sequence for a case:
+
+1. **Freeze time and identity.** Record UTC and local time, timezone, NTP state, kernel, package version, binary hash, config hash, and who ran each command. Use `sha256sum`.
+2. **Preserve raw state before it rotates.** Copy `/var/log/journal` to write-protected media before any vacuum, then hash it. Copy `/etc/geoclue`, `/etc/geolocation` if present, `/etc/resolv.conf`, DHCP leases, and the current systemd unit and status. Keep originals read-only.
+3. **Capture the live ephemeral state.** Snapshot `ip addr`, route, `ss -tn`, BSS cache (`wpa_cli scan_results` or `iw scan dump`), and the running process command line and environment. The BSS table changes with every scan.
+4. **Reproduce with a controlled request.** Run `probe-geoclue.sh` while tracing GeoClue or capturing packets. Keep the old trace and the new trace separate; record that the probe itself sent data. If you need plaintext proof of payload fields, use a controlled endpoint via `[wifi] url=` or server-side cooperation; TLS hides the body from a passive observer.
+5. **Obtain outside records promptly.** BeaconDB's published privacy notice says it keeps nginx-style HTTP logs (IP, date/time, URL, user agent) for 28 days and does not record geolocate body identifiers such as MACs. That is a published policy, not an audited fact here. Ask the resolver, router, or hospital network for logs while DHCP leases and resolver caches still exist.
+6. **Write a custody log.** Who captured what, when in UTC, with which command, on which machine, how it was transferred, and the hash. For a legal proceeding, keep original media and a working copy; do not publish raw SSIDs/BSSIDs or exact home AP data by accident.
+
+What the laptop alone **cannot** prove:
+
+- The exact plaintext JSON, exact headers, certificate chain details, and exact server response body. TLS 1.3 encrypted them; record sizes plus source code plus the D-Bus result are strong inference, not decryption.
+- That BeaconDB used the Wi-Fi observations rather than its IP fallback. The `ipf` label says fallback.
+- How many requests happened on earlier days, whether every login produced one, or what was sent before 26 December 2026. No request log or packet capture survives.
+- What BeaconDB stored, retained, linked, or shared. Its policy is external to this evidence.
+- Whether any other device was co-located, or whether two devices' access point sets were correlated. No cross-device capture exists.
+- What the hospital network logged or retained. The laptop sees its own traffic; the network is a separate witness.
+
+Clock warning: the audit host used CET (UTC+1). The D-Bus timestamp is Unix epoch UTC. Correlate in UTC and record timezone; an hour of confusion is a lawyer's gift.
+
+The raw trace is larger than the public excerpt and contains all SSIDs, BSSIDs, local addresses, and D-Bus payloads. The sanitized public artifacts are in [evidence/](evidence/). Ask at [geoclue@ikb.at](mailto:geoclue@ikb.at) for the evidence details you need; do not publish your own raw scan without sanitizing it.
+
+---
+
+## Limits and gaps
+
+- **Historical frequency:** unknown before 26 December 2026. The journal shows 22 `kded6` activations and two `InUse=true` windows, not completed BeaconDB requests.
+- **Exact payload:** TLS encrypted. Schema and approximate size are verified from source/binary and record lengths; exact bytes are not decrypted.
+- **Exact AP list:** about 131 entries inferred; all 160 remaining BSSIDs/SSIDs recovered, 112 signals recovered, 19 signals and all `Age`/`Frequency` values truncated by the trace.
+- **IP fallback:** the 25 km answer is an IP fallback; Wi-Fi positioning was not demonstrated. The exact BeaconDB response JSON was not read from the capture; an independent request returned the same shape.
+- **Demo agent role:** it is an authorization agent, not the requester. Hiding it stopped the helper, not GeoClue. With no agent registered, `CreateClient` stalled in the 27 December test until a demo agent was started. Next-login authorization was not tested.
+- **Logger visibility:** default GeoClue logging records no per-query line. Debug logging would record SSIDs/BSSIDs and was not enabled for the trap.
+- **Hospital network:** its DNS, DHCP, NAT, controller, and request logs are outside this evidence. No claim is made about what the hospital retained.
+- **Host privacy:** the public report names the hospital, city, connected SSID, and observed coordinates as requested. It omits the machine user name, host name, private addresses, other SSIDs, BSSIDs, paths, and personal accounts. The GitHub account `dnouri` and contact `geoclue@ikb.at` are the public identity and contact.
+
+---
+
+## References
+
+- GeoClue upstream: <https://gitlab.freedesktop.org/geoclue/geoclue/>
+- Debian source package 2.7.2-2: <https://sources.debian.org/src/geoclue-2.0/2.7.2-2/>
+- Debian package page: <https://packages.debian.org/trixie/geoclue-2.0>
+- Debian package tracker: <https://tracker.debian.org/pkg/geoclue-2.0>
+- Debian packaging repository: <https://salsa.debian.org/freedesktop-team/geoclue-2.0>
+- BeaconDB: <https://beacondb.net/>
+- BeaconDB privacy notice (published policy, not audited here): <https://beacondb.net/privacy/>
+- BeaconDB source: <https://codeberg.org/beacondb/beacondb>
+- Ichnaea/MLS-compatible geolocate API reference: <https://ichnaea.readthedocs.io/en/latest/api/geolocate.html>
+- Local installed documentation: `man 5 geoclue`, `/usr/share/doc/geoclue-2.0/README.Debian`, `/etc/geoclue/geoclue.conf`
+- Sanitized evidence and byte accounting: [evidence/transmission.json](evidence/transmission.json), [evidence/byte-accounting.tsv](evidence/byte-accounting.tsv), [evidence/sanitized-network-excerpt.txt](evidence/sanitized-network-excerpt.txt)
+
+## Technical assistance
+
+Write to [geoclue@ikb.at](mailto:geoclue@ikb.at). Include your Debian or Ubuntu version, the output of `./scripts/check-geoclue.sh`, and whether you can run a controlled probe. Keep passwords, private keys, exact home addresses, and unsanitized SSID lists out of the first message. The repository lives at [github.com/dnouri/geoclue-ikb.at](https://github.com/dnouri/geoclue-ikb.at).
+
+Free software lets you read the program. It does not make the network keep your secrets. A 25 km answer is still an answer, and the receipt is in the packet sizes.

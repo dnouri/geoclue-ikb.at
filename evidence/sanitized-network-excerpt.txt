@@ -1,0 +1,36 @@
+# Normalized excerpt from the 2026-12-26 network syscall trace of /usr/libexec/geoclue.
+# The original trace is strace -f -e trace=network -s 200 -p <geoclue-pid>.
+# Host identifiers, resolver address, local addresses, SSIDs and BSSIDs are removed here.
+# Times are CET (UTC+1). Byte counts are exact return values from the trace.
+# Full timeline and TLS record table: ../evidence/byte-accounting.tsv.
+19:03:39.189590  D-Bus call to wpa_supplicant: Scan(Type=passive)
+19:03:43.316082  D-Bus signal: ScanDone(true); scan duration 4.126 s
+19:03:44.866298  DNS AAAA query api.beacondb.net -> resolver (34 B)
+19:03:44.866524  DNS A query    api.beacondb.net -> resolver (34 B)
+19:03:44.929184  DNS A answer: CNAME hz16gb0.beacondb.net, A 49.13.72.183 (226 B, TTL 300)
+19:03:44.930703  DNS AAAA answer: AAAA 2a01:4f8:1c17:4f88:: (238 B, TTL 300; unused)
+19:03:44.931277  socket(AF_INET, SOCK_STREAM) = fd; connect 49.13.72.183:443
+19:03:44.977527  send 517 B TLS ClientHello 1
+19:03:45.058083  recv 93 B TLS HelloRetryRequest (88 B payload)
+19:03:45.058977  send 517 B TLS ClientHello 2
+19:03:45.090359  recv 192 B TLS ServerHello
+19:03:45.097656  send 74 B TLS client Finished
+19:03:45.098494  send 46 B TLS application record
+19:03:45.098633  send 49 B TLS application record
+19:03:45.098727  send 35 B TLS application record
+19:03:45.098978  send 129 B TLS application record
+19:03:45.099060  send 11316 B TLS application record
+19:03:45.121887  recv 303 B TLS post-handshake record
+19:03:45.122078  recv 303 B TLS post-handshake record
+19:03:45.122173  recv 71 B TLS post-handshake control
+19:03:45.122278  send 31 B TLS application record
+19:03:45.122432  recv 35 B TLS post-handshake control
+19:03:45.163121  recv 374 B TLS response record
+19:03:45.164679  D-Bus signal: LocationUpdated
+19:03:45.168980  D-Bus call: Stop
+19:03:45.249124  D-Bus call: DeleteClient
+19:04:00.165262  recv 39 B TLS idle control frame (15.002 s after response)
+19:04:00.165654  send 39 B TLS control response
+19:04:00.166031  send 24 B TLS close_notify
+# Totals on the TLS socket: 12783 B sent in 12 sendto calls, 5173 B received in 13 TLS records.
+# No other remote endpoint was contacted in the trace window.

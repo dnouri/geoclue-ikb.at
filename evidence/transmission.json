@@ -1,0 +1,77 @@
+{
+  "case": "GeoClue 2.7.2-2 BeaconDB lookup",
+  "host_context": {
+    "where": "University Hospital in Innsbruck, on the hospital Wi-Fi network",
+    "ssid": "tk-patienten-internet",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "package": "geoclue-2.0 2.7.2-2",
+    "observed_at_local": "2026-12-26T19:03:39+01:00",
+    "observed_at_utc": "2026-12-26T18:03:39Z"
+  },
+  "endpoint": {
+    "url": "https://api.beacondb.net/v1/geolocate",
+    "method": "POST",
+    "content_type": "application/json",
+    "user_agent": "geoclue/2.7.2 (Debian GNU/Linux; 13 (trixie))",
+    "dns_cname": "hz16gb0.beacondb.net",
+    "ipv4_used": "49.13.72.183",
+    "port": 443,
+    "ipv6_answer_unused": "2a01:4f8:1c17:4f88::",
+    "tls": "TLS 1.3 with HelloRetryRequest, cipher TLS_AES_256_GCM_SHA384",
+    "http": "HTTP/2 over TLS, inferred from ALPN offer and frame sizes",
+    "confidence": "URL/schema from Debian package source and binary; sniffed DNS/TCP/TLS sizes directly observed; encrypted HTTP headers/body inferred"
+  },
+  "request": {
+    "wifi_access_points_estimated": 131,
+    "distinct_ssids_recovered_at_scan": 8,
+    "bss_proxies_remaining_at_query": 160,
+    "json_body_bytes_inferred": 11285,
+    "fields": ["wifiAccessPoints[].macAddress", "wifiAccessPoints[].ssid", "wifiAccessPoints[].signalStrength", "wifiAccessPoints[].age"],
+    "no_api_key": true,
+    "no_cell_towers_observed": true,
+    "no_frequency_or_channel_in_locate_query": true,
+    "submit_data_setting": false,
+    "submit_data_meaning": "disables separate GPS/NMEA geosubmit; does not disable the locate lookup",
+    "wifi_url_compiled_default": "https://api.beacondb.net/v1/geolocate",
+    "wifi_url_overridden_locally": false,
+    "debian_patch_adds_ssid": true
+  },
+  "wire": {
+    "dns_queries": {"a_bytes": 34, "aaaa_bytes": 34, "a_latency_ms": 62.66, "aaaa_latency_ms": 64.41},
+    "client_to_server_bytes": 12783,
+    "client_tls_records": 12,
+    "client_sendto_calls": 12,
+    "server_to_client_bytes": 5173,
+    "server_tls_records": 13,
+    "total_tls_socket_bytes": 17956,
+    "total_plaintext_tls_content_bytes": 17508,
+    "request_application_record_wire_bytes": [46, 49, 35, 129, 11316],
+    "idle_close_after_seconds": 15.002,
+    "other_remote_endpoints": []
+  },
+  "result": {
+    "latitude": 47.2833,
+    "longitude": 11.5167,
+    "accuracy_m": 25000.0,
+    "description": "ipf fallback (from WiFi data)",
+    "fallback": "ipf",
+    "altitude": -1.7976931348623157e+308,
+    "speed": -1.0,
+    "heading": -1.0,
+    "timestamp_unix": 1798308225,
+    "interpretation": "BeaconDB returned an IP-fallback estimate. GeoClue's 'from WiFi data' label describes the query source, not proof that Wi-Fi observations produced the coordinates."
+  },
+  "aftermath": {
+    "location_updated_to_client_ms": 5.975,
+    "eventual_connection_close": "server idle HTTP/2 control frame 15.002 s after response; client closed TLS; no second request or reconnect",
+    "persistent_query_cache": "none; GeoClue cache is in memory only",
+    "default_query_logging": "none at default log level",
+    "later_local_change": "demo authorization agent hidden and stopped; geoclue.service still active; no GeoClue config or service change",
+    "post_hardening_request_tested": false
+  },
+  "labels": {
+    "verified": ["DNS name/CNAME/A/AAAA", "IP destination and port", "TLS record sizes/timings", "wire byte totals", "D-Bus result", "package/config defaults", "POST schema from package source and binary"],
+    "inferred": ["exact HTTP/2 frame types", "JSON body byte length 11285", "AP count about 131", "HTTP headers on wire", "TLS tickets", "GOAWAY vs PING"],
+    "gap": ["plaintext request/response bytes", "exact AP ages and 19 truncated signal values", "historical queries before 2026-12-26", "BeaconDB server retention", "server-side use of Wi-Fi vs IP fallback", "post-hardening egress"]
+  }
+}
