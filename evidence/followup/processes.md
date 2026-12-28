@@ -1,6 +1,6 @@
 # Live processes, in-process components, sockets, persistence (internal research notes)
 
-**Scope:** Read-only live audit on host `redhotcar` (Debian 13 trixie, kernel `7.3.8+deb13-amd64`), user `daniel` (uid 1000), **2026-12-27 13:36-13:57 CET**. No `sudo`; no system state intentionally changed. User-level and visible system processes inspected via `ps`, `/proc`, `systemd`, `ss`, `busctl`, `dpkg` and the user journal. Public-facing text should avoid host/user naming and any account name beyond "uid 1000".
+**Scope:** Read-only live audit on host `redhotcar` (Debian 13 trixie, kernel `7.3.8+deb13-amd64`), user `daniel` (uid 1000), **2026-12-27 13:36-13:57 CET**. No `sudo`; no system state intentionally changed. User-level and visible system processes inspected via `ps`, `/proc`, `systemd`, `ss`, `busctl`, `dpkg` and the user journal. The public report and selected raw artifacts retain host `redhotcar` and user `daniel` as part of the audit record.
 
 **Labels:** `VERIFIED` = direct live observation; `INFERRED` = supported by correlated evidence; `GAP` = unreadable/unestablished without root.
 

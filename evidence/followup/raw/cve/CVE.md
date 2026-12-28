@@ -1,6 +1,6 @@
 # CVE record: GeoClue below-threshold location leak
 
-Status: **no CVE assigned as of 2026-12-27; request prepared, not submitted.**
+Status: **archived pre-submission draft dated 2026-12-27. The request was submitted on 2026-12-28 as tracking number `CAN-2026-2060298`; the CVE ID is pending CNA-LR review.** `CAN-2026-2060298` is a request tracking number, not a CVE ID. See [CVE.md](../../../../CVE.md) and [status-2026-12-28.txt](status-2026-12-28.txt).
 
 ## Summary
 
