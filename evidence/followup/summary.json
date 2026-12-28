@@ -86,7 +86,7 @@
       "evidence/followup/raw/microphone/",
       "CVE.md"
     ],
-    "cve": "submitted 2026-12-28 via MITRE CNA-LR; tracking CAN-2026-2060298; CVE ID pending review; public sources rechecked 2026-12-28 with no assignment found; Gmail check unavailable due to gmcli invalid_grant; see CVE.md and evidence/followup/cve-submission.txt",
+    "cve": "submitted 2026-12-28 via MITRE CNA-LR; tracking CAN-2026-2060298; CVE ID pending review; public sources rechecked 2026-12-28 with no assignment; Gmail reauthenticated and searched, no CNA-LR email found; Debian bug #1159473 open; see CVE.md and evidence/followup/cve-submission.txt",
     "debian_bug": "#1159473 filed 2026-12-28; open, severity important, tags patch/security/upstream, forwarded to upstream issue #218; https://bugs.debian.org/1159473; see evidence/followup/debian-bug-submission.txt"
   }
 }

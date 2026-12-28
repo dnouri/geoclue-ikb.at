@@ -1,0 +1,15 @@
+# CVE email status check after gmcli reauthentication
+# captured: 2026-12-28T11:01:10+01:00
+# account: daniel.nouri@gmail.com
+# queries:
+#   search 'in:anywhere CAN-2026-2060298 OR from:mitre.org OR from:cveform-api.mitre.org OR subject:"CVE request"' --max 20
+#   search 'from:bugs.debian.org OR subject:1159473' --max 10
+# result summary: no CNA-LR or CVE assignment message found; Debian BTS acknowledgement present; one unrelated 2010 CVE allocation thread matched old Gmail archive.
+
+=== broader CVE/MITRE query ===
+ID	DATE	FROM	SUBJECT	LABELS
+12ab875279a5f348	2010-08-28 11:27	Matthew Wilkes <matthew@matthewwilkes.co.uk>	CVE allocation request	x/Plone
+
+=== Debian BTS query ===
+ID	DATE	FROM	SUBJECT	LABELS
+1a2bbff0ce4d7c38	2026-12-28 09:33	Debian Bug Tracking System <owner@bugs.debian.org>	Bug#1159473: Acknowledgement (geoclue-2.0: below-threshold location updates leak coordinates over D-Bus)	UNREAD,INBOX
