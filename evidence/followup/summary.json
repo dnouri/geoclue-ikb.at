@@ -86,6 +86,6 @@
       "evidence/followup/raw/microphone/",
       "CVE.md"
     ],
-    "cve": "request prepared for issue #218; submit via MITRE CNA-LR portal; see CVE.md"
+    "cve": "submitted 2026-12-28 via MITRE CNA-LR; tracking CAN-2026-2060298; CVE ID pending review; see CVE.md and evidence/followup/cve-submission.txt"
   }
 }

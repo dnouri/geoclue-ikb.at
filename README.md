@@ -281,7 +281,7 @@ A full process snapshot, thread list, `/proc` check, systemd unit and timer scan
 
 ### CVEs and where the real vulnerability is
 
-**GeoClue had no assigned CVE before this audit.** Debian's Security Tracker has no open or resolved CVE for source package `geoclue-2.0`; the full tracker JSON has no `geoclue-2.0` key or GeoClue description; NVD keyword search returns zero; CVE.org search returns zero. Debian's 2.7.2-2 changelog has no CVE references; patches `0001`-`0003` are SSID and User-Agent features. The installed version is the current trixie candidate; trixie has no GeoClue security update. Forky and sid have 2.8.2-2. A CVE request for issue #218 was prepared on 2026-12-27 with Daniel Nouri as requester and independent verifier; see [CVE.md](CVE.md) for the record and current assignment status.
+**GeoClue had no assigned CVE before this audit.** Debian's Security Tracker has no open or resolved CVE for source package `geoclue-2.0`; the full tracker JSON has no `geoclue-2.0` key or GeoClue description; NVD keyword search returns zero; CVE.org search returns zero. Debian's 2.7.2-2 changelog has no CVE references; patches `0001`-`0003` are SSID and User-Agent features. The installed version is the current trixie candidate; trixie has no GeoClue security update. Forky and sid have 2.8.2-2. A CVE request for issue #218 was submitted on 2026-12-28 through the MITRE CNA-LR form with Daniel Nouri as requester and independent verifier. It carries tracking number `CAN-2026-2060298`; the CVE ID is pending CNA-LR review. `CAN-2026-2060298` is not a CVE ID. See [CVE.md](CVE.md) and [evidence/followup/cve-submission.txt](evidence/followup/cve-submission.txt).
 
 Two distinct things are worth separating:
 
@@ -478,7 +478,7 @@ The raw trace is larger than the public excerpt and contains all SSIDs, BSSIDs, 
 - **Package integrity:** verified byte-for-byte against the signed Debian `.deb`; source rebuild not performed; `/proc/4036/maps`, `/proc/4036/environ`, `/proc/4036/exe`, and local polkit rules unreadable without root. Memory-only tampering is not ruled out.
 - **Microphone:** default source muted at capture; who muted it and changed volume from 0.90 to 0.69 is unlogged. The DMIC freeze strongly matches the known ACP63 PDM s2idle suspend latch after a 12 h 23 min suspend; kernel 7.3.8 is not an evidenced cause. A full reboot and immediate retest is still required to confirm recovery. State remains muted at 0.69.
 - **Trojan hunt:** no sudo, so root process maps, environ, and fds were mostly unreadable; trap windows were ~1 minute each with 0.4-1 s sampling. No tcpdump or eBPF capture; no packet capture was made in the follow-up traps.
-- **CVEs:** checked against Debian tracker, NVD, CVE.org, and changelogs on 2026-12-27; no existing GeoClue CVE. Issue #218 reproduced on Debian 2.7.2-2 for a non-zero threshold client; KDE's real client uses zero thresholds. A CVE request is prepared; see `CVE.md`.
+- **CVEs:** checked against Debian tracker, NVD, CVE.org, and changelogs on 2026-12-27; no existing GeoClue CVE. Issue #218 reproduced on Debian 2.7.2-2 for a non-zero threshold client; KDE's real client uses zero thresholds. A CVE request was submitted on 2026-12-28 with tracking number `CAN-2026-2060298`; CVE ID pending review. See `CVE.md`.
 - **Host privacy:** the public report names the hospital, city, connected SSID, and observed coordinates as requested. It omits the machine user name, host name, private addresses, other SSIDs, BSSIDs, paths, and personal accounts. The GitHub account `dnouri` and contact `geoclue@ikb.at` are the public identity and contact.
 
 ---
@@ -497,7 +497,7 @@ The raw trace is larger than the public excerpt and contains all SSIDs, BSSIDs, 
 - Local installed documentation: `man 5 geoclue`, `/usr/share/doc/geoclue-2.0/README.Debian`, `/etc/geoclue/geoclue.conf`
 - Sanitized evidence and byte accounting: [evidence/transmission.json](evidence/transmission.json), [evidence/byte-accounting.tsv](evidence/byte-accounting.tsv), [evidence/sanitized-network-excerpt.txt](evidence/sanitized-network-excerpt.txt)
 - Follow-up reports and raw artifacts: [evidence/followup/](evidence/followup/), [evidence/followup/summary.json](evidence/followup/summary.json), [evidence/followup/cves.tsv](evidence/followup/cves.tsv)
-- Gap-closure notes and added artifacts: [evidence/followup/gaps-install.md](evidence/followup/gaps-install.md), [evidence/followup/gaps-218.md](evidence/followup/gaps-218.md), [evidence/followup/gaps-microphone.md](evidence/followup/gaps-microphone.md), [evidence/followup/bss-recovered.tsv](evidence/followup/bss-recovered.tsv), [CVE.md](CVE.md)
+- Gap-closure notes and added artifacts: [evidence/followup/gaps-install.md](evidence/followup/gaps-install.md), [evidence/followup/gaps-218.md](evidence/followup/gaps-218.md), [evidence/followup/gaps-microphone.md](evidence/followup/gaps-microphone.md), [evidence/followup/bss-recovered.tsv](evidence/followup/bss-recovered.tsv), [CVE.md](CVE.md), [evidence/followup/cve-submission.txt](evidence/followup/cve-submission.txt)
 
 ## Technical assistance
 

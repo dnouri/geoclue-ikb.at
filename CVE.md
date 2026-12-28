@@ -1,6 +1,6 @@
 # CVE record: GeoClue below-threshold location leak
 
-Status: **no CVE assigned as of 2026-12-27; request prepared, not submitted.**
+Status: **CVE request submitted 2026-12-28; tracking number `CAN-2026-2060298`; CVE ID pending CNA-LR review.** `CAN-2026-2060298` is a request tracking number, not a CVE ID.
 
 ## Summary
 
@@ -17,6 +17,12 @@ threshold updates`).
 - **Fixed:** GeoClue 2.8.1 (2026-04-09), commit `e2d5ae9a`
 - **CVSS 3.1:** `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` (5.5 Medium; AC:H alternative 4.7 if the threshold requirement is treated as attacker-uncontrolled)
 - **Credit:** Teemu Ikonen (original reporter); Daniel Nouri (independent verification on Debian trixie and evidence)
+
+## Submission
+
+- Submitted 2026-12-28 through the MITRE CNA-LR CVE Request Form (<https://mitre.github.io/mitre-cve-roles/cve-id-request/>) with a publication request and no embargo.
+- Tracking number: `CAN-2026-2060298`. Portal notice: submission created; notify by email on activity; a public record may appear on cve.org after review.
+- Confirmation record: [evidence/followup/cve-submission.txt](evidence/followup/cve-submission.txt).
 
 ## Evidence and references
 
@@ -42,6 +48,7 @@ threshold updates`).
 - Debian patch series (`0001`-`0003`; no #218 fix):
   https://github.com/dnouri/geoclue-ikb.at/blob/main/evidence/followup/raw/integrity/patches-series.txt
 - Full report: https://github.com/dnouri/geoclue-ikb.at
+- Independent reproduction of the below-threshold broadcast on Debian 2.7.2-2: https://github.com/dnouri/geoclue-ikb.at/blob/main/evidence/followup/gaps-218.md
 
 ## Requester
 
