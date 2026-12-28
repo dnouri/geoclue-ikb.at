@@ -1,0 +1,12 @@
+Snapshot 2026-12-27T14:47:51+01:00:
+  geoclue.service: active/running, MainPID 4036, start 2026-12-26 18:14:47 CET,
+    MemoryCurrent=15155200, CPUUsageNSec=4738321000
+  GeoClue Manager: InUse=false, AvailableAccuracyLevel=6; tree has Client/1 lingering
+  demo agent: no process; user unit app-geoclue\x2ddemo\x2dagent@autostart inactive;
+    ~/.config/autostart/geoclue-demo-agent.desktop mtime 2026-12-27 09:17:56, Hidden=true
+  mic: wpctl get-volume @DEFAULT_AUDIO_SOURCE@ = Volume: 0.69 [MUTED]
+  wireplumber default-routes mtime 2026-12-27 14:37:27 (state rewritten), mute unchanged
+  kwinrc mtime 2026-12-26 18:14:46; qtposition-geoclue2 mtime 2026-12-26 18:14:47
+  No GeoClue activation/Geolocator stopped in user journal since 2026-12-27 09:20:33;
+  since 13:33 only kded6 StatusNotifierItem tray register/unregister lines and unrelated session activity.
+  ss -tunap: no geoclue socket.

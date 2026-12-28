@@ -1,0 +1,9 @@
+restored 2026-12-27T14:37:26+01:00
+Volume: 0.69 [MUTED]
+1
+numid=20,iface=MIXER,name='Mic ACP LED Capture Switch'
+  ; type=BOOLEAN,access=rw----W-,values=1
+  : values=off
+alsa_card.pci-0000_c3_00.6:input:\oIn\c\sMic1={"channelMap":["FL", "FR"], "latencyOffsetNsec":0, "mute":false, "channelVolumes":[0.328512, 0.328512]}
+alsa_card.pci-0000_c3_00.6:profile:HiFi\s(Mic1,\sMic2,\sSpeaker)=["[In] Mic1", "[Out] Speaker"]
+2026-12-27 14:35:40.716001734 +0100 /home/daniel/.local/state/wireplumber/default-routes

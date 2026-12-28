@@ -23,7 +23,13 @@
       "/usr/lib/x86_64-linux-gnu/qt6/plugins/position/libqtposition_geoclue2.so (libqt6positioning6-plugins 6.8.2-3)",
       "/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.8.2 (libqt6positioning6 6.8.2-3)"
     ],
-    "out_of_process": ["/usr/libexec/geoclue (geoclue-2.0, PID 4036)", "wpa_supplicant", "NetworkManager", "ModemManager", "geoclue-demo-agent (currently stopped)"],
+    "out_of_process": [
+      "/usr/libexec/geoclue (geoclue-2.0, PID 4036)",
+      "wpa_supplicant",
+      "NetworkManager",
+      "ModemManager",
+      "geoclue-demo-agent (currently stopped)"
+    ],
     "install_batch": "2025-09-11 desktop package batch: Qt6 positioning 12:04, kded6 12:08:17, geoclue 12:11:21, plasma-workspace 12:43:15 (+0200)",
     "how_installed": "geoclue-2.0 auto-installed as Recommends of libqt5positioning5; exact apt command lost because apt/dpkg logs start 2025-12-03",
     "injection_or_preload": false,
@@ -48,7 +54,12 @@
     "traps": {
       "round_a_microphone_seconds": 55,
       "round_b_file_canary_seconds": 65,
-      "round_c_loopback_listeners": ["127.0.0.1:53099", "127.0.0.1:9229", "127.0.0.1:1747", "127.0.0.1:17500"],
+      "round_c_loopback_listeners": [
+        "127.0.0.1:53099",
+        "127.0.0.1:9229",
+        "127.0.0.1:1747",
+        "127.0.0.1:17500"
+      ],
       "round_c_seconds": 65,
       "hits": "none; all new PIDs accounted for; Docker postgres healthcheck and other-angle audit shells explain churn"
     },
@@ -59,5 +70,22 @@
     "trixie_geoclue_version": "2.7.2-2 (current; no trixie-security update)",
     "real_bug": "upstream issue #218 below-threshold broadcast PropertiesChanged location leak; fixed in 2.8.1 commit e2d5ae9a; absent in trixie",
     "stack": "latent CVEs in libsoup 3.6.5-3 (46 open trixie entries incl. CVE-2026-85197 7.6, CVE-2026-1761 8.6), glib-networking/GnuTLS, pipewire 1.4.2-1 (CVE-2026-5674 8.8, CVE-2026-133004), glib2.0, systemd; no CVE explains observed behavior"
+  },
+  "gap_closure": {
+    "install_command": "closed as lost by rotation; 2250-package batch 2025-09-11, logs begin 2025-12-03",
+    "root_only_artifacts": "partial; /proc/4036 maps/environ/exe and local polkit rules still root-only",
+    "historical_state": "qtposition-geoclue2 decoded: 2026-06-27 03:42:12 local, 55.6325/13.0714, matches Night Light session; BeaconDB query count remains open",
+    "kde_thresholds": "TimeThreshold=0, DistanceThreshold=0, accuracy 0 clamped to COUNTRY 1; KDE does not trigger issue #218",
+    "issue_218_reproduction": "controlled client with 300 s / 10000 m reproduced below-threshold broadcast on 2.7.2-2; same IPF coordinates so signal carried Timestamp/Heading/Speed only",
+    "audio_root_cause": "strong match: ACP63 PDM DMIC froze after 12 h 23 min same-boot s2idle suspend; kernel 7.3.8 not evidenced regression; full reboot confirmation remains",
+    "audio_mute_actor": "unlogged at 2026-12-27 13:32:24; local user/Plasma/F4/CLI most likely",
+    "artifacts_added": [
+      "evidence/followup/bss-recovered.tsv",
+      "evidence/followup/raw/gaps/qtposition-geoclue2.bin",
+      "evidence/followup/raw/g218/",
+      "evidence/followup/raw/microphone/",
+      "CVE.md"
+    ],
+    "cve": "request prepared for issue #218; submit via MITRE CNA-LR portal; see CVE.md"
   }
 }

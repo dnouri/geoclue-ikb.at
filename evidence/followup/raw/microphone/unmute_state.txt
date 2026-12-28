@@ -1,0 +1,6 @@
+after unmute 2026-12-27T14:35:40+01:00
+Volume: 0.69
+0
+numid=20,iface=MIXER,name='Mic ACP LED Capture Switch'
+  ; type=BOOLEAN,access=rw----W-,values=1
+  : values=on

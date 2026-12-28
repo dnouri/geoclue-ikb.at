@@ -1,0 +1,161 @@
+bss_path	ssid	bssid	signal_dbm_or_NA	included_candidate
+503	tk-patienten-internet	1c:fc:17:0e:bc:07	NA	yes
+698		24:d7:9c:07:85:c8	-71	no
+699	tk-extranet	24:d7:9c:07:85:c9	-71	yes
+700	tk-mt	24:d7:9c:07:85:ce	-71	yes
+701	tk-voip	24:d7:9c:07:85:cb	-72	yes
+702		24:d7:9c:07:85:cc	-71	no
+703	eduroam	24:d7:9c:07:85:cd	-71	yes
+704	tk-1	60:b9:c0:31:d0:47	-70	yes
+705		60:b9:c0:31:d0:49	-70	no
+706	tk-extranet	60:b9:c0:31:d0:4a	-70	yes
+707	tk-voip	60:b9:c0:31:d0:4c	-70	yes
+708		60:b9:c0:31:d0:4d	-70	no
+709	eduroam	60:b9:c0:31:d0:4e	-70	yes
+710	tk-mt	60:b9:c0:31:d0:4f	-70	yes
+711	eduroam	60:b9:c0:32:9b:ee	-81	yes
+712	tk-voip	60:b9:c0:32:9b:ec	-81	yes
+713		60:b9:c0:32:9b:ed	-81	no
+714		60:b9:c0:32:b9:49	-76	no
+715	tk-extranet	60:b9:c0:32:b9:4a	-76	yes
+716	tk-voip	60:b9:c0:32:b9:4c	-76	yes
+717	eduroam	60:b9:c0:32:b9:4e	-76	yes
+718	tk-mt	60:b9:c0:32:b9:4f	-76	yes
+733	tk-1	1c:fc:17:0e:bc:00	-60	yes
+734	tk-mt	1c:fc:17:0e:bc:01	-60	yes
+735	eduroam	1c:fc:17:0e:bc:02	-60	yes
+736		1c:fc:17:0e:bc:03	-61	no
+737	tk-voip	1c:fc:17:0e:bc:04	-60	yes
+739	tk-extranet	1c:fc:17:0e:bc:06	-60	yes
+748	tk-1	60:b9:c0:32:9b:e7	-81	yes
+749		60:b9:c0:32:9b:e9	-82	no
+750	tk-extranet	60:b9:c0:32:9b:ea	-80	yes
+751	tk-1	60:b9:c0:32:b9:47	-76	yes
+752		60:b9:c0:32:b9:4d	-76	no
+753	eduroam	60:b9:c0:32:4c:6e	-84	yes
+759	tk-1	24:36:da:2b:4f:48	-77	yes
+760	eduroam	24:36:da:9e:d8:81	-79	yes
+761		60:b9:c0:32:4c:69	-84	no
+762	tk-extranet	60:b9:c0:32:4c:6a	-87	yes
+763	tk-voip	60:b9:c0:32:4c:6c	-84	yes
+764		60:b9:c0:32:4c:6d	-86	no
+765	tk-1	60:b9:c0:32:4c:67	-88	yes
+766		60:b9:c0:32:16:47	-86	no
+769	tk-mt	60:b9:c0:32:16:41	-86	yes
+770	eduroam	24:36:da:9e:9d:c1	-83	yes
+773	tk-mt	24:36:da:9e:9d:c0	-83	yes
+774		24:36:da:9e:d2:66	-75	no
+782	tk-patienten-internet	24:d7:9c:07:85:c7	NA	yes
+783	tk-patienten-internet	60:b9:c0:31:d0:48	NA	yes
+784	tk-patienten-internet	60:b9:c0:32:b9:48	NA	yes
+789	tk-patienten-internet	60:b9:c0:32:9b:e8	NA	yes
+792	tk-patienten-internet	60:b9:c0:32:4c:68	NA	yes
+796	tk-patienten-internet	24:36:da:9e:d2:67	NA	yes
+798	tk-1	24:d7:9c:07:85:cf	-71	yes
+799	tk-1	24:36:da:9e:d2:68	-75	yes
+800	tk-mt	60:b9:c0:32:9b:ef	-82	yes
+801	tk-mt	24:d7:9c:07:2f:a0	-76	yes
+802	eduroam	24:d7:9c:07:2f:a1	-77	yes
+803		24:d7:9c:07:2f:a2	-77	no
+804	tk-voip	24:d7:9c:07:2f:a3	-77	yes
+805	tk-extranet	24:d7:9c:07:2f:a5	-77	yes
+806	tk-1	24:d7:9c:07:2f:a8	-77	yes
+807		24:d7:9c:07:2f:a6	-78	no
+808	tk-mt	24:36:da:9e:d2:60	-75	yes
+809	eduroam	24:36:da:2b:4f:41	-77	yes
+810		24:36:da:2b:4f:42	-77	no
+811		60:b9:c0:32:f2:62	-85	no
+813	tk-mt	60:b9:c0:32:f2:60	-84	yes
+814		24:36:da:a2:74:e6	-84	no
+815	tk-mt	24:36:da:a2:74:e0	-83	yes
+816	tk-1	24:36:da:a2:74:e8	-84	yes
+817	tk-voip	24:36:da:9e:d8:83	-78	yes
+818	tk-voip	60:b9:c0:32:f2:63	-84	yes
+819	tk-extranet	60:b9:c0:32:f2:65	-85	yes
+820		60:b9:c0:32:f2:66	-84	no
+821	eduroam	78:bc:1a:19:42:a1	-88	yes
+822		24:36:da:9e:9d:c2	-84	no
+823	tk-1	60:b9:c0:32:f2:68	-84	yes
+824	tk-patienten-internet	24:d7:9c:07:2f:a7	NA	yes
+825	tk-patienten-internet	60:b9:c0:32:f2:67	NA	yes
+826	tk-patienten-internet	24:36:da:a2:74:e7	NA	yes
+827	imed-gast	78:bc:1a:19:42:a3	-86	yes
+829	imed-voice	78:bc:1a:19:42:a4	-89	yes
+830	eduroam	60:b9:c0:32:f2:61	-85	yes
+832	tk-voip	24:36:da:9e:9d:c3	-83	yes
+835		24:36:da:9e:d8:82	-78	no
+846		60:b9:c0:32:b9:42	-67	no
+847	tk-voip	60:b9:c0:32:b9:43	-67	yes
+848	tk-mt	60:b9:c0:32:b9:40	-68	yes
+849	eduroam	60:b9:c0:32:b9:41	-68	yes
+850		60:b9:c0:32:b9:46	-68	no
+851	tk-extranet	60:b9:c0:32:b9:45	-69	yes
+852	eduroam	24:36:da:9e:d2:61	-75	yes
+853	tk-extranet	24:36:da:9e:9d:c5	-84	yes
+855	tk-mt	60:b9:c0:32:4c:6f	-85	yes
+856	tk-mt	24:d7:9c:07:09:60	-84	yes
+857		c4:ad:34:c2:03:62	-86	no
+858		b8:11:4b:55:98:c2	-90	no
+859	tk-patienten-internet	1c:fc:17:0e:bc:08	NA	yes
+860	tk-1	1c:fc:17:0e:bc:0f	-49	yes
+861	tk-mt	1c:fc:17:0e:bc:0e	-49	yes
+862	eduroam	1c:fc:17:0e:bc:0d	-49	yes
+863	tk-voip	1c:fc:17:0e:bc:0b	-49	yes
+864	tk-extranet	1c:fc:17:0e:bc:09	-49	yes
+865	tk-1	24:d7:9c:07:85:c0	-35	yes
+866	tk-mt	24:d7:9c:07:85:c1	-35	yes
+867	tk-voip	24:d7:9c:07:85:c4	-35	yes
+868	tk-extranet	24:d7:9c:07:85:c6	-35	yes
+869	tk-voip	60:b9:c0:31:d0:43	-42	yes
+870	tk-1	60:b9:c0:31:d0:48	-42	yes
+871	tk-mt	60:b9:c0:32:4c:60	-57	yes
+872	tk-extranet	60:b9:c0:32:4c:65	-57	yes
+873	tk-1	60:b9:c0:32:4c:68	-57	yes
+874	tk-extranet	60:b9:c0:32:9b:e5	-63	yes
+875	tk-voip	60:b9:c0:32:9b:e3	-64	yes
+876	eduroam	24:d7:9c:07:09:61	-68	yes
+877		24:d7:9c:07:09:62	-68	no
+878	tk-extranet	24:d7:9c:07:09:65	-68	yes
+879		24:d7:9c:07:09:66	-68	no
+880	tk-mt	24:36:da:2b:4f:40	-65	yes
+881	tk-voip	24:36:da:2b:4f:43	-66	yes
+882	tk-extranet	24:36:da:2b:4f:45	-66	yes
+883	tk-mt	24:36:da:9e:d8:80	-69	yes
+884	tk-extranet	24:36:da:9e:d8:85	-69	yes
+885	tk-1	24:36:da:9e:d8:88	-69	yes
+886	tk-voip	24:d7:9c:07:09:6c	-78	yes
+887	tk-1	24:d7:9c:07:09:67	-79	yes
+888	eduroam	24:d7:9c:07:09:6e	-80	yes
+889	tk-extranet	24:d7:9c:07:09:6a	-80	yes
+890	tk-mt	24:d7:9c:07:09:6f	-81	yes
+891	tk-1	60:b9:c0:32:16:40	-80	yes
+892	eduroam	60:b9:c0:32:16:42	-80	yes
+893	tk-voip	24:36:da:a2:74:e3	-82	yes
+894	tk-voip	24:36:da:9e:d2:6c	-83	yes
+895	tk-extranet	24:36:da:9e:d2:6a	-83	yes
+896	tk-mt	24:36:da:9e:d8:8f	-83	yes
+897	tk-1	24:36:da:9e:d8:87	-83	yes
+898	tk-extranet	24:36:da:a2:74:e5	-83	yes
+899	tk-1	60:b9:c0:32:5e:40	-86	yes
+900	eduroam	24:36:da:9e:d2:6e	-84	yes
+901	tk-mt	24:36:da:9e:d2:6f	-84	yes
+902	tk-1	24:36:da:9e:d2:67	-84	yes
+903	tk-voip	24:36:da:2b:4f:4c	-84	yes
+904		24:36:da:9e:d8:89	-84	no
+905	tk-extranet	24:36:da:9e:d8:8a	-84	yes
+906	tk-extranet	24:36:da:2b:4f:4a	-85	yes
+907	tk-1	24:36:da:2b:4f:47	-85	yes
+908		60:b9:c0:32:5e:47	-87	no
+909	tk-voip	24:d7:9c:07:57:43	-87	yes
+910	tk-1	24:d7:9c:07:57:48	-87	yes
+911	eduroam	24:36:da:2b:4f:4e	-86	yes
+912	tk-mt	24:36:da:2b:4f:4f	-87	yes
+913	tk-mt	24:36:da:2b:4f:00	-87	yes
+914	tk-patienten-internet	60:b9:c0:32:b9:47	NA	yes
+915	tk-patienten-internet	24:d7:9c:07:09:67	NA	yes
+916	tk-patienten-internet	24:d7:9c:07:09:68	NA	yes
+917	tk-patienten-internet	60:b9:c0:32:16:48	NA	yes
+918	tk-patienten-internet	24:36:da:9e:d2:68	NA	yes
+919	tk-patienten-internet	24:36:da:9e:d8:88	NA	yes
+920	tk-patienten-internet	24:36:da:2b:4f:48	NA	yes
+921	tk-patienten-internet	24:d7:9c:07:57:47	NA	yes

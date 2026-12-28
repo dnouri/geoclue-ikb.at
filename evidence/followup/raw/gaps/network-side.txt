@@ -1,0 +1,19 @@
+Network-side local evidence (readable as uid 1000):
+  /var/lib/NetworkManager: drwx------ root:root -> unreadable (lease files/secrets)
+  /var/lib/dhcp: empty
+  /etc/NetworkManager/system-connections: dir 755, files 0600 root -> names/mtimes visible, contents unreadable (26 profiles)
+  /run/NetworkManager/devices/2 readable: dhcp4 lease address=10.253.16.246/20,
+    gateway=10.253.31.250, dns=10.253.254.1, server=10.16.245.3, domain=tirol-kliniken,
+    lease_time=1800, expiry=1798380327 (2026-12-27 15:05:27 +01:00)
+  /etc/resolv.conf: search tirol-kliniken; nameserver 10.253.254.1
+  nmcli: active connection tk-patienten-internet on wlp1s0; IP4 10.253.16.246/20
+Prior root-captured system journal (evidence/malware/journal_full.txt) has NetworkManager lease events:
+  2026-12-26 18:22:57 new lease 10.253.16.54; 18:24:06 new lease 10.253.16.54;
+  no historical router/DNS server logs are stored locally (resolver 10.253.254.1 remote).
+Raw strace: /home/daniel/tmp/harden/evidence/traps-network/geoclue-strace.txt
+  size 1340184 bytes; sha256 95cf2a626b48e1391586d12834464cc95045cae31f05c1ca79cca8ae7681c5fc
+  (contains SSIDs/BSSIDs/private IPs; no full name/redhotcar matches in grep, but review before publishing)
+BSS recovered TSV: 160 data rows; columns bss_path, ssid, bssid, signal_dbm_or_NA, included_candidate
+  sha256 fce82a2523ed8f930206d7e0e95027103d50485105e450b7f41338d9e7f7585a
+  29 blank SSID rows, 19 signal NA rows, included_candidate yes=131/no=29; no Age/Frequency columns
+  copied to repo evidence/followup/bss-recovered.tsv

@@ -1,0 +1,23 @@
+2026-12-28T09:20:33+0100 PROBE unique_name= :1.1585
+2026-12-28T09:20:33+0100 CLIENT path= /org/freedesktop/GeoClue2/Client/6
+2026-12-28T09:20:33+0100 SET DesktopId='geoclue-demo-agent'
+2026-12-28T09:20:33+0100 SET RequestedAccuracyLevel=6
+2026-12-28T09:20:33+0100 SET DistanceThreshold=10000
+2026-12-28T09:20:33+0100 SET TimeThreshold=300
+2026-12-28T09:20:33+0100 CLIENT props after Set: {'Location': '/', 'DistanceThreshold': 10000, 'TimeThreshold': 300, 'DesktopId': 'geoclue-demo-agent', 'RequestedAccuracyLevel': 6, 'Active': False}
+2026-12-28T09:20:33+0100 START #1
+2026-12-28T09:20:39+0100 SIGNAL LocationUpdated old=/ new=/org/freedesktop/GeoClue2/Client/6/Location/0
+2026-12-28T09:20:39+0100 LOCATION props: {'Latitude': 57.3624, 'Longitude': 12.0884, 'Accuracy': 25000.0, 'Description': 'ipf fallback (from WiFi data)', 'Timestamp': (1798446039, 0)}
+2026-12-28T09:20:39+0100 AFTER START #1 loc_path= /org/freedesktop/GeoClue2/Client/6/Location/0 events= 1
+2026-12-28T09:20:39+0100 LOCATION #1 props: {'Latitude': 57.3624, 'Longitude': 12.0884, 'Accuracy': 25000.0, 'Description': 'ipf fallback (from WiFi data)', 'Timestamp': (1798446039, 0)}
+2026-12-28T09:20:39+0100 STOP #1
+2026-12-28T09:20:39+0100 CLIENT props after Stop: {'Location': '/org/freedesktop/GeoClue2/Client/6/Location/0', 'DistanceThreshold': 10000, 'TimeThreshold': 300, 'DesktopId': 'geoclue-demo-agent', 'RequestedAccuracyLevel': 6, 'Active': False}
+2026-12-28T09:20:40+0100 START #2 (thresholds Distance=10000m Time=300s; expect below-threshold update)
+2026-12-28T09:20:41+0100 POLL old loc props: {'Latitude': 57.3624, 'Longitude': 12.0884, 'Accuracy': 25000.0, 'Description': 'ipf fallback (from WiFi data)', 'Timestamp': (1798446039, 0)}
+2026-12-28T09:20:47+0100 POLL old loc props: {'Latitude': 57.3624, 'Longitude': 12.0884, 'Accuracy': 25000.0, 'Description': 'ipf fallback (from WiFi data)', 'Timestamp': (1798446046, 0)}
+2026-12-28T09:21:01+0100 AFTER START #2 loc_events_delta= 0
+2026-12-28T09:21:01+0100 CLIENT props after #2: {'Location': '/org/freedesktop/GeoClue2/Client/6/Location/0', 'DistanceThreshold': 10000, 'TimeThreshold': 300, 'DesktopId': 'geoclue-demo-agent', 'RequestedAccuracyLevel': 6, 'Active': True}
+2026-12-28T09:21:01+0100 STOP #2
+2026-12-28T09:21:01+0100 STOP #2 OK
+2026-12-28T09:21:01+0100 DELETECLIENT OK path= /org/freedesktop/GeoClue2/Client/6
+2026-12-28T09:21:01+0100 DONE

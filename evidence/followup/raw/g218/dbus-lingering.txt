@@ -1,0 +1,150 @@
+### date
+2026-12-27T14:22:22+01:00
+### busctl tree
+└─ /org
+  └─ /org/freedesktop
+    └─ /org/freedesktop/GeoClue2
+      ├─ /org/freedesktop/GeoClue2/Client
+      │ └─ /org/freedesktop/GeoClue2/Client/1
+      └─ /org/freedesktop/GeoClue2/Manager
+
+### busctl tree --list
+/
+/org
+/org/freedesktop
+/org/freedesktop/GeoClue2
+/org/freedesktop/GeoClue2/Client
+/org/freedesktop/GeoClue2/Client/1
+/org/freedesktop/GeoClue2/Manager
+
+### Manager GetAll
+a{sv} 2 "InUse" b false "AvailableAccuracyLevel" u 6
+
+### Manager introspect
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+org.freedesktop.DBus.Introspectable interface -         -            -
+.Introspect                         method    -         s            -
+org.freedesktop.DBus.Peer           interface -         -            -
+.GetMachineId                       method    -         s            -
+.Ping                               method    -         -            -
+org.freedesktop.DBus.Properties     interface -         -            -
+.Get                                method    ss        v            -
+.GetAll                             method    s         a{sv}        -
+.Set                                method    ssv       -            -
+.PropertiesChanged                  signal    sa{sv}as  -            -
+org.freedesktop.GeoClue2.Manager    interface -         -            -
+.AddAgent                           method    s         -            -
+.CreateClient                       method    -         o            -
+.DeleteClient                       method    o         -            -
+.GetClient                          method    -         o            -
+.AvailableAccuracyLevel             property  u         6            emits-change
+.InUse                              property  b         false        emits-change
+
+### Client/1 introspect
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+org.freedesktop.DBus.Introspectable interface -         -            -
+.Introspect                         method    -         s            -
+org.freedesktop.DBus.Peer           interface -         -            -
+.GetMachineId                       method    -         s            -
+.Ping                               method    -         -            -
+org.freedesktop.DBus.Properties     interface -         -            -
+.Get                                method    ss        v            -
+.GetAll                             method    s         a{sv}        -
+.Set                                method    ssv       -            -
+.PropertiesChanged                  signal    sa{sv}as  -            -
+org.freedesktop.GeoClue2.Client     interface -         -            -
+.Start                              method    -         -            -
+.Stop                               method    -         -            -
+.Active                             property  b         -            emits-change
+.DesktopId                          property  s         -            emits-change writable
+.DistanceThreshold                  property  u         -            emits-change writable
+.Location                           property  o         -            emits-change
+.RequestedAccuracyLevel             property  u         -            emits-change writable
+.TimeThreshold                      property  u         -            emits-change writable
+.LocationUpdated                    signal    oo        -            -
+
+### Client/1 Properties.GetAll
+a{sv} 0
+
+### Client/1 Properties.Get each
+DesktopId                Failed to get property DesktopId on interface org.freedesktop.GeoClue2.Client: Access denied
+RequestedAccuracyLevel   Failed to get property RequestedAccuracyLevel on interface org.freedesktop.GeoClue2.Client: Access denied
+DistanceThreshold        Failed to get property DistanceThreshold on interface org.freedesktop.GeoClue2.Client: Access denied
+TimeThreshold            Failed to get property TimeThreshold on interface org.freedesktop.GeoClue2.Client: Access denied
+Active                   Failed to get property Active on interface org.freedesktop.GeoClue2.Client: Access denied
+Location                 Failed to get property Location on interface org.freedesktop.GeoClue2.Client: Access denied
+
+### gdbus introspect Client/1
+node /org/freedesktop/GeoClue2/Client/1 {
+  interface org.freedesktop.DBus.Properties {
+    methods:
+      Get(in  s interface_name,
+          in  s property_name,
+          out v value);
+      GetAll(in  s interface_name,
+             out a{sv} properties);
+      Set(in  s interface_name,
+          in  s property_name,
+          in  v value);
+    signals:
+      PropertiesChanged(s interface_name,
+                        a{sv} changed_properties,
+                        as invalidated_properties);
+    properties:
+  };
+  interface org.freedesktop.DBus.Introspectable {
+    methods:
+      Introspect(out s xml_data);
+    signals:
+    properties:
+  };
+  interface org.freedesktop.DBus.Peer {
+    methods:
+      Ping();
+      GetMachineId(out s machine_uuid);
+    signals:
+    properties:
+  };
+  interface org.freedesktop.GeoClue2.Client {
+    methods:
+      Start();
+      Stop();
+    signals:
+      LocationUpdated(o old,
+                      o new);
+    properties:
+      readonly o Location;
+      @org.freedesktop.Accounts.DefaultValue("0")
+      readwrite u DistanceThreshold;
+      @org.freedesktop.Accounts.DefaultValue("0")
+      readwrite u TimeThreshold;
+      readwrite s DesktopId;
+      readwrite u RequestedAccuracyLevel;
+      readonly b Active;
+  };
+};
+
+### gdbus introspect Client
+node /org/freedesktop/GeoClue2/Client {
+  node 1 {
+  };
+};
+
+### Location/0 introspect
+NAME TYPE SIGNATURE RESULT/VALUE FLAGS
+
+### Location/0 GetAll
+Call failed: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+
+### Location/0 get each
+Latitude         Failed to get property Latitude on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Longitude        Failed to get property Longitude on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Accuracy         Failed to get property Accuracy on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Altitude         Failed to get property Altitude on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Speed            Failed to get property Speed on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Heading          Failed to get property Heading on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Description      Failed to get property Description on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+Timestamp        Failed to get property Timestamp on interface org.freedesktop.GeoClue2.Location: Object does not exist at path "/org/freedesktop/GeoClue2/Client/1/Location/0"
+
+### GetClient call
+Call failed: Connection timed out

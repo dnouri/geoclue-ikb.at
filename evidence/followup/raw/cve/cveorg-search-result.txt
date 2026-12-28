@@ -1,0 +1,17 @@
+CVE.org public search check (2026-12-27)
+Query URL: https://www.cve.org/CVERecord/SearchResults?query=geoclue
+Result observed via headless Chromium/Playwright:
+  "Search Results"
+  "No search results found for: geoclue"
+NVD API check (2026-12-27T13:22:45.435Z):
+  https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=geoclue&resultsPerPage=100
+  totalResults: 0
+  https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=geoclue2&resultsPerPage=100
+  totalResults: 0
+Debian Security Tracker full JSON (downloaded 2026-12-27):
+  https://security-tracker.debian.org/tracker/data/json
+  no geoclue-2.0 key and no description containing "geoclue" (0 hits)
+Debian source-package page:
+  https://security-tracker.debian.org/tracker/source-package/geoclue-2.0
+  Available versions: bookworm 2.6.0-2+deb12u1, trixie 2.7.2-2,
+  forky 2.8.2-2, sid 2.8.2-2; no CVE or DSA sections.

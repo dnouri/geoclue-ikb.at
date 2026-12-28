@@ -1,0 +1,29 @@
+== baseline raw hw2 unmuted
+Recording WAVE 'hw2_unmuted.wav' : Signed 32 bit Little Endian, Rate 48000 Hz, Stereo
+rc=0
+== raw hw2 with tone
+Recording WAVE 'hw2_tone.wav' : Signed 32 bit Little Endian, Rate 48000 Hz, Stereo
+rc=0
+== plughw2 S16 16k mono
+Recording WAVE 'hw2_plughw_s16.wav' : Signed 16 bit Little Endian, Rate 16000 Hz, Mono
+rc=0
+== plughw2 S24 44.1k stereo
+Recording WAVE 'hw2_plughw_s24.wav' : Signed 24 bit Little Endian, Rate 44100 Hz, Stereo
+rc=0
+== PipeWire Mic1 unmuted baseline
+rc=124
+== PipeWire Mic1 with tone
+rc=124
+== PipeWire Mic2
+rc=124
+== card1 hw:1,0 plughw
+arecord: main:850: audio open error: Device or resource busy
+rc=1
+== raw hw2 DAPM during record
+during 2026-12-27T14:37:24+01:00
+PM State: On
+active
+0
+== probe pdm_gain writability
+-rw-r--r-- 1 root root 4096 Dec 27 14:21 /sys/module/snd_ps_pdm_dma/parameters/pdm_gain
+3
