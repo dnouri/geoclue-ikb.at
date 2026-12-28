@@ -1,0 +1,44 @@
+From unknown Mon Dec 28 09:34:27 2026
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Mailer: MIME-tools 5.510 (Entity 5.510)
+Content-Type: text/plain; charset=utf-8
+X-Loop: owner@bugs.debian.org
+From: "Debian Bug Tracking System" <owner@bugs.debian.org>
+To: Daniel Nouri <daniel.nouri@gmail.com>
+Subject: Bug#1159473: Acknowledgement (geoclue-2.0: below-threshold
+ location updates leak coordinates over D-Bus)
+Message-ID: <handler.1159473.B.17984502463206070.ack@bugs.debian.org>
+References: <179845024277.1737400.16925764757712232520.reportbug@redhotcar>
+X-Debian-PR-Message: ack 1159473
+X-Debian-PR-Package: geoclue-2.0
+X-Debian-PR-Keywords: patch security upstream
+X-Debian-PR-Source: geoclue-2.0
+Reply-To: 1159473@bugs.debian.org
+Date: Mon, 28 Dec 2026 09:33:03 +0000
+
+Thank you for filing a new Bug report with Debian.
+
+You can follow progress on this Bug here: 1159473: https://bugs.debian.org/=
+cgi-bin/bugreport.cgi?bug=3D1159473.
+
+This is an automatically generated reply to let you know your message
+has been received.
+
+Your message is being forwarded to the package maintainers and other
+interested parties for their attention; they will reply in due course.
+
+Your message has been sent to the package maintainer(s):
+ bigon@debian.org
+
+If you wish to submit further information on this problem, please
+send it to 1159473@bugs.debian.org.
+
+Please do not send mail to owner@bugs.debian.org unless you wish
+to report a problem with the Bug-tracking system.
+
+--=20
+1159473: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1159473
+Debian Bug Tracking System
+Contact owner@bugs.debian.org with problems

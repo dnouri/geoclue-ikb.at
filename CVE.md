@@ -23,6 +23,8 @@ threshold updates`).
 - Submitted 2026-12-28 through the MITRE CNA-LR CVE Request Form (<https://mitre.github.io/mitre-cve-roles/cve-id-request/>) with a publication request and no embargo.
 - Tracking number: `CAN-2026-2060298`. Portal notice: submission created; notify by email on activity; a public record may appear on cve.org after review.
 - Confirmation record: [evidence/followup/cve-submission.txt](evidence/followup/cve-submission.txt).
+- Status check 2026-12-28 at 10:30 CET: CVE.org, NVD, and the Debian Security Tracker still had no public GeoClue CVE record. Gmail could not be checked because `gmcli` returned `invalid_grant`, so CNA-LR email activity is unconfirmed. The CVE ID remains pending. Raw excerpt: [evidence/followup/raw/cve/status-2026-12-28.txt](evidence/followup/raw/cve/status-2026-12-28.txt).
+- Debian bug [#1159473](https://bugs.debian.org/1159473) was filed on 2026-12-28. It is open with severity `important`, tags `patch, security, upstream`, and is forwarded to upstream issue #218. Submission evidence: [evidence/followup/debian-bug-submission.txt](evidence/followup/debian-bug-submission.txt). This separate Debian bug does not change the pending CVE status.
 
 ## Evidence and references
 

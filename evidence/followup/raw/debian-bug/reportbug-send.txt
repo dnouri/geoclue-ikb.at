@@ -1,0 +1,5 @@
+2026-12-28T09:30:42+00:00 reportbug 13.2.0 via reportbug.debian.org:587
+STARTTLS: TLSv1.3 certificate verified for reportbug.debian.org
+Message-ID: <179845024277.1737400.16925764757712232520.reportbug@redhotcar>
+2026-12-28T09:30:46+00:00 SMTP response to DATA: 250 OK id=1xi741-00DS1t-2e
+2026-12-28T09:30:46+00:00 Completed

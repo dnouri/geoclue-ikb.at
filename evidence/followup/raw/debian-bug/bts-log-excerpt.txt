@@ -1,0 +1,18 @@
+Source: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1159473
+Retrieved: 2026-12-28T09:34:47+00:00
+Public log excerpts (HTML stripped, spaces normalized):
+
+Debian Bug report logs -
+#1159473
+geoclue-2.0: below-threshold location updates leak coordinates over D-Bus
+Reported by: Daniel Nouri <daniel.nouri@gmail.com>
+Date: Mon, 28 Dec 2026 09:33:02 UTC
+Severity: important
+Tags: patch, security, upstream
+Found in version geoclue-2.0/2.7.2-2
+Forwarded to https://gitlab.freedesktop.org/geoclue/geoclue/-/work_items/218
+
+Acknowledgement sent
+to Daniel Nouri <daniel.nouri@gmail.com> :
+New Bug report received and forwarded. Copy sent to bigon@debian.org .
+(Mon, 28 Dec 2026 09:33:03 GMT) ( full text , mbox , link ).

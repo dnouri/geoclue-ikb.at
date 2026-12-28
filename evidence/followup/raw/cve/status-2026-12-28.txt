@@ -1,0 +1,54 @@
+CVE request status check
+========================
+
+Checked: 2026-12-28 10:30 CET (Europe/Vienna)
+Tracking number: CAN-2026-2060298
+Result: No CVE ID assignment was found in the public sources checked. The request remains pending CNA-LR review. CAN-2026-2060298 is a request tracking number, not a CVE ID.
+
+Gmail and CNA-LR email
+----------------------
+
+The following gmcli searches were attempted for daniel.nouri@gmail.com:
+- CAN-2026-2060298
+- cveform after:2026/12/27
+- mitre after:2026/12/27
+- "CVE Request" after:2026/12/27
+- from:mitre.org after:2026/12/27
+- geoclue after:2026/12/27
+- CVE after:2026/12/28
+
+Every search failed before returning results with: Error: invalid_grant
+The configured account is daniel.nouri@gmail.com. OAuth reauthentication is required.
+Therefore CNA-LR email activity could not be confirmed or excluded. No email threads were read and no email excerpts were saved.
+
+Public CVE sources
+------------------
+
+CVE.org public search, rendered with headless Chromium:
+- https://www.cve.org/CVERecord/SearchResults?query=geoclue
+  Exact result excerpt: "No search results found for: geoclue"
+- https://www.cve.org/CVERecord/SearchResults?query=CAN-2026-2060298
+  Exact result excerpt: "No search results found for: CAN-2026-2060298"
+
+NVD CVE API 2.0:
+- https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=geoclue
+  Result: totalResults: 0
+
+Debian Security Tracker:
+- https://security-tracker.debian.org/tracker/source-package/geoclue-2.0
+  Result: HTTP 200; package versions shown; no CVE or DSA rows.
+- https://security-tracker.debian.org/tracker/data/json
+  Result: no geoclue-2.0 key and zero string values containing geoclue.
+
+No CVE record API lookup was attempted because no CVE ID is known.
+
+Debian bug cross-reference
+--------------------------
+
+evidence/followup/debian-bug-submission.txt was absent at 2026-12-28 10:30:50 CET. It appeared during the subsequent reconciliation poll.
+
+Update at 2026-12-28 10:36 CET: Debian bug #1159473 was linked in CVE.md, README.md, cve-submission.txt, and summary.json.
+- BTS: https://bugs.debian.org/1159473
+- Public BTS evidence retrieved 2026-12-28 09:34:47 UTC: open; severity important; tags patch, security, upstream; found in geoclue-2.0/2.7.2-2; forwarded to upstream issue #218.
+- Submission evidence: evidence/followup/debian-bug-submission.txt and evidence/followup/raw/debian-bug/.
+- This separate Debian bug does not change the pending CVE status.

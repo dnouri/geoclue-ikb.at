@@ -33,7 +33,7 @@
     "install_batch": "2025-09-11 desktop package batch: Qt6 positioning 12:04, kded6 12:08:17, geoclue 12:11:21, plasma-workspace 12:43:15 (+0200)",
     "how_installed": "geoclue-2.0 auto-installed as Recommends of libqt5positioning5; exact apt command lost because apt/dpkg logs start 2025-12-03",
     "injection_or_preload": false,
-    "real_vulnerability": "design/privacy exposure plus unpatched non-CVE issue #218; no GeoClue CVE and no Trojan installer"
+    "real_vulnerability": "design/privacy exposure plus unpatched issue #218 with a CVE request pending; no Trojan installer"
   },
   "microphone": {
     "verdict": "no suspicious process; default source muted, plus DMIC path returns stuck DC when unmuted",
@@ -66,7 +66,7 @@
     "notable": "kdeconnectd restarted at 12:01:59 via D-Bus activation from plasma-browser-integration-host although its user autostart unit is masked; port 1716 firewall-blocked by earlier hardening. GeoClue has lingering /org/freedesktop/GeoClue2/Client/1 object with InUse=false; kded6 inferred owner."
   },
   "cves": {
-    "geoclue_cves": "none listed (Debian tracker and NVD zero)",
+    "geoclue_cves": "no previously assigned or publicly listed CVE found on 2026-12-28; request CAN-2026-2060298 pending",
     "trixie_geoclue_version": "2.7.2-2 (current; no trixie-security update)",
     "real_bug": "upstream issue #218 below-threshold broadcast PropertiesChanged location leak; fixed in 2.8.1 commit e2d5ae9a; absent in trixie",
     "stack": "latent CVEs in libsoup 3.6.5-3 (46 open trixie entries incl. CVE-2026-85197 7.6, CVE-2026-1761 8.6), glib-networking/GnuTLS, pipewire 1.4.2-1 (CVE-2026-5674 8.8, CVE-2026-133004), glib2.0, systemd; no CVE explains observed behavior"
@@ -86,6 +86,7 @@
       "evidence/followup/raw/microphone/",
       "CVE.md"
     ],
-    "cve": "submitted 2026-12-28 via MITRE CNA-LR; tracking CAN-2026-2060298; CVE ID pending review; see CVE.md and evidence/followup/cve-submission.txt"
+    "cve": "submitted 2026-12-28 via MITRE CNA-LR; tracking CAN-2026-2060298; CVE ID pending review; public sources rechecked 2026-12-28 with no assignment found; Gmail check unavailable due to gmcli invalid_grant; see CVE.md and evidence/followup/cve-submission.txt",
+    "debian_bug": "#1159473 filed 2026-12-28; open, severity important, tags patch/security/upstream, forwarded to upstream issue #218; https://bugs.debian.org/1159473; see evidence/followup/debian-bug-submission.txt"
   }
 }

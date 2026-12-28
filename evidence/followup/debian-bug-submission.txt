@@ -1,0 +1,52 @@
+Debian bug #1159473 - GeoClue below-threshold location updates
+=============================================================
+
+Status: Filed, acknowledged and forwarded to the maintainer. Open at the
+2026-12-28 09:34 UTC check. No further confirmation requested.
+BTS: https://bugs.debian.org/1159473
+Follow-up: 1159473@bugs.debian.org (do not resubmit to submit@).
+
+From: Daniel Nouri <daniel.nouri@gmail.com>
+To: submit@bugs.debian.org
+Subject: geoclue-2.0: below-threshold location updates leak coordinates over D-Bus
+Sent: 2026-12-28 09:30:42 UTC (10:30:42 CET)
+Report Message-ID: <179845024277.1737400.16925764757712232520.reportbug@redhotcar>
+Accepted: 2026-12-28 09:30:46 UTC, reportbug.debian.org, 250 OK id=1xi741-00DS1t-2e
+BTS report date: 2026-12-28 09:33:02 UTC
+BTS acknowledgement: 2026-12-28 09:33:03 UTC, owner@bugs.debian.org
+BTS acknowledgement Message-ID: <handler.1159473.B.17984502463206070.ack@bugs.debian.org>
+
+BTS log: "New Bug report received and forwarded."
+Acknowledgement: "Thank you for filing a new Bug report with Debian."
+
+Found in: geoclue-2.0/2.7.2-2 (Debian 13 trixie)
+Severity: important
+Tags: patch, security, upstream
+Forwarded to: https://gitlab.freedesktop.org/geoclue/geoclue/-/work_items/218
+Requested: backport the fix from GeoClue 2.8.1 or update to a fixed release.
+MITRE: CAN-2026-2060298 is a pending request tracking number, not a CVE ID.
+
+Delivery and verification
+-------------------------
+The configured Gmail account was listed, but the only gmcli send attempt
+(09:29:40 UTC) failed with invalid_grant. Local Exim was configured for
+local delivery only. The one successful submission used reportbug 13.2.0
+via Debian's documented SMTP service on port 587 with verified STARTTLS.
+
+Gmail searches also returned invalid_grant. The acknowledgement was
+retrieved directly from the public Debian BTS log (message 4). Its
+References header matches the submitted Message-ID. The public report
+(message 5) matches that ID and the submitted text. No duplicate was sent.
+
+Acknowledgement: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1159473;mbox=yes;msg=4
+Public report: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1159473;msg=5
+
+Evidence under evidence/followup/raw/debian-bug/
+-------------------------------------------------
+report.eml            From, To, Subject and plain-text body for gmcli
+gmcli-send.txt        Exact gmcli send error (exit 1)
+submitted.eml         Complete message sent by reportbug
+reportbug-send.txt    TLS, Message-ID and SMTP acceptance receipt
+gmcli-ack-search.txt  Acknowledgement search and Gmail error
+bts-ack.eml           Debian's acknowledgement, as exported by the BTS
+bts-log-excerpt.txt   Public status, tags, version and forwarding confirmation

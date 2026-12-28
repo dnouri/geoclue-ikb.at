@@ -1,0 +1,4 @@
+2026-12-28T09:31:45+00:00
+gmcli daniel.nouri@gmail.com search 'in:anywhere {from:submit@bugs.debian.org from:owner@bugs.debian.org from:bugs.debian.org} subject:geoclue' --max 6
+Error: invalid_grant
+Exit: 1

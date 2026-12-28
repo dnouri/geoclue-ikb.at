@@ -1,0 +1,56 @@
+From: Daniel Nouri <daniel.nouri@gmail.com>
+To: submit@bugs.debian.org
+Subject: geoclue-2.0: below-threshold location updates leak coordinates over D-Bus
+
+Package: geoclue-2.0
+Version: 2.7.2-2
+Severity: important
+Tags: upstream security patch
+Forwarded: https://gitlab.freedesktop.org/geoclue/geoclue/-/work_items/218
+
+Dear Maintainers,
+
+Please backport the fix for GeoClue issue #218 to Debian 13 (trixie),
+or update to a fixed release. GeoClue 2.0.0 through 2.8.0, including
+trixie's 2.7.2-2, can disclose a client's coordinates to unrelated
+processes on the system bus.
+
+GeoClue restricts property reads and directs LocationUpdated to the
+owning client. But when a fix falls below a non-zero TimeThreshold
+or DistanceThreshold, on_locator_location_changed() in
+src/gclue-service-client.c calls g_object_set() on the existing
+Location object. This broadcasts PropertiesChanged without a destination,
+including any changed coordinates. KDE Night Light on trixie uses zero
+for both thresholds and does not trigger this bug.
+
+On trixie amd64 I tested 2.7.2-2 with a controlled client using
+TimeThreshold=300 s and DistanceThreshold=10000 m. On the second fix
+there was no LocationUpdated, but an unrelated system-bus peer received
+PropertiesChanged with Timestamp, Heading and Speed. Both fixes had the
+same coordinates, so my capture did not contain latitude or longitude.
+The differing-coordinate case is documented in upstream #218 and follows
+from the property updates in src/gclue-service-location.c.
+
+Teemu Ikonen reported the issue upstream. His fix, e2d5ae9a, returns
+without changing the Location object for below-threshold fixes. It was
+released in GeoClue 2.8.1. The patch is linked below.
+
+I requested a CVE from MITRE. CAN-2026-2060298 is the pending request's
+tracking number, not a CVE ID.
+
+Upstream report and patch:
+https://gitlab.freedesktop.org/geoclue/geoclue/-/work_items/218
+https://gitlab.freedesktop.org/geoclue/geoclue/-/commit/e2d5ae9ae5cd18d406cdf513e6a65fc09366ef23
+
+Debian source and security tracker:
+https://sources.debian.org/src/geoclue-2.0/2.7.2-2/
+https://security-tracker.debian.org/tracker/source-package/geoclue-2.0
+
+Independent verification and CVE request:
+https://github.com/dnouri/geoclue-ikb.at
+https://github.com/dnouri/geoclue-ikb.at/blob/main/CVE.md
+https://github.com/dnouri/geoclue-ikb.at/blob/main/evidence/followup/gaps-218.md
+
+Thank you,
+Daniel Nouri <daniel.nouri@gmail.com>
+Independent verification on Debian trixie
